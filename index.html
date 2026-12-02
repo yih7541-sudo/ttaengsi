@@ -22,6 +22,7 @@ a.s:active{opacity:.7}
 <div class="wrap">
   <h1>땡시</h1>
   <p class="sub">과목을 고르세요</p>
+  <a class="s" href="schedule.html" style="border-left-color:#d4a017;margin-bottom:10px"><div class="t">기말고사 일정표</div><div class="d">12/7 ~ 12/17 · 다음 시험 D-day</div></a>
   <div class="list" id="list"></div>
   <p class="foot" id="foot"></p>
   <p class="foot" id="dl"><a href="ttaengsi.apk" download style="color:var(--accent);font-weight:700">안드로이드 앱(APK) 다운로드</a></p>
@@ -34,7 +35,7 @@ function render(list){
 }
 render(SUBJECTS);
 // 인터넷 될 때 모든 과목 파일을 미리 받아 오프라인용으로 저장
-function warm(list){if(!('serviceWorker' in navigator))return;navigator.serviceWorker.ready.then(()=>{list.forEach(s=>fetch(s.file).catch(()=>{}))})}
+function warm(list){if(!('serviceWorker' in navigator))return;navigator.serviceWorker.ready.then(()=>{['schedule.html'].concat(list.map(s=>s.file)).forEach(f=>fetch(f).catch(()=>{}))})}
 const online=location.protocol==='https:';
 if(!online||/; wv\)/.test(navigator.userAgent))document.getElementById('dl').hidden=true;
 document.getElementById('foot').textContent=online?'인터넷 연결 시 자동으로 최신 문제를 받아와요.':'오프라인 기본 버전';

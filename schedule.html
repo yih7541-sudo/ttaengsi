@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2-2 기말고사 일정</title>
+<style>
+:root{--bg:#f2f3f6;--panel:#fff;--fg:#1a1f2b;--muted:#5d6577;--line:#d8dce5;--accent:#28407a;
+--th:#f6e27a;--th-fg:#4a3d00;--pr:#f7c98b;--pr-fg:#5a3300;--cl:#c9d6f2;--cl-fg:#1f3566;--etc:#eceef2;--etc-fg:#4a5160;
+--sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--panel:#181c26;--fg:#e5e8f0;--muted:#98a0b3;--line:#2a3040;--accent:#7d9be0;
+--th:#5a4d0e;--th-fg:#ffe98a;--pr:#5c3a12;--pr-fg:#ffd3a0;--cl:#24345c;--cl-fg:#c9d6f2;--etc:#262b37;--etc-fg:#b9c0cf;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 48px}
+h1{font-size:24px;font-weight:900;margin:0;letter-spacing:-.02em}
+.next{margin:14px 0 6px;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:12px 14px}
+.next .l{font-size:12px;font-weight:700;color:var(--muted)}
+.next .v{font-size:18px;font-weight:700}
+.next .dd{font:700 15px var(--mono);color:var(--accent);margin-left:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.legend span{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.day.today{border:2px solid var(--accent)}
+.day.past{opacity:.5}
+.dh{display:flex;justify-content:space-between;align-items:baseline;padding:9px 14px;border-bottom:1px solid var(--line);font-weight:700}
+.dh small{font:700 12px var(--mono);color:var(--muted)}
+.ev{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:8px 14px;align-items:start}
+.ev+.ev{border-top:1px dashed var(--line)}
+.tm{font:700 13px var(--mono);color:var(--muted);padding-top:3px}
+.nm{border-radius:6px;padding:4px 9px;font-weight:700;font-size:15px;word-break:keep-all}
+.nm .rm{font-weight:500;font-size:13px;opacity:.85;margin-left:4px}
+.th{background:var(--th);color:var(--th-fg)} .pr{background:var(--pr);color:var(--pr-fg)}
+.cl{background:var(--cl);color:var(--cl-fg)} .etc{background:var(--etc);color:var(--etc-fg)}
+.empty{padding:8px 14px;color:var(--muted);font-size:13px}
+</style></head><body>
+<div class="wrap">
+  <h1>치의학과 2-2 기말고사 일정</h1>
+  <div class="next" id="next"></div>
+  <div class="legend">
+    <span class="th">이론 시험</span><span class="pr">실습 시험</span><span class="cl">수업</span><span class="etc">기타</span>
+  </div>
+  <div id="days"></div>
+</div>
+<script>
+// t: th=이론 시험, pr=실습 시험, cl=수업, etc=기타
+const E=[
+ ['2026-12-07','09:00','12:00','구강악안면외과실습','','cl'],
+ ['2026-12-08','11:00','12:00','치료교정학1 기말','본4','th'],
+ ['2026-12-08','17:00','20:00','고정성보철물 제작실험','','cl'],
+ ['2026-12-09','09:00','10:00','구강악안면외과학2 기말','본1(A), 2(B)','th'],
+ ['2026-12-09','13:00','14:00','총의치교합 기말','본1(A), 2(B)','th'],
+ ['2026-12-09','16:30','17:30','근관치료학1 기말','본4','th'],
+ ['2026-12-10','09:00','11:00','전신질환자의 치과치료 종강','','etc'],
+ ['2026-12-10','14:00','17:00','소아치과학실험2 기말','308호','pr'],
+ ['2026-12-11','09:00','10:00','치주학3 기말','본2','th'],
+ ['2026-12-14','10:00','11:00','구강악안면외과실습 기말','본1(A), 2(B)','pr'],
+ ['2026-12-14','13:00','14:00','국소의치의 구강형성 중간','본1(A), 2(B)','th'],
+ ['2026-12-15','09:00','10:00','고정성보철물의기공및임상 기말','본4','th'],
+ ['2026-12-15','11:00','12:00','응용구강생리학 기말','본4','th'],
+ ['2026-12-15','17:00','19:00','고정성보철물 제작실험 기말','','pr'],
+ ['2026-12-17','09:00','11:00','전신질환자의 치과치료 기말','본4','th'],
+];
+const DAYS=['2026-12-07','2026-12-08','2026-12-09','2026-12-10','2026-12-11','2026-12-14','2026-12-15','2026-12-16','2026-12-17','2026-12-18'];
+const W='일월화수목금토';
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();
+const todayStr=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const at=(d,t)=>new Date(d+'T'+t+':00+09:00');
+function dlabel(d){const x=new Date(d+'T00:00:00+09:00');return `${x.getMonth()+1}/${x.getDate()} (${W[x.getDay()]})`}
+document.getElementById('days').innerHTML=DAYS.map(d=>{
+  const evs=E.filter(e=>e[0]===d);
+  const exams=evs.filter(e=>e[5]==='th'||e[5]==='pr').length;
+  const cls=d===todayStr?' today':(d<todayStr?' past':'');
+  return `<section class="day${cls}"><div class="dh"><span>${dlabel(d)}${d===todayStr?' · 오늘':''}</span><small>${exams?'시험 '+exams+'개':''}</small></div>`+
+    (evs.length?evs.map(e=>`<div class="ev"><div class="tm">${e[1]}–${e[2]}</div><div class="nm ${e[5]}">${e[3]}${e[4]?`<span class="rm">${e[4]}</span>`:''}</div></div>`).join(''):'<div class="empty">일정 없음</div>')+
+  `</section>`}).join('');
+const up=E.filter(e=>(e[5]==='th'||e[5]==='pr')&&at(e[0],e[2])>now).sort((a,b)=>at(a[0],a[1])-at(b[0],b[1]));
+const nx=document.getElementById('next');
+if(up.length){const e=up[0];const d0=new Date(todayStr+'T00:00:00+09:00');const dd=Math.round((new Date(e[0]+'T00:00:00+09:00')-d0)/864e5);
+ nx.innerHTML=`<div class="l">다음 시험</div><div class="v">${e[3]}<span class="dd">${dd>0?'D-'+dd:'D-DAY'}</span></div><div class="l">${dlabel(e[0])} ${e[1]}–${e[2]}${e[4]?' · '+e[4]:''}</div>`}
+else nx.innerHTML='<div class="v">기말 끝! 수고했어요</div>';
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>
