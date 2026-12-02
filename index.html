@@ -28,7 +28,7 @@ a.s:active{opacity:.7}
   <p class="foot" id="dl"><a href="ttaengsi.apk" download style="color:var(--accent);font-weight:700">안드로이드 앱(APK) 다운로드</a></p>
 </div>
 <script>
-const SUBJECTS=[{"file": "denture.html", "title": "총의치 기말", "desc": "교과서 14~19장 · 22장 기출 + 신규 OX", "n": 277}, {"file": "fixed.html", "title": "고정성보철 기말", "desc": "11장 금속-도재 · 17장 레진접착 고정성보철물", "n": 493}, {"file": "omfs.html", "title": "구강악안면외과", "desc": "보철을 위한 외과수술 · 외상·골절 · 임플란트", "n": 76}, {"file": "ortho.html", "title": "치료교정학 기말", "desc": "OX · 빈칸 · 단답 · Ceph · 서술 · 실험", "n": 166}];
+const SUBJECTS=[{"file": "pedo.html", "title": "소아 소수술 사진", "desc": "유치 발치 · 유착·매복·과잉치 · 연조직 소수술 · 치아종 등", "n": 105}, {"file": "denture.html", "title": "총의치 기말", "desc": "교과서 14~19장 · 22장 기출 + 신규 OX", "n": 277}, {"file": "fixed.html", "title": "고정성보철 기말", "desc": "11장 금속-도재 · 17장 레진접착 고정성보철물", "n": 493}, {"file": "omfs.html", "title": "구강악안면외과", "desc": "보철을 위한 외과수술 · 외상·골절 · 임플란트", "n": 76}, {"file": "ortho.html", "title": "치료교정학 기말", "desc": "OX · 빈칸 · 단답 · Ceph · 서술 · 실험", "n": 166}];
 function render(list){
   document.getElementById('list').innerHTML=list.map(s=>
     `<a class="s" href="${s.file}"><span class="n">${s.n}문항</span><div class="t">${s.title}</div><div class="d">${s.desc||''}</div></a>`).join('');
