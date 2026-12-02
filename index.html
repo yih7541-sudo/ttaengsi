@@ -17,11 +17,13 @@ a.s:active{opacity:.7}
 .t{font-size:18px;font-weight:700}
 .d{color:var(--muted);font-size:13px;margin-top:2px}
 .n{float:right;font:700 13px ui-monospace,Menlo,monospace;color:var(--accent)}
+.pb{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}.pb i{display:block;height:100%;background:var(--accent)}
 .foot{margin-top:24px;color:var(--muted);font-size:12px}
 </style></head><body>
 <div class="wrap">
   <h1>땡시</h1>
   <p class="sub">과목을 고르세요</p>
+  <div id="recent"></div>
   <a class="s" href="schedule.html" style="border-left-color:#d4a017;margin-bottom:10px"><div class="t">기말고사 일정표</div><div class="d">12/7 ~ 12/17 · 다음 시험 D-day</div></a>
   <div class="list" id="list"></div>
   <p class="foot" id="foot"></p>
@@ -29,18 +31,23 @@ a.s:active{opacity:.7}
 </div>
 <script>
 const SUBJECTS=[{"file": "pedo.html", "title": "소아 소수술 사진", "desc": "유치 발치 · 유착·매복·과잉치 · 연조직 소수술 · 치아종 등", "n": 105}, {"file": "denture.html", "title": "총의치 기말", "desc": "교과서 14~19장 · 22장 기출 + 신규 OX", "n": 277}, {"file": "fixed.html", "title": "고정성보철 기말", "desc": "11장 금속-도재 · 17장 레진접착 고정성보철물", "n": 493}, {"file": "omfs.html", "title": "구강악안면외과", "desc": "보철을 위한 외과수술 · 외상·골절 · 임플란트", "n": 76}, {"file": "ortho.html", "title": "치료교정학 기말", "desc": "OX · 빈칸 · 단답 · Ceph · 서술 · 실험", "n": 166}];
+function prog(file){try{const s=JSON.parse(localStorage.getItem('ttaengsi:'+file)||'null');return s&&s.ids&&s.idx<s.ids.length?s:null}catch(e){return null}}
 function render(list){
-  document.getElementById('list').innerHTML=list.map(s=>
-    `<a class="s" href="${s.file}"><span class="n">${s.n}문항</span><div class="t">${s.title}</div><div class="d">${s.desc||''}</div></a>`).join('');
+  const ps=list.map(s=>({s,p:prog(s.file)})).filter(x=>x.p).sort((a,b)=>b.p.t-a.p.t);
+  const recent=ps.length?`<a class="s" href="${ps[0].s.file}?resume=1" style="border-left-color:#1e7d4f;margin-bottom:10px"><span class="n" style="color:#1e7d4f">${ps[0].p.idx+1} / ${ps[0].p.ids.length}</span><div class="t">이어서 공부하기</div><div class="d">${ps[0].s.title}</div></a>`:'';
+  document.getElementById('recent').innerHTML=recent;
+  document.getElementById('list').innerHTML=list.map(s=>{const p=prog(s.file);
+    return `<a class="s" href="${s.file}"><span class="n">${p?`${p.idx+1} / ${p.ids.length}`:s.n+'문항'}</span><div class="t">${s.title}</div><div class="d">${s.desc||''}</div>${p?`<div class="pb"><i style="width:${Math.round(p.idx/p.ids.length*100)}%"></i></div>`:''}</a>`}).join('');
 }
-render(SUBJECTS);
+window.addEventListener('pageshow',()=>render(LAST));
+let LAST=SUBJECTS;render(SUBJECTS);
 // 인터넷 될 때 모든 과목 파일을 미리 받아 오프라인용으로 저장
 function warm(list){if(!('serviceWorker' in navigator))return;navigator.serviceWorker.ready.then(()=>{['schedule.html'].concat(list.map(s=>s.file)).forEach(f=>fetch(f).catch(()=>{}))})}
 const online=location.protocol==='https:';
 if(!online||/; wv\)/.test(navigator.userAgent))document.getElementById('dl').hidden=true;
 document.getElementById('foot').textContent=online?'인터넷 연결 시 자동으로 최신 문제를 받아와요.':'오프라인 기본 버전';
 if(online){
-  fetch('subjects.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{render(list);warm(list)}).catch(()=>{});
+  fetch('subjects.json',{cache:'no-store'}).then(r=>r.json()).then(list=>{LAST=list;render(list);warm(list)}).catch(()=>{});
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

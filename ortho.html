@@ -185,5 +185,30 @@ document.addEventListener('keydown',e=>{
 });
 </script>
 
+<script id="resume-js">
+// 진행 상황 기억: 푼 위치·순서·설정을 이 폰에 저장하고, 다시 들어오면 이어서 하기
+(function(){
+  const KEY='ttaengsi:'+(location.pathname.split('/').pop()||'index.html');
+  const get=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+  const put=v=>{try{v?localStorage.setItem(KEY,JSON.stringify(v)):localStorage.removeItem(KEY)}catch(e){}};
+  const valid=s=>s&&s.n===ITEMS.length&&Array.isArray(s.ids)&&s.ids.length&&s.idx<s.ids.length&&s.ids.every(i=>ITEMS[i]);
+  const _load=load;
+  load=function(){_load();put({ids:run.map(it=>ITEMS.indexOf(it)),idx:idx,n:ITEMS.length,T:T,title:document.title,t:Date.now()})};
+  const _next=next;
+  next=function(){const last=revealed&&idx===run.length-1;_next();if(last)put(null);renderResume()};
+  function resume(){const s=get();if(!valid(s))return false;run=s.ids.map(i=>ITEMS[i]);idx=s.idx;T=s.T||0;$('done').hidden=true;show('exam');load();return true}
+  function renderResume(){
+    let b=document.getElementById('resumeBtn');const s=get();
+    if(!valid(s)){if(b)b.remove();return}
+    if(!b){b=document.createElement('button');b.id='resumeBtn';b.type='button';b.className='btn';b.style.cssText='width:100%;padding:16px;font-size:17px';b.onclick=resume;
+      const st=document.getElementById('start');st.insertBefore(b,st.querySelector('.panel'))}
+    b.textContent=`이어서 하기 · ${s.idx+1} / ${s.ids.length}`;
+  }
+  const _build=buildStart;buildStart=function(){_build();renderResume()};
+  $('quit').onclick=()=>{clearInterval(timer);show('start');buildStart()};
+  renderResume();
+  if(/[?&]resume=1/.test(location.search))resume();
+})();
+</script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body></html>
