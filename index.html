@@ -24,6 +24,7 @@ a.s:active{opacity:.7}
   <p class="sub">과목을 고르세요</p>
   <div class="list" id="list"></div>
   <p class="foot" id="foot"></p>
+  <p class="foot" id="dl"><a href="ttaengsi.apk" download style="color:var(--accent);font-weight:700">안드로이드 앱(APK) 다운로드</a></p>
 </div>
 <script>
 const SUBJECTS=[{"file":"ortho.html","title":"치료교정학 기말","desc":"OX · 빈칸 · 단답 · Ceph · 서술 · 실험","n":166}];
@@ -33,6 +34,7 @@ function render(list){
 }
 render(SUBJECTS);
 const online=location.protocol==='https:';
+if(!online||/; wv\)/.test(navigator.userAgent))document.getElementById('dl').hidden=true;
 document.getElementById('foot').textContent=online?'인터넷 연결 시 자동으로 최신 문제를 받아와요.':'오프라인 기본 버전';
 if(online){
   fetch('subjects.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{});
