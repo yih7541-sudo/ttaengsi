@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>땡시</title>
+<style>
+:root{--bg:#f2f3f6;--panel:#fff;--fg:#1a1f2b;--muted:#5d6577;--line:#d8dce5;--accent:#28407a;--accent-fg:#fff;
+--sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--panel:#181c26;--fg:#e5e8f0;--muted:#98a0b3;--line:#2a3040;--accent:#7d9be0;--accent-fg:#0d1220;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:28px;font-weight:900;margin:0;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:4px 0 20px;font-size:14px}
+.list{display:flex;flex-direction:column;gap:10px}
+a.s{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:16px 16px}
+a.s:active{opacity:.7}
+.t{font-size:18px;font-weight:700}
+.d{color:var(--muted);font-size:13px;margin-top:2px}
+.n{float:right;font:700 13px ui-monospace,Menlo,monospace;color:var(--accent)}
+.foot{margin-top:24px;color:var(--muted);font-size:12px}
+</style></head><body>
+<div class="wrap">
+  <h1>땡시</h1>
+  <p class="sub">과목을 고르세요</p>
+  <div class="list" id="list"></div>
+  <p class="foot" id="foot"></p>
+</div>
+<script>
+const SUBJECTS=[{"file":"ortho.html","title":"치료교정학 기말","desc":"OX · 빈칸 · 단답 · Ceph · 서술 · 실험","n":166}];
+function render(list){
+  document.getElementById('list').innerHTML=list.map(s=>
+    `<a class="s" href="${s.file}"><span class="n">${s.n}문항</span><div class="t">${s.title}</div><div class="d">${s.desc||''}</div></a>`).join('');
+}
+render(SUBJECTS);
+const online=location.protocol==='https:';
+document.getElementById('foot').textContent=online?'인터넷 연결 시 자동으로 최신 문제를 받아와요.':'오프라인 기본 버전';
+if(online){
+  fetch('subjects.json',{cache:'no-store'}).then(r=>r.json()).then(render).catch(()=>{});
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body></html>
