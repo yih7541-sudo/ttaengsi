@@ -1,9 +1,17 @@
 [
   {
+    "file": "rpd-final.html",
+    "title": "국소의치 기말 땡시",
+    "desc": "객관식 22 · 기출 주관식 9 · 예상 서술 37",
+    "n": 68,
+    "group": "국소의치"
+  },
+  {
     "file": "rpd.html",
     "title": "국소의치 서술형",
     "desc": "강의록 6개 · 3~4줄 서술형 (구강 내 치료 ~ 교합관계)",
-    "n": 54
+    "n": 54,
+    "group": "국소의치"
   },
   {
     "file": "notes-omfs.html",
