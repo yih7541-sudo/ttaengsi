@@ -1,0 +1,219 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>국소의치 서술형 땡시</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 문제 카드 한 장씩: 위 진행 바, 가운데 문장, 아래 버튼 두 개 */
+:root{
+  --bg:#f2f3f6; --panel:#ffffff; --fg:#1a1f2b; --muted:#5d6577; --line:#d8dce5;
+  --accent:#28407a; --accent-fg:#ffffff; --soft:#e6eaf4; --blank:#b04a1f; --o:#1e7d4f; --x:#c0392b; --warn:#c0392b;
+  --sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10131a; --panel:#181c26; --fg:#e5e8f0; --muted:#98a0b3; --line:#2a3040;
+  --accent:#7d9be0; --accent-fg:#0d1220; --soft:#1f2535; --blank:#f0925f; --o:#5cc98f; --x:#ef6f5e; --warn:#ef6f5e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10131a; --panel:#181c26; --fg:#e5e8f0; --muted:#98a0b3; --line:#2a3040;
+  --accent:#7d9be0; --accent-fg:#0d1220; --soft:#1f2535; --blank:#f0925f; --o:#5cc98f; --x:#ef6f5e; --warn:#ef6f5e; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:26px;font-weight:900;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.label{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:7px 13px;font:500 14px var(--sans);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.chip small{font-family:var(--mono);opacity:.75}
+.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{border:0;border-radius:8px;padding:12px 18px;font:700 15px var(--sans);cursor:pointer;background:var(--accent);color:var(--accent-fg)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hint{font-size:13px;color:var(--muted)}
+.done{margin:0;font-weight:700;color:var(--accent)}
+/* exam */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px 8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.qno{font:700 15px var(--mono);font-variant-numeric:tabular-nums}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tag{font:700 11px var(--sans);padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.tag.gi{background:var(--accent);color:var(--accent-fg)}
+.clock{font:700 34px/1 var(--mono);font-variant-numeric:tabular-nums}
+.clock.low{color:var(--warn)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--accent);width:100%}
+.bar.low i{background:var(--warn)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 20px;min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:10px;cursor:pointer}
+.kind{font:700 12px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.q{font-size:19px;font-weight:700;margin:0;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+.q .b{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--blank);color:var(--blank);text-align:center;margin:0 2px}
+.reveal{border-radius:10px;padding:14px 16px;border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--panel);display:flex;flex-direction:column;gap:6px}
+.reveal .ra{font-size:22px;font-weight:900;word-break:keep-all;overflow-wrap:anywhere}
+.reveal .ra.o{color:var(--o)} .reveal .ra.x{color:var(--x)}
+.reveal .ex{color:var(--muted);font-size:14px;word-break:keep-all}
+.fig{background:#fff;border-radius:8px;overflow:hidden;display:flex;justify-content:center}.fig img{max-height:52vh;width:auto;max-width:100%;display:block}
+.reveal .ra table.t{border-collapse:collapse;font-size:14px;font-weight:500;margin-top:4px}.reveal .ra table.t td,.reveal .ra table.t th{border:1px solid var(--line);padding:4px 8px;vertical-align:top;text-align:left}.reveal .ra table.t th{background:var(--soft)}
+.reveal .ra .tw{overflow-x:auto}.reveal .ra img{max-width:100%;background:#fff;border-radius:6px}.reveal .ra .n{font-size:14px;font-weight:500;color:var(--muted)}
+.reveal .ra.long{font-size:16px;font-weight:700;line-height:1.6}
+.fig{position:relative;cursor:zoom-in}.zh{position:absolute;right:6px;bottom:6px;font:700 11px var(--sans);background:rgba(0,0,0,.6);color:#fff;padding:2px 8px;border-radius:999px}
+.zoom{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));overflow:auto;cursor:zoom-out}.zoom img{max-width:none;width:min(1400px,200vw);height:auto;background:#fff}
+@media (min-width:900px){.zoom img{width:auto;max-width:100%;max-height:100%}}
+.q .opts{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:16px;font-weight:500}
+.reveal .ex b{color:var(--fg)}
+.nav{display:grid;grid-template-columns:auto 1fr;gap:10px}.nav .btn{padding:16px;font-size:17px}
+.flash{animation:fl .35s ease}
+@keyframes fl{from{background:var(--soft)}to{background:var(--bg)}}
+@media (max-width:480px){.clock{font-size:28px}.q{font-size:17px}.card{padding:18px 16px}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none}}
+</style>
+
+<div class="wrap">
+  <section id="start" class="stack">
+    <div>
+      <h1>국소의치 서술형 땡시</h1>
+      <p class="sub">강의록 기반 3~4줄 서술형 54문제. 속으로 답하고 누르면 정답, 한 번 더 누르면 다음 문제.</p>
+    </div>
+    <p class="done" id="done" hidden>끝까지 다 봤어요. 다시 하려면 아래 시작 버튼.</p>
+    <div class="panel stack">
+      <div><div class="label">문제 종류</div><div class="chips" id="kinds"></div></div>
+            <div><div class="label">범위</div><div class="chips" id="chs"></div></div>
+      <div><div class="label">문항당 시간</div><div class="chips" id="times"></div></div>
+      <div><div class="label">순서</div><div class="chips" id="order"></div></div>
+      <div class="row">
+        <button class="btn" id="go" type="button">시작 <span id="cnt"></span></button>
+        <span class="hint">Space / Enter 한 번 = 정답, 한 번 더 = 다음 · ← = 이전</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="exam" class="stack" hidden>
+    <div class="top">
+      <div class="meta">
+        <div><div class="qno" id="qno"></div><div class="tags" id="tags"></div></div>
+        <div class="clock" id="clock"></div>
+      </div>
+      <div class="bar" id="bar"><i id="barI"></i></div>
+    </div>
+    <div class="card" id="card"><div class="kind" id="kind"></div><div class="fig" id="fig" hidden><img id="figimg" alt="문제 그림"><span class="zh">눌러서 크게 보기</span></div><div class="q" id="q"></div></div>
+    <div class="reveal" id="rev" hidden><div class="ra" id="ra"></div><div class="ex" id="rex"></div></div>
+    <div class="nav">
+      <button class="btn ghost" id="bP" type="button">← 이전</button>
+      <button class="btn" id="showBtn" type="button">정답 보기</button>
+      <button class="btn" id="bN" type="button" hidden>다음 문제 →</button>
+    </div>
+    <button class="btn ghost" id="quit" type="button">그만하고 처음으로</button>
+  </section>
+</div>
+<div class="zoom" id="zoom" hidden><img id="zimg" alt="확대 그림"></div>
+
+<script>
+const IMG={};
+const DATA=JSON.parse(JSON.stringify([{"k": "서술", "ch": "Ⅰ. RPD를 위한 구강 내 치료", "q": "RPD 제작 전 잔존치근을 제거해야 하는 경우 3가지를 쓰시오.", "a": "1) 의치가 눌러 통증을 유발할 때\n2) 지대치 옆에 있어 지대치 치주를 악화시킬 때\n3) 촉진 시 만져질 때"}, {"k": "서술", "ch": "Ⅰ. RPD를 위한 구강 내 치료", "q": "과증식성 조직(hyperplastic tissue)의 형태 4가지를 쓰시오.", "a": "1) 섬유성 결절\n2) 유동성 치조제(flabby ridge)\n3) 조직 주름\n4) 구개부 유두상 증식"}, {"k": "서술", "ch": "Ⅰ. RPD를 위한 구강 내 치료", "q": "치조골 높이가 줄어 의치 안정을 방해할 때 수술로 재위치하는 부착 근육 4가지를 쓰시오.", "a": "1) 악설골근\n2) 협근\n3) 이근\n4) 이설근"}, {"k": "서술", "ch": "Ⅰ. RPD를 위한 구강 내 치료", "q": "과각화증·홍색 비후증·궤양이 있을 때 생검과 의치 제작 원칙을 쓰시오.", "a": "1) 의치상·금속구조물 위치와 상관없이 의치 제작 전에 점검\n2) 5mm 이상이면 절개 생검\n3) 2cm 이상이면 여러 부분으로 나눠 생검\n4) 완전히 치유된 뒤 의치 설계를 수정해 제작"}, {"k": "서술", "ch": "Ⅰ. RPD를 위한 구강 내 치료", "q": "의치상이 덮는 점막에 염증·자극이 있을 때 환자에게 교육할 내용 4가지를 쓰시오.", "a": "1) 소독성 구강세정제 사용 (hexamedine은 1주 이상 사용 금지)\n2) 잔존치조제·구개·혀를 부드러운 칫솔로 마사지\n3) 밤에는 의치 탈거\n4) 고단백·저탄수화물·비타민이 풍부한 식사"}, {"k": "서술", "ch": "Ⅰ. RPD를 위한 구강 내 치료", "q": "조직조정재로 연조직을 회복시키는 과정을 순서대로 쓰시오.", "a": "1) 기존 의치의 교합간섭 제거\n2) 기존 의치상을 적절히 확장 (rebasing)\n3) 의치상 조직면을 2mm 균일하게 삭제\n4) 충분한 양의 재료 도포 → 3~4회 교체 → 4주 안에 낫지 않으면 전신질환 상담·구강외과 의뢰"}, {"k": "서술", "ch": "Ⅰ. RPD를 위한 구강 내 치료", "q": "치아 동요도 Grade Ⅰ~Ⅲ의 기준과 지대치로 쓸 수 있는지를 쓰시오.", "a": "1) Grade Ⅰ: 정상 (0.05~0.1mm)\n2) Grade Ⅱ: 정상보다 큼 (1~2mm) → 원인을 제거하면 사용 가능\n3) Grade Ⅲ: 2mm 초과 또는 수직 동요 → 비가역적이라 지대치로 쓸 수 없고 발치"}, {"k": "서술", "ch": "Ⅰ. RPD를 위한 구강 내 치료", "q": "치주 초기질환 치료에 포함되는 처치 4가지 이상을 쓰시오.", "a": "1) 구강위생교육\n2) 치석제거술·치근활택술\n3) 임시 연결고정\n4) 야간 이갈이 장치(nightguard)\n5) 간단한 치아 이동"}, {"k": "서술", "ch": "Ⅰ. RPD를 위한 구강 내 치료", "q": "선택적 교합조정의 목적 4가지 이상을 쓰시오.", "a": "1) 교합력을 고르게 분산해 치아·치주조직 보호\n2) 조기접촉과 외상성 교합 제거\n3) 중심위에서 안정적인 지지(stop) 확보\n4) 편심위에서 원활하고 조화로운 기능운동 유지\n5) 저작효율 향상과 악관절 보호"}, {"k": "서술", "ch": "Ⅰ. RPD를 위한 구강 내 치료", "q": "Schuyler 기준에 따라 작업측 교합조정 시 삭제하는 부위를 쓰시오.", "a": "1) 전치: 상악 전치 설면\n2) 구치: 상악 협측교두\n3) 구치: 하악 설측교두 (BULL)"}, {"k": "서술", "ch": "Ⅱ. 지대치 형성", "q": "건전 법랑질에 지대치를 형성하는 순서 4단계를 쓰시오.", "a": "1) 유도면 형성 (삽입로와 평행)\n2) 과도한 치아 풍융부 삭제\n3) 축면외형 수정 검사 (급속경화 석고 모형으로 서베잉 → 구강 내 수정)\n4) 교합면 레스트 시트 형성"}, {"k": "서술", "ch": "Ⅱ. 지대치 형성", "q": "금관 선반(ledge)을 형성할 때의 원칙 4가지를 쓰시오.", "a": "1) 서베이어를 이용해 삽입로와 평행하게 형성\n2) 유지암이 지대치에 닿기 전에 보상암이 먼저 접촉\n3) 인접면 유도면과 자연스럽게 이행\n4) 치은 1/3과 중간 1/3 경계에 위치하고, 충분히 삭제할 수 있는 치아에만 형성"}, {"k": "서술", "ch": "Ⅱ. 지대치 형성", "q": "선반(ledge)이 하는 역할 3가지를 쓰시오.", "a": "1) 레스트 역할\n2) 지지(support)\n3) 보상(reciprocation) — 보상암이 올라가는 자리"}, {"k": "서술", "ch": "Ⅱ. 지대치 형성", "q": "클라스프를 지지하는 전장금관에서 재료별 서베잉 시점과 유지암 위치를 쓰시오.", "a": "1) 도재: 글레이징 전에 서베잉\n2) 레진: 최종연마 전에 서베잉\n3) 도재는 클라스프를 마모시키므로 글레이징한 곳에 클라스프를 둠\n4) 레진은 레진이 마모되므로 유지암 말단을 금속 위에 둠"}, {"k": "서술", "ch": "Ⅱ. 지대치 형성", "q": "금속도재관에서 서베잉하는 과정을 순서대로 쓰시오.", "a": "1) 협측 도재 부위 wax cutback\n2) 도재 소성 후, 최종 글레이징 전에 survey line 확인·조정\n3) 도재 파절 위험이 있어 연마기구 선택에 유의"}, {"k": "서술", "ch": "Ⅱ. 지대치 형성", "q": "지대치 연결고정(splinting)이 필요한 치아 3가지를 쓰시오.", "a": "1) 치근이 짧거나 가는 단근치 (하악 전치·소구치)\n2) 골흡수 등으로 치관-치근 비가 불리한 치아\n3) 측방압을 견뎌야 하는 3·4·5번, 특히 최후방 지대치"}, {"k": "서술", "ch": "Ⅱ. 지대치 형성", "q": "연결고정을 하면 안 되거나 주의해야 하는 경우 3가지를 쓰시오.", "a": "1) 치주질환 때문에 동요하는 치아 (외상성 교합 때문이면 효과 있음)\n2) 동요도 1도를 넘는 치아 → 같이 묶은 건강한 치아까지 나빠짐\n3) 예후가 불명확한 치아 → 묶지 말고 미리 발치하는 게 유리"}, {"k": "서술", "ch": "Ⅱ. 지대치 형성", "q": "고립지대치를 상황별로 처리하는 방법 3가지를 쓰시오.", "a": "1) 전치부 고립치: 가장 가까운 치아와 연결하거나 무치악 부위를 없애 연속된 치열궁으로 만듦 (심미 향상)\n2) 후방연장 의치상 옆의 고립치: 회전력·수평력을 받으므로 연결고정\n3) 치아지지 RPD의 고립치: 부가적인 지지로 사용 가능"}, {"k": "서술", "ch": "Ⅱ. 지대치 형성", "q": "Splint bar의 적응증 3가지를 쓰시오.", "a": "1) Class Ⅰ·Ⅱ에서 전치부를 상실했을 때 (시소운동 방지)\n2) RPD가 심미적으로 더 낫거나 경제적인 이유가 있을 때 (modification space, Class Ⅳ)\n3) 오랜 치아 상실이나 사고로 골흡수가 심할 때"}, {"k": "서술", "ch": "Ⅲ. 인상재료와 주모형 인상", "q": "알지네이트의 단점 3가지와 장점 3가지를 쓰시오.", "a": "1) 단점: 낮은 인열강도, 낮은 표면재현성, 낮은 체적안정성\n2) 장점: 친수성, 무독성·무착색, 낮은 가격"}, {"k": "서술", "ch": "Ⅲ. 인상재료와 주모형 인상", "q": "폴리설파이드의 단점 3가지를 쓰시오.", "a": "1) 옷에 착색\n2) 나쁜 냄새\n3) 강한 소수성 (레스트 시트·부연결장치 부위에 기포)"}, {"k": "서술", "ch": "Ⅲ. 인상재료와 주모형 인상", "q": "폴리설파이드의 장점 3가지 이상을 쓰시오.", "a": "1) 긴 작업시간 (7~8분)\n2) 매끈한 표면\n3) 높은 인열강도\n4) 낮은 가격"}, {"k": "서술", "ch": "Ⅲ. 인상재료와 주모형 인상", "q": "폴리이써를 쓸 때 주의사항 4가지를 쓰시오.", "a": "1) 경화 후 매우 단단해짐 → 언더컷 최대한 블록아웃\n2) 부가중합형 실리콘보다 영구변형률이 높음\n3) 소독액에 담그지 말고 스프레이로 소독\n4) 2시간 안에 석고 pouring, 건조 보관 (최대 7일)"}, {"k": "서술", "ch": "Ⅲ. 인상재료와 주모형 인상", "q": "부가중합형 실리콘을 쓸 때 주의사항 3가지를 쓰시오.", "a": "1) 라텍스 장갑에 닿으면 중합 방해\n2) 치은압배 재료에 닿아도 중합 방해\n3) 수소가 발생하므로 1시간 뒤에 석고 pouring"}, {"k": "서술", "ch": "Ⅲ. 인상재료와 주모형 인상", "q": "알지네이트의 이액·팽윤에 대비한 인상체 보관 원칙 3가지를 쓰시오.", "a": "1) 공기 중에 오래 두지 말고 바로 pouring (12분 이내)\n2) 바로 못 부으면 젖은 거즈를 넣은 비닐봉지에 밀봉\n3) 물·소독액에 담그지 말고 분무 소독"}, {"k": "서술", "ch": "Ⅲ. 인상재료와 주모형 인상", "q": "다음 석고모형 제작 오류의 결과를 쓰시오.", "a": "1) 물/분말 비율이 너무 낮을 때 → 기포를 포함한 모형\n2) 물/분말 비율이 너무 높을 때 → 약하고 파절되기 쉬운 모형\n3) 인상체를 타액으로부터 충분히 세척하지 않았을 때 → 거칠고 약한 석고 표면\n4) 모형을 너무 빨리 분리하거나 너무 오래 두었을 때 → 약하고 분필 같은 표면"}, {"k": "서술", "ch": "Ⅲ. 인상재료와 주모형 인상", "q": "맞춤트레이를 만드는 과정을 순서대로 쓰시오.", "a": "1) 외형선 그리기\n2) 베이스플레이트 왁스 적용 (블록아웃·릴리프)\n3) 지지점(tissue stop) 형성\n4) 분리제 도포 → 떡상기(dough stage) 레진 적용·손잡이 제작 → 다듬기"}, {"k": "서술", "ch": "Ⅲ. 인상재료와 주모형 인상", "q": "맞춤트레이 외형선을 그릴 때의 원칙 3가지를 쓰시오.", "a": "1) RPD 설계에 들어가는 모든 치아·조직 포함\n2) 가동점막 경계보다 2~3mm 짧게\n3) 트레이와 다른 색 색연필 사용"}, {"k": "서술", "ch": "Ⅲ. 인상재료와 주모형 인상", "q": "맞춤트레이 지지점(tissue stop)을 두는 위치 4가지를 쓰시오.", "a": "1) 연조직보다 잔존치아 절단면에 형성\n2) 대구치·견치 부위의 비기능교두 (견치 팁에는 두지 않음)\n3) 단단한 조직: 잔존 치조정, 경구개\n4) 상악 후구개폐쇄부"}, {"k": "서술", "ch": "Ⅲ. 인상재료와 주모형 인상", "q": "맞춤트레이를 최종인상 24시간 전에 만들어야 하는 이유를 쓰시오.", "a": "트레이 레진은 변형률이 높아서, 24시간이 지나야 변형이 끝난 상태로 인상을 뜰 수 있다."}, {"k": "서술", "ch": "Ⅲ. 인상재료와 주모형 인상", "q": "상악 후방연장에서 이차인상을 거의 뜨지 않는 이유 2가지와, 하악에서 뜨는 이유를 쓰시오.", "a": "1) 상악은 구개 덕분에 유지·지지·안정이 우수함\n2) 상악은 점막이 단단해 잘 변위되지 않고, 이차인상 시 레스트 적합도가 나빠질 수 있음\n3) 하악은 악궁이 좁고 구강저가 낮으며 혀 때문에 조건이 불리함"}, {"k": "서술", "ch": "Ⅳ. 의치의 장착 및 유지관리", "q": "의치 장착 시 오차가 생기는 원인 3가지를 쓰시오.", "a": "1) 치과의사의 기술적 오차·판단 착오\n2) 기공 오차\n3) 사용한 재료 자체의 성질"}, {"k": "서술", "ch": "Ⅳ. 의치의 장착 및 유지관리", "q": "의치 장착일과 24시간 리콜 때의 점검 순서를 각각 쓰시오.", "a": "1) 장착일: 의치상면 오차 → 교합 오차 → 환자 교육\n2) 24시간 리콜: 교합 오차 → 의치상면 오차 → 환자 교육"}, {"k": "서술", "ch": "Ⅳ. 의치의 장착 및 유지관리", "q": "압박지시재료 3가지를 쓰시오.", "a": "1) 경화식물성유 + 산화아연 (PIP)\n2) Fit checker (실리콘 계열, 변연 확인용)\n3) Sorenson&#x27;s Plastic Sore Spot Indicator"}, {"k": "서술", "ch": "Ⅳ. 의치의 장착 및 유지관리", "q": "선택삭제(selective grinding)에서 운동별 삭제 원칙을 쓰시오.", "a": "1) 중심교합: fossa·marginal ridge·cusp incline을 삭제하고 cusp tip은 보존\n2) 작업측: BULL (비기능교두 삭제, 기능교두 보존)\n3) 균형측: 하악 (비기능교두) 조정\n4) 전방운동: 상악 먼저 (MUDL·DUML)"}, {"k": "서술", "ch": "Ⅳ. 의치의 장착 및 유지관리", "q": "환자의 다음 호소에 해당하는 원인을 쓰시오.", "a": "1) &quot;아침엔 맞는데 시간이 지나면 헐겁다&quot; → 교합 오차 (조기접촉으로 의치상이 변위)\n2) &quot;몇 시간 끼면 잇몸이 아프고 근육이 피곤하다&quot; → 수직고경 과다\n3) &quot;볼·혀가 씹힌다&quot; → 수평피개 부족\n4) &quot;구역질이 난다&quot; → 후방부 과연장, 심리적 요인"}, {"k": "서술", "ch": "Ⅳ. 의치의 장착 및 유지관리", "q": "새 의치를 장착할 때 미리 설명해야 할 사항 4가지 이상을 쓰시오.", "a": "1) 외모 변화와 이물감\n2) 과도한 타액 분비, 발음 문제\n3) 저작의 어려움 (6~8주 적응, 부드러운 음식부터)\n4) 혀의 위치\n5) 의치 세정 (치약 사용 금지)과 밤에 빼고 자기"}, {"k": "서술", "ch": "Ⅴ. 적합도 확인과 이차인상", "q": "금속구조물을 구강에 끼우기 전에 확인할 사항 3가지를 쓰시오.", "a": "1) 직접유지장치 등이 끝까지 잘 주조되었는지\n2) 주연결장치가 휘청이지 않는지\n3) 날카로운 부분이 없는지"}, {"k": "서술", "ch": "Ⅴ. 적합도 확인과 이차인상", "q": "주모형에서 금속구조물의 기포를 반드시 확인해야 하는 부위 3가지를 쓰시오.", "a": "1) 레스트\n2) 보상암\n3) 설측판 내면 (유도면)"}, {"k": "서술", "ch": "Ⅴ. 적합도 확인과 이차인상", "q": "선택적 가압인상을 구현하는 방법 4가지를 쓰시오.", "a": "1) 맞춤트레이 왁스 양 조절 (1차 하중부담 부위는 릴리프 최소)\n2) 트레이에 구멍 뚫기 (릴리프 부위)\n3) 인상재의 점도\n4) 인상 채득 시 누르는 압력"}, {"k": "서술", "ch": "Ⅴ. 적합도 확인과 이차인상", "q": "기능인상의 결과 3가지를 쓰시오.", "a": "1) 기능 시 침하 정도 감소\n2) 기능 시 인공치에서도 교합접촉 유지\n3) 캔틸레버로 작용하는 의치상의 움직임 최소화"}, {"k": "서술", "ch": "Ⅴ. 적합도 확인과 이차인상", "q": "후방연장 의치상의 교합력을 줄이기 위한 인공치 관련 방법 3가지를 쓰시오.", "a": "1) 자연치보다 좁은 교합면 (하악 제1대구치 10.8~11mm보다 좁게)\n2) 상악결절·후구치삼각융기에는 배열하지 않아 근원심 길이를 줄임\n3) 교합면에 sluiceway를 형성해 효율 증가"}, {"k": "서술", "ch": "Ⅴ. 적합도 확인과 이차인상", "q": "다음 부위를 릴리프하는 이유를 쓰시오.", "a": "1) 하악 치조정: 외력을 받으면 염증 초래\n2) 후구치삼각융기: 변형 없이 인상해야 함\n3) 절치유두: 절치신경 통로라 작열감 유발\n4) 경구개 정중부: 점막이 얇고 단단해 압박에 약함"}, {"k": "서술", "ch": "Ⅴ. 적합도 확인과 이차인상", "q": "개조모형(altered cast)을 만드는 과정을 순서대로 쓰시오.", "a": "1) 금속구조물 위에 왁스를 깔고 작은 트레이 제작\n2) 구강 내에서 트레이 조정\n3) 레스트시트를 손가락으로 누른 채 변연형성·최종인상 (폐구인상 금지)\n4) 주모형의 무치악부를 잘라내고 새 석고를 부어 개조모형 완성"}, {"k": "서술", "ch": "Ⅵ. 국소의치의 교합관계", "q": "RPD가 적절한 교합관계를 유지하지 못하는 원인 3가지를 쓰시오.", "a": "1) 의치상 지지 부족 (흡수가 심한 Class Ⅰ)\n2) 한 번의 정적인 악간관계 기록만 사용\n3) 부적절한 교합평면 형성"}, {"k": "서술", "ch": "Ⅵ. 국소의치의 교합관계", "q": "레진 중합 후 재부착(lab remounting)이 필요한, 변형의 원인 4가지를 쓰시오.", "a": "1) 의치 형성(waxing) 시의 변형\n2) 석고 매몰재의 경화팽창\n3) 레진 주입 압력에 의한 인공치 이동\n4) 레진 중합수축"}, {"k": "서술", "ch": "Ⅵ. 국소의치의 교합관계", "q": "과로(condylar path) 경사가 얕은 환자의 교합 특징 3가지를 쓰시오.", "a": "1) 교두 높이가 낮음 → 교두를 높게 만들면 교합간섭\n2) 전치부 수직피개 감소\n3) Curve of Spee가 커짐"}, {"k": "서술", "ch": "Ⅵ. 국소의치의 교합관계", "q": "다음 경우에 부여하는 교합양식을 쓰시오.", "a": "1) Kennedy Class Ⅱ: 작업측 접촉만 유지하고 균형측 접촉은 주지 않음\n2) Kennedy Class Ⅲ 치아지지 RPD: 자연치열과 유사\n3) Kennedy Class Ⅳ: 새로 설정한 중심교합에 접촉하고, 편심교합장애 없이 전치부 균형교합"}, {"k": "서술", "ch": "Ⅵ. 국소의치의 교합관계", "q": "상악 Class Ⅰ에서 양측성 균형교합 대신 부여할 수 있는 교합 3가지와 그 조건을 쓰시오.", "a": "1) 견치유도\n2) 군기능교합\n3) 교차교합\n4) 조건: 유도하는 잔존치가 치주적으로 건강하고 동요가 없어야 함"}, {"k": "서술", "ch": "Ⅵ. 국소의치의 교합관계", "q": "모형끼리 직접 교합시켜 악간관계를 정할 수 있는 경우 3가지를 쓰시오.", "a": "1) 대합치가 많을 때\n2) 의치상이 짧을 때\n3) 결손치가 몇 개뿐이고 교합부조화가 없을 때"}, {"k": "서술", "ch": "Ⅵ. 국소의치의 교합관계", "q": "왁스로 악간관계를 기록하기 전에 확인할 사항 3가지를 쓰시오.", "a": "1) 기록 전 교합상태가 만족스러운지 확인\n2) 모형상에 치아가 정확히 재현되었는지 확인\n3) 기록재에서 언더컷·연조직 접촉부·깊은 구 제거"}, {"k": "서술", "ch": "Ⅵ. 국소의치의 교합관계", "q": "기록상(record base)을 만들 때 주의사항 4가지를 쓰시오.", "a": "1) 주모형 블록아웃·릴리프 (너무 두껍지 않게)\n2) 분리제 도포\n3) 견고하도록 최소 두께 1.5~2mm로 압접\n4) 중합 완료 24~48시간 뒤에 첨상하거나 삭제해 수정"}, {"k": "서술", "ch": "Ⅵ. 국소의치의 교합관계", "q": "모형과 바이트가 잘 맞지 않을 때 대처 방법 3가지를 쓰시오.", "a": "1) 환자를 다시 불러 확인\n2) 사진 찍어두기\n3) 모형끼리 맞춰 딱 맞는 위치로 설정 (부정확한 바이트보다 정확할 수 있음)"}, {"k": "서술", "ch": "Ⅵ. 국소의치의 교합관계", "q": "두 번째 내원 때 채득하는 기록 4가지와 각각의 용도를 쓰시오.", "a": "1) 안궁이전 (facebow transfer)\n2) 악간관계 기록 (CR 또는 MIP)\n3) 전방운동기록 → 교합기 수평과두경사 조절\n4) 측방운동기록 → 비작업측 측방과두경사 (Bennett angle) 조절"}]).replace(/img\/[\w.-]+\.(?:jpe?g|png|webp|gif)/g,m=>IMG[m]||m));
+const $=id=>document.getElementById(id);
+let KINDS=[];
+let ITEMS=[],kinds=new Set(KINDS),CHS=[],chs=new Set(),T=0,ORD='seq';
+let run=[],idx=0,timer=null,t0=0,dur=0,revealed=false,actx=null;
+
+(d=>{ITEMS=d;KINDS=[...new Set(d.map(x=>x.k))];kinds=new Set(KINDS);CHS=[...new Set(d.map(x=>x.ch))];chs=new Set(CHS);buildStart()})(DATA);
+
+function chip(text,pressed,on){const b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=text;b.setAttribute('aria-pressed',pressed);b.onclick=on;return b}
+function pool(){return ITEMS.filter(x=>kinds.has(x.k)&&chs.has(x.ch))}
+function buildStart(){
+  const k=$('kinds');k.innerHTML='';
+  k.append(chip('전체',kinds.size===KINDS.length,()=>{kinds=kinds.size===KINDS.length?new Set():new Set(KINDS);buildStart()}));
+  KINDS.forEach(v=>{const n=ITEMS.filter(x=>x.k===v&&chs.has(x.ch)).length;k.append(chip(`${v} <small>${n}</small>`,kinds.has(v),()=>{kinds.has(v)?kinds.delete(v):kinds.add(v);buildStart()}))});
+  const c=$('chs');c.innerHTML='';
+  CHS.forEach(v=>{const n=ITEMS.filter(x=>x.ch===v&&kinds.has(x.k)).length;c.append(chip(`${v} <small>${n}</small>`,chs.has(v),()=>{chs.has(v)?chs.delete(v):chs.add(v);buildStart()}))});
+  const t=$('times');t.innerHTML='';[0,5,10,15,20].forEach(v=>t.append(chip(v?v+'초':'무제한',T===v,()=>{T=v;buildStart()})));
+  const o=$('order');o.innerHTML='';[['seq','순서대로'],['rnd','섞기']].forEach(([key,l])=>o.append(chip(l,ORD===key,()=>{ORD=key;buildStart()})));
+  const n=pool().length;$('cnt').textContent=`· ${n}문항`;$('go').disabled=!n;
+}
+function show(id){['start','exam'].forEach(k=>$(k).hidden=k!==id);window.scrollTo(0,0)}
+function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=1320;g.gain.setValueAtTime(.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.25);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.25)}catch(e){}}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function fmtQ(s){return esc(s).replace(/\(\s{2,}\)|\(\s*\)/g,'<span class="b">( )</span>').replace(/\n/g,'<br>')}
+
+function begin(list){
+  run=list.slice();if(ORD==='rnd'){for(let i=run.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[run[i],run[j]]=[run[j],run[i]]}}
+  idx=0;$('done').hidden=true;show('exam');load();
+}
+$('go').onclick=()=>begin(pool());
+$('quit').onclick=()=>{clearInterval(timer);show('start');buildStart()};
+
+function load(){
+  const it=run[idx];revealed=false;
+  $('qno').textContent=`${idx+1} / ${run.length}`;
+  $('tags').innerHTML=`<span class="tag${it.k.startsWith('기출')?' gi':''}">${it.k}</span><span class="tag">${it.ch}</span>`;
+  $('kind').textContent=it.k;
+  $('fig').hidden=!it.img;if(it.img)$('figimg').src=it.img;
+  $('q').innerHTML=it.q.replace(/\(\s{2,}\)|\(\s*\)/g,'<span class="b">( )</span>');
+  $('rev').hidden=true;$('bN').hidden=true;$('showBtn').hidden=false;$('bP').disabled=idx===0;
+  const w=document.querySelector('.wrap');w.classList.remove('flash');void w.offsetWidth;w.classList.add('flash');
+  clearInterval(timer);
+  const timed=T>0;$('clock').hidden=!timed;$('bar').hidden=!timed;
+  if(timed){dur=T*1000*(it.k.endsWith('서술')?3:it.k.endsWith('객관식')?2:1);t0=performance.now();timer=setInterval(tick,50);tick()}
+}
+function tick(){
+  const left=Math.max(0,dur-(performance.now()-t0));
+  $('clock').textContent=(left/1000).toFixed(1);
+  const low=left<2000;$('clock').classList.toggle('low',low);$('bar').classList.toggle('low',low);
+  $('barI').style.width=(left/dur*100)+'%';
+  if(left<=0)reveal();
+}
+function reveal(){
+  if(revealed)return;clearInterval(timer);revealed=true;
+  const it=run[idx],ra=$('ra');
+  ra.className='ra'+(it.k.endsWith('OX')?(it.a.startsWith('O')?' o':' x'):'')+(it.a.length>40?' long':'');
+  ra.innerHTML=it.a.replace(/\n/g,'<br>').replace(/<table/g,'<div class="tw"><table').replace(/<\/table>/g,'</table></div>');
+  $('rex').innerHTML=it.e||'';$('rex').hidden=!it.e;
+  $('rev').hidden=false;$('bN').hidden=false;$('showBtn').hidden=true;
+  if(T>0)beep();
+}
+function next(){if(!revealed)return;idx++;if(idx<run.length)load();else{clearInterval(timer);show('start');buildStart();$('done').hidden=false}}
+function back(){if(idx>0){idx--;load()}}
+$('showBtn').onclick=reveal;$('bN').onclick=next;$('bP').onclick=back;
+$('card').onclick=()=>revealed?next():reveal();
+$('fig').onclick=e=>{e.stopPropagation();$('zimg').src=$('figimg').src;$('zoom').hidden=false};
+$('zoom').onclick=()=>$('zoom').hidden=true;
+document.addEventListener('keydown',e=>{
+  if($('exam').hidden)return;
+  if(!$('zoom').hidden){if(e.key==='Escape'||e.key===' '||e.key==='Enter'){e.preventDefault();$('zoom').hidden=true}return}
+  const k=e.key.toLowerCase();
+  if(!revealed&&(k===' '||k==='enter')){e.preventDefault();reveal()}
+  else if(revealed&&(k===' '||k==='enter'||k==='arrowright')){e.preventDefault();next()}
+  else if(k==='arrowleft'||k==='backspace'){e.preventDefault();back()}
+});
+</script>
+
+<script id="resume-js">
+// 진행 상황 기억: 푼 위치·순서·설정을 이 폰에 저장하고, 다시 들어오면 이어서 하기
+(function(){
+  const KEY='ttaengsi:'+(location.pathname.split('/').pop()||'index.html');
+  const get=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+  const put=v=>{try{v?localStorage.setItem(KEY,JSON.stringify(v)):localStorage.removeItem(KEY)}catch(e){}};
+  const valid=s=>s&&s.n===ITEMS.length&&Array.isArray(s.ids)&&s.ids.length&&s.idx<s.ids.length&&s.ids.every(i=>ITEMS[i]);
+  const _load=load;
+  load=function(){_load();put({ids:run.map(it=>ITEMS.indexOf(it)),idx:idx,n:ITEMS.length,T:T,title:document.title,t:Date.now()})};
+  const _next=next;
+  next=function(){const last=revealed&&idx===run.length-1;_next();if(last)put(null);renderResume()};
+  function resume(){const s=get();if(!valid(s))return false;run=s.ids.map(i=>ITEMS[i]);idx=s.idx;T=s.T||0;$('done').hidden=true;show('exam');load();return true}
+  function renderResume(){
+    let b=document.getElementById('resumeBtn');const s=get();
+    if(!valid(s)){if(b)b.remove();return}
+    if(!b){b=document.createElement('button');b.id='resumeBtn';b.type='button';b.className='btn';b.style.cssText='width:100%;padding:16px;font-size:17px';b.onclick=resume;
+      const st=document.getElementById('start');st.insertBefore(b,st.querySelector('.panel'))}
+    b.textContent=`이어서 하기 · ${s.idx+1} / ${s.ids.length}`;
+  }
+  const _build=buildStart;buildStart=function(){_build();renderResume()};
+  $('quit').onclick=()=>{clearInterval(timer);show('start');buildStart()};
+  renderResume();
+  if(/[?&]resume=1/.test(location.search))resume();
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>
