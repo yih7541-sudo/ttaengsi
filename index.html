@@ -30,14 +30,14 @@ a.s:active{opacity:.7}
   <p class="foot" id="dl"><a href="ttaengsi.apk" download style="color:var(--accent);font-weight:700">안드로이드 앱(APK) 다운로드</a></p>
 </div>
 <script>
-const SUBJECTS=[{"file": "pedo.html", "title": "소아 소수술 사진", "desc": "유치 발치 · 유착·매복·과잉치 · 연조직 소수술 · 치아종 등", "n": 105}, {"file": "denture.html", "title": "총의치 기말", "desc": "교과서 14~19장 · 22장 기출 + 신규 OX", "n": 277}, {"file": "fixed.html", "title": "고정성보철 기말", "desc": "11장 금속-도재 · 17장 레진접착 고정성보철물", "n": 493}, {"file": "omfs.html", "title": "구강악안면외과", "desc": "보철을 위한 외과수술 · 외상·골절 · 임플란트", "n": 76}, {"file": "ortho.html", "title": "치료교정학 기말", "desc": "OX · 빈칸 · 단답 · Ceph · 서술 · 실험", "n": 166}];
+const SUBJECTS=[{"file": "notes-omfs.html", "title": "구강악안면외과 기말 정리", "desc": "카드 뉴스 · 보철을 위한 외과수술 · 임플란트 · 외상", "n": 99, "unit": "장"}, {"file": "pedo.html", "title": "소아 소수술 사진", "desc": "유치 발치 · 유착·매복·과잉치 · 연조직 소수술 · 치아종 등", "n": 105}, {"file": "denture.html", "title": "총의치 기말", "desc": "교과서 14~19장 · 22장 기출 + 신규 OX", "n": 277}, {"file": "fixed.html", "title": "고정성보철 기말", "desc": "11장 금속-도재 · 17장 레진접착 고정성보철물", "n": 493}, {"file": "omfs.html", "title": "구강악안면외과", "desc": "보철을 위한 외과수술 · 외상·골절 · 임플란트", "n": 76}, {"file": "ortho.html", "title": "치료교정학 기말", "desc": "OX · 빈칸 · 단답 · Ceph · 서술 · 실험", "n": 166}];
 function prog(file){try{const s=JSON.parse(localStorage.getItem('ttaengsi:'+file)||'null');return s&&s.ids&&s.idx<s.ids.length?s:null}catch(e){return null}}
 function render(list){
   const ps=list.map(s=>({s,p:prog(s.file)})).filter(x=>x.p).sort((a,b)=>b.p.t-a.p.t);
   const recent=ps.length?`<a class="s" href="${ps[0].s.file}?resume=1" style="border-left-color:#1e7d4f;margin-bottom:10px"><span class="n" style="color:#1e7d4f">${ps[0].p.idx+1} / ${ps[0].p.ids.length}</span><div class="t">이어서 공부하기</div><div class="d">${ps[0].s.title}</div></a>`:'';
   document.getElementById('recent').innerHTML=recent;
   document.getElementById('list').innerHTML=list.map(s=>{const p=prog(s.file);
-    return `<a class="s" href="${s.file}"><span class="n">${p?`${p.idx+1} / ${p.ids.length}`:s.n+'문항'}</span><div class="t">${s.title}</div><div class="d">${s.desc||''}</div>${p?`<div class="pb"><i style="width:${Math.round(p.idx/p.ids.length*100)}%"></i></div>`:''}</a>`}).join('');
+    return `<a class="s" href="${s.file}"><span class="n">${p?`${p.idx+1} / ${p.ids.length}`:s.n+(s.unit||'문항')}</span><div class="t">${s.title}</div><div class="d">${s.desc||''}</div>${p?`<div class="pb"><i style="width:${Math.round(p.idx/p.ids.length*100)}%"></i></div>`:''}</a>`}).join('');
 }
 window.addEventListener('pageshow',()=>render(LAST));
 let LAST=SUBJECTS;render(SUBJECTS);
