@@ -215,5 +215,29 @@ document.addEventListener('keydown',e=>{
   if(/[?&]resume=1/.test(location.search))resume();
 })();
 </script>
+<style id="jump-css">
+.jstrip{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.jstrip::-webkit-scrollbar{display:none}
+.jstrip button{flex:0 0 auto;min-width:38px;height:34px;padding:0 6px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:700 13px var(--mono);cursor:pointer;scroll-snap-align:center}
+.jstrip button.seen{background:var(--soft);color:var(--fg)}
+.jstrip button.cur{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+</style>
+<script id="jump-js">
+// 문항 번호 줄: 가로로 밀어서 원하는 문제로 바로 이동
+(function(){
+  const top=document.querySelector('#exam .top');if(!top)return;
+  const strip=document.createElement('div');strip.className='jstrip';strip.id='jstrip';strip.setAttribute('aria-label','문항 바로가기');top.appendChild(strip);
+  let built=null;const seen=new Set();
+  function build(){strip.innerHTML=run.map((_,i)=>`<button type="button" data-i="${i}">${i+1}</button>`).join('');built=run;seen.clear()}
+  function mark(){
+    if(built!==run)build();
+    seen.add(idx);
+    strip.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('cur',i===idx);b.classList.toggle('seen',seen.has(i)&&i!==idx)});
+    const c=strip.children[idx];if(c){const l=c.offsetLeft-strip.clientWidth/2+c.offsetWidth/2;strip.scrollTo({left:l,behavior:'smooth'})}
+  }
+  strip.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();idx=+b.dataset.i;load()});
+  const _l=load;load=function(){_l();mark()};
+})();
+</script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body></html>
