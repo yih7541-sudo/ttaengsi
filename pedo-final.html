@@ -275,7 +275,15 @@ document.addEventListener('keydown',e=>{
   const txt=h=>{const d=document.createElement('div');d.innerHTML=String(h||'').replace(/<br\s*\/?>/gi,'\n').replace(/<div/gi,'\n<div').replace(/<\/(div|p|li|tr)>/gi,'\n').replace(/<\/t[dh]>/gi,' | ');return d.textContent.replace(/\n{3,}/g,'\n\n').trim()};
   const cut=(s,n)=>s.length>n?s.slice(0,n)+'…':s;
   const subject=document.title.replace(/\s*땡시\s*$/,'');
-  function open(q){const url='https://claude.ai/new?q='+encodeURIComponent(q);window.open(url,'_blank')||(location.href=url)}
+  // 질문을 클립보드에 복사한 뒤, 정해둔 질문용 대화를 연다 (붙여넣기만 하면 됨)
+  const CHAT='https://claude.ai/chat/708dfd1d-8c31-45a3-b9fa-a54f6f54ad8b';
+  function copy(t){
+    try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand('copy');a.remove();if(ok)return Promise.resolve()}catch(e){}
+    return navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()}
+  function toast(m){let d=document.getElementById('asktoast');if(!d){d=document.createElement('div');d.id='asktoast';d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:50;background:#1a1f2b;color:#fff;padding:12px 16px;border-radius:10px;font:700 14px var(--sans);max-width:86vw;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25)';document.body.appendChild(d)}d.textContent=m;d.hidden=false}
+  function open(q){
+    copy(q).then(()=>toast('질문을 복사했어요. Claude 입력창에 붙여넣기 하세요'),()=>toast('복사가 안 됐어요. Claude만 열게요'))
+      .finally(()=>setTimeout(()=>{const d=document.getElementById('asktoast');if(d)d.hidden=true;window.open(CHAT,'_blank')||(location.href=CHAT)},900))}
   const row=document.querySelector('#exam .quitrow'),quit=document.getElementById('quit');
   if(row&&typeof run!=='undefined'){
     const b=document.createElement('a');b.className='askbtn';b.href='#';b.innerHTML=ICON;b.setAttribute('aria-label','Claude에게 물어보기');b.title='Claude에게 물어보기';
