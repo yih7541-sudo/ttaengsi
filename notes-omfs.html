@@ -34,6 +34,9 @@ h2{font-size:23px;font-weight:900;margin:0 0 14px;line-height:1.35;letter-spacin
 .body ul ul,.body ol ul{margin-top:2px}
 .body ul ul li{font-size:15.5px;color:var(--fg)}
 .body b{color:var(--accent)}
+.body .gi{display:inline-block;font-size:12px;font-weight:700;color:var(--star);border:1px solid var(--star);border-radius:999px;padding:0 7px;margin-left:4px;line-height:1.5;vertical-align:1px}
+.body table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}.body table.t th,.body table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.body table.t th{background:var(--soft)}
+.st.mid{background:var(--accent)}
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;width:100%;margin:0 auto;padding:8px 16px max(14px,env(safe-area-inset-bottom,0px))}
 .btn{border:0;border-radius:10px;padding:15px;font:700 16px var(--sans);cursor:pointer;background:var(--accent);color:var(--accent-fg)}
 .btn.ghost{background:var(--panel);color:var(--fg);border:1px solid var(--line)}
@@ -66,7 +69,7 @@ function render(dir){
   const c=CARDS[list[pos]];
   $('sec').textContent=c.sec;$('no').textContent=`${pos+1} / ${list.length}`;
   $('barI').style.width=((pos+1)/list.length*100)+'%';
-  $('st').hidden=!c.star;$('ttl').textContent=c.title;$('body').innerHTML=c.html;
+  $('st').hidden=!(c.star||c.tag);$('st').textContent=c.tag?(c.star?'★ ':'')+c.tag:'★ 기출';$('st').classList.toggle('mid',!c.star);$('ttl').textContent=c.title;$('body').innerHTML=c.html;
   const card=$('card');card.scrollTop=0;card.classList.remove('in-r','in-l');if(dir){void card.offsetWidth;card.classList.add(dir>0?'in-r':'in-l')}
   $('prev').disabled=pos===0;$('next').textContent=pos===list.length-1?'처음으로':'다음 →';
   save();
