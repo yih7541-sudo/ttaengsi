@@ -22,6 +22,7 @@ button.s{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;bo
 .grp.open>.gh{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .gl{display:flex;flex-direction:column;gap:8px;padding:8px 0 4px 14px;border-left:3px solid #7a4fbf;margin-left:8px}
 a.s.sub{padding:12px 14px}a.s.sub .t{font-size:16px}
+.ex{display:inline-block;font:700 12px ui-monospace,Menlo,monospace;color:#b04a1f;margin-right:6px}
 .foot{margin-top:24px;color:var(--muted);font-size:12px}
 </style></head><body>
 <div class="wrap">
@@ -34,19 +35,19 @@ a.s.sub{padding:12px 14px}a.s.sub .t{font-size:16px}
   <p class="foot" id="dl"><a href="ttaengsi.apk" download style="color:var(--accent);font-weight:700">안드로이드 앱(APK) 다운로드</a></p>
 </div>
 <script>
-const SUBJECTS=[{"file": "rpd-final.html", "title": "국소의치 기말 땡시", "desc": "객관식 22 · 기출 주관식 9 · 예상 서술 37", "n": 68, "group": "국소의치"}, {"file": "rpd.html", "title": "국소의치 서술형", "desc": "강의록 6개 · 3~4줄 서술형 (구강 내 치료 ~ 교합관계)", "n": 54, "group": "국소의치"}, {"file": "pedo-final.html", "title": "소아외상·소수술 기말 땡시", "desc": "빈칸 101 · 모두 고르시오 22 · 서술형 57 · 사진 134", "n": 314, "group": "소아외상·소수술"}, {"file": "notes-pedo.html", "title": "소아외상·소수술 강의록 정리", "desc": "카드 뉴스 · 발치 · 소수술 · 치성감염 · 중간 외상 핵심", "n": 42, "unit": "장", "group": "소아외상·소수술"}, {"file": "omfs.html", "title": "구강악안면외과 땡시", "desc": "보철을 위한 외과수술 · 외상·골절 · 임플란트", "n": 76, "group": "구강악안면외과"}, {"file": "notes-omfs.html", "title": "구강악안면외과 기말 정리", "desc": "카드 뉴스 · 보철을 위한 외과수술 · 임플란트 · 외상", "n": 99, "unit": "장", "group": "구강악안면외과"}, {"file": "denture.html", "title": "총의치 기말", "desc": "교과서 14~19장 · 22장 기출 + 신규 OX", "n": 277}, {"file": "fixed.html", "title": "고정성보철 기말", "desc": "11장 금속-도재 · 17장 레진접착 고정성보철물", "n": 493}, {"file": "ortho.html", "title": "치료교정학 기말", "desc": "OX · 빈칸 · 단답 · Ceph · 서술 · 실험", "n": 166}];
+const SUBJECTS=[{"file": "ortho.html", "title": "치료교정학 기말", "desc": "OX · 빈칸 · 단답 · Ceph · 서술 · 실험", "n": 166, "exam": "12/8(화) 11시"}, {"file": "omfs.html", "title": "구강악안면외과 땡시", "desc": "보철을 위한 외과수술 · 외상·골절 · 임플란트", "n": 76, "group": "구강악안면외과", "exam": "12/9(수) 9시"}, {"file": "notes-omfs.html", "title": "구강악안면외과 기말 정리", "desc": "카드 뉴스 · 보철을 위한 외과수술 · 임플란트 · 외상", "n": 99, "unit": "장", "group": "구강악안면외과", "exam": "12/9(수) 9시"}, {"file": "denture.html", "title": "총의치 기말", "desc": "교과서 14~19장 · 22장 기출 + 신규 OX", "n": 277, "exam": "12/9(수) 13시"}, {"file": "pedo-final.html", "title": "소아외상·소수술 기말 땡시", "desc": "빈칸 101 · 모두 고르시오 22 · 서술형 57 · 사진 134", "n": 314, "group": "소아외상·소수술", "exam": "12/11(금) 13시"}, {"file": "notes-pedo.html", "title": "소아외상·소수술 강의록 정리", "desc": "카드 뉴스 · 발치 · 소수술 · 치성감염 · 중간 외상 핵심", "n": 42, "unit": "장", "group": "소아외상·소수술", "exam": "12/11(금) 13시"}, {"file": "rpd-final.html", "title": "국소의치 기말 땡시", "desc": "객관식 22 · 기출 주관식 9 · 예상 서술 37", "n": 68, "group": "국소의치", "exam": "12/14(월) 13시"}, {"file": "rpd.html", "title": "국소의치 서술형", "desc": "강의록 6개 · 3~4줄 서술형 (구강 내 치료 ~ 교합관계)", "n": 54, "group": "국소의치", "exam": "12/14(월) 13시"}, {"file": "fixed.html", "title": "고정성보철 기말", "desc": "11장 금속-도재 · 17장 레진접착 고정성보철물", "n": 493, "exam": "12/15(화) 9시"}];
 function prog(file){try{const s=JSON.parse(localStorage.getItem('ttaengsi:'+file)||'null');return s&&s.ids&&s.idx<s.ids.length?s:null}catch(e){return null}}
 function render(list){
   const ps=list.map(s=>({s,p:prog(s.file)})).filter(x=>x.p).sort((a,b)=>b.p.t-a.p.t);
   const recent=ps.length?`<a class="s" href="${ps[0].s.file}?resume=1" style="border-left-color:#1e7d4f;margin-bottom:10px"><span class="n" style="color:#1e7d4f">${ps[0].p.idx+1} / ${ps[0].p.ids.length}</span><div class="t">이어서 공부하기</div><div class="d">${ps[0].s.title}</div></a>`:'';
   document.getElementById('recent').innerHTML=recent;
   const card=(s,sub)=>{const p=prog(s.file);
-    return `<a class="s${sub?' sub':''}" href="${s.file}"><span class="n">${p?`${p.idx+1} / ${p.ids.length}`:s.n+(s.unit||'문항')}</span><div class="t">${s.title}</div><div class="d">${s.desc||''}</div>${p?`<div class="pb"><i style="width:${Math.round(p.idx/p.ids.length*100)}%"></i></div>`:''}</a>`};
+    return `<a class="s${sub?' sub':''}" href="${s.file}"><span class="n">${p?`${p.idx+1} / ${p.ids.length}`:s.n+(s.unit||'문항')}</span><div class="t">${s.title}</div><div class="d">${s.exam&&!sub?`<span class="ex">${s.exam}</span>`:''}${s.desc||''}</div>${p?`<div class="pb"><i style="width:${Math.round(p.idx/p.ids.length*100)}%"></i></div>`:''}</a>`};
   // 같은 group끼리 묶어서 펼치는 칸으로
   const out=[],seen={};
   list.forEach(s=>{if(!s.group){out.push(card(s));return}if(seen[s.group])return;seen[s.group]=1;
     const ch=list.filter(x=>x.group===s.group);const open=OPEN.has(s.group);const q=ch.filter(x=>!x.unit).reduce((a,x)=>a+x.n,0),cd=ch.filter(x=>x.unit).reduce((a,x)=>a+x.n,0);const tot=[q?q+'문항':'',cd?cd+'장':''].filter(Boolean).join(' · ');
-    out.push(`<div class="grp${open?' open':''}"><button type="button" class="s gh" data-g="${s.group}"><span class="n">${tot} ${open?'▲':'▼'}</span><div class="t">${s.group}</div><div class="d">${ch.map(x=>x.title).join(' · ')}</div></button>${open?'<div class="gl">'+ch.map(x=>card(x,1)).join('')+'</div>':''}</div>`)});
+    out.push(`<div class="grp${open?' open':''}"><button type="button" class="s gh" data-g="${s.group}"><span class="n">${tot} ${open?'▲':'▼'}</span><div class="t">${s.group}</div><div class="d">${s.exam?`<span class="ex">${s.exam}</span>`:''}${ch.map(x=>x.title).join(' · ')}</div></button>${open?'<div class="gl">'+ch.map(x=>card(x,1)).join('')+'</div>':''}</div>`)});
   document.getElementById('list').innerHTML=out.join('');
 }
 let OPEN=new Set();try{OPEN=new Set(JSON.parse(localStorage.getItem('ttaengsi:open')||'[]'))}catch(e){}
