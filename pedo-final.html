@@ -242,5 +242,26 @@ document.addEventListener('keydown',e=>{
   const _l=load;load=function(){_l();mark()};
 })();
 </script>
+<style id="home-css">
+.homebtn{display:inline-flex;align-items:center;gap:4px;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:6px 13px;font:700 13px var(--sans);cursor:pointer}
+.homerow{margin-bottom:10px}
+.tools a.tb{text-decoration:none;display:inline-flex;align-items:center}
+.quitrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quitrow a.btn{text-align:center;text-decoration:none;display:block}
+</style>
+<script id="home-js">
+// 모든 화면에 홈으로 가는 버튼
+(function(){
+  const H='index.html';
+  const mk=(cls,txt)=>{const a=document.createElement('a');a.href=H;a.className=cls;a.textContent=txt;return a};
+  const start=document.getElementById('start'),quit=document.getElementById('quit');
+  if(start){const r=document.createElement('div');r.className='homerow';r.append(mk('homebtn','← 홈'));start.prepend(r)}
+  if(quit){const w=document.createElement('div');w.className='quitrow';quit.replaceWith(w);w.append(quit,mk('btn ghost','← 홈으로'))}
+  const tools=document.querySelector('.tools');
+  if(tools&&!start){tools.prepend(mk('tb','← 홈'))}
+  const sched=document.querySelector('.wrap h1');
+  if(!start&&!tools&&sched){const r=document.createElement('div');r.className='homerow';r.append(mk('homebtn','← 홈'));sched.before(r)}
+})();
+</script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body></html>

@@ -54,7 +54,7 @@ document.getElementById('list').addEventListener('click',e=>{const b=e.target.cl
 window.addEventListener('pageshow',()=>render(LAST));
 let LAST=SUBJECTS;render(SUBJECTS);
 // 인터넷 될 때 모든 과목 파일을 미리 받아 오프라인용으로 저장
-function warm(list){if(!('serviceWorker' in navigator))return;navigator.serviceWorker.ready.then(()=>{['schedule.html'].concat(list.map(s=>s.file)).forEach(f=>fetch(f).catch(()=>{}))})}
+function warm(list){if(!('serviceWorker' in navigator))return;navigator.serviceWorker.ready.then(()=>{['index.html','schedule.html'].concat(list.map(s=>s.file)).forEach(f=>fetch(f).catch(()=>{}))})}
 const online=location.protocol==='https:';
 if(!online||/; wv\)/.test(navigator.userAgent))document.getElementById('dl').hidden=true;
 document.getElementById('foot').textContent=online?'인터넷 연결 시 자동으로 최신 문제를 받아와요.':'오프라인 기본 버전';
