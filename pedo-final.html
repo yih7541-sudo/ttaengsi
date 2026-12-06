@@ -398,10 +398,12 @@ document.addEventListener('keydown',e=>{
   }
   const isOX=it=>/OX/.test(it.k);
   const ESSAY=/서술|실험|증례|주관식/;
-  function blanksIn(q){return (plain(q).match(/\(\s*[㉠-㉣]?\s*\)|\(\s{2,}\)|\(\s*\)/g)||[]).length}
+  function blanksIn(q){const t=plain(q);const n=(t.match(/\(\s*[㉠-㉣]?\s*\)|\(\s{2,}\)|\(\s*\)/g)||[]).length;const L=new Set((t.match(/\(([A-D])\)/g)||[]));return n+L.size}
   function splitAns(a,n){
     let t=plain(a).trim();
-    let parts=t.split(/\s*[㉠㉡㉢㉣]\s*/).filter(Boolean);
+    let parts=t.split(/\s*\([A-D]\)\s*/).filter(Boolean);
+    if(/\([A-D]\)/.test(t)&&parts.length===n)return parts;
+    parts=t.split(/\s*[㉠㉡㉢㉣]\s*/).filter(Boolean);
     if(parts.length===n)return parts;
     for(const sep of [/\s*\/\s*/,/\s*→\s*/,/\s*,\s*/,/\n+/]){parts=t.split(sep).filter(Boolean);if(parts.length===n)return parts}
     return null;
