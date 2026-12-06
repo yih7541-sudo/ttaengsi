@@ -1,0 +1,303 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>근관치료학 기말 땡시</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 문제 카드 한 장씩: 위 진행 바, 가운데 문장, 아래 버튼 두 개 */
+:root{
+  --bg:#ffffff; --panel:#ffffff; --fg:#1a1f2b; --muted:#5d6577; --line:#d8dce5;
+  --accent:#2f9a68; --accent-fg:#ffffff; --soft:#e3f3ea; --blank:#b04a1f; --o:#1e7d4f; --x:#c0392b; --warn:#c0392b;
+  --sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10131a; --panel:#181c26; --fg:#e5e8f0; --muted:#98a0b3; --line:#2a3040;
+  --accent:#7fd3a6; --accent-fg:#0d1220; --soft:#1f2535; --blank:#f0925f; --o:#5cc98f; --x:#ef6f5e; --warn:#ef6f5e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10131a; --panel:#181c26; --fg:#e5e8f0; --muted:#98a0b3; --line:#2a3040;
+  --accent:#7fd3a6; --accent-fg:#0d1220; --soft:#1f2535; --blank:#f0925f; --o:#5cc98f; --x:#ef6f5e; --warn:#ef6f5e; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:26px;font-weight:900;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.label{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:7px 13px;font:500 14px var(--sans);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.chip small{font-family:var(--mono);opacity:.75}
+.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{border:0;border-radius:8px;padding:12px 18px;font:700 15px var(--sans);cursor:pointer;background:var(--accent);color:var(--accent-fg)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hint{font-size:13px;color:var(--muted)}
+.done{margin:0;font-weight:700;color:var(--accent)}
+/* exam */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px 8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.qno{font:700 15px var(--mono);font-variant-numeric:tabular-nums}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tag{font:700 11px var(--sans);padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.tag.gi{background:var(--accent);color:var(--accent-fg)}
+.clock{font:700 34px/1 var(--mono);font-variant-numeric:tabular-nums}
+.clock.low{color:var(--warn)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--accent);width:100%}
+.bar.low i{background:var(--warn)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 20px;min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:10px;cursor:pointer}
+.kind{font:700 12px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.q{font-size:19px;font-weight:700;margin:0;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+.q .b{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--blank);color:var(--blank);text-align:center;margin:0 2px}
+.reveal{border-radius:10px;padding:14px 16px;border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--panel);display:flex;flex-direction:column;gap:6px}
+.reveal .ra{font-size:22px;font-weight:900;word-break:keep-all;overflow-wrap:anywhere}
+.reveal .ra.o{color:var(--o)} .reveal .ra.x{color:var(--x)}
+.reveal .ex{color:var(--muted);font-size:14px;word-break:keep-all}
+.fig{background:#fff;border-radius:8px;overflow:hidden;display:flex;justify-content:center}.fig img{max-height:52vh;width:auto;max-width:100%;display:block}
+.reveal .ra table.t{border-collapse:collapse;font-size:14px;font-weight:500;margin-top:4px}.reveal .ra table.t td,.reveal .ra table.t th{border:1px solid var(--line);padding:4px 8px;vertical-align:top;text-align:left}.reveal .ra table.t th{background:var(--soft)}
+.reveal .ra .tw{overflow-x:auto}.reveal .ra table.t tr>th:first-child{white-space:nowrap}.reveal .ra img{max-width:100%;background:#fff;border-radius:6px}.reveal .ra .n{font-size:14px;font-weight:500;color:var(--muted)}
+.reveal .ra.long{font-size:16px;font-weight:700;line-height:1.6}
+.fig{position:relative;cursor:zoom-in}.zh{position:absolute;right:6px;bottom:6px;font:700 11px var(--sans);background:rgba(0,0,0,.6);color:#fff;padding:2px 8px;border-radius:999px}
+.zoom{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));overflow:auto;cursor:zoom-out}.zoom img{max-width:none;width:min(1400px,200vw);height:auto;background:#fff}
+@media (min-width:900px){.zoom img{width:auto;max-width:100%;max-height:100%}}
+.q .opts{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:16px;font-weight:500}
+.reveal .ex b{color:var(--fg)}
+.nav{display:grid;grid-template-columns:auto 1fr;gap:10px}.nav .btn{padding:16px;font-size:17px}
+.flash{animation:none}
+@keyframes fl{from{background:var(--soft)}to{background:var(--bg)}}
+@media (max-width:480px){.clock{font-size:28px}.q{font-size:17px}.card{padding:18px 16px}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none}}
+</style>
+
+<div class="wrap">
+  <section id="start" class="stack">
+    <div>
+      <h1>근관치료학 기말 땡시</h1>
+      <p class="sub">족보 57문항 — 객관식 · 빈칸/단답 · 서술/증례. 속으로 답하고 누르면 정답, 한 번 더 누르면 다음 문제.</p>
+    </div>
+    <p class="done" id="done" hidden>끝까지 다 봤어요. 다시 하려면 아래 시작 버튼.</p>
+    <div class="panel stack">
+      <div><div class="label">문제 종류</div><div class="chips" id="kinds"></div></div>
+            <div><div class="label">범위</div><div class="chips" id="chs"></div></div>
+      <div><div class="label">문항당 시간</div><div class="chips" id="times"></div></div>
+      <div><div class="label">순서</div><div class="chips" id="order"></div></div>
+      <div class="row">
+        <button class="btn" id="go" type="button">시작 <span id="cnt"></span></button>
+        <span class="hint">Space / Enter 한 번 = 정답, 한 번 더 = 다음 · ← = 이전</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="exam" class="stack" hidden>
+    <div class="top">
+      <div class="meta">
+        <div><div class="qno" id="qno"></div><div class="tags" id="tags"></div></div>
+        <div class="clock" id="clock"></div>
+      </div>
+      <div class="bar" id="bar"><i id="barI"></i></div>
+    </div>
+    <div class="card" id="card"><div class="kind" id="kind"></div><div class="fig" id="fig" hidden><img id="figimg" alt="문제 그림"><span class="zh">눌러서 크게 보기</span></div><div class="q" id="q"></div></div>
+    <div class="reveal" id="rev" hidden><div class="ra" id="ra"></div><div class="ex" id="rex"></div></div>
+    <div class="nav">
+      <button class="btn ghost" id="bP" type="button">← 이전</button>
+      <button class="btn" id="showBtn" type="button">정답 보기</button>
+      <button class="btn" id="bN" type="button" hidden>다음 문제 →</button>
+    </div>
+    <button class="btn ghost" id="quit" type="button">그만하고 처음으로</button>
+  </section>
+</div>
+<div class="zoom" id="zoom" hidden><img id="zimg" alt="확대 그림"></div>
+
+<script>
+const IMG={};
+const DATA=JSON.parse(JSON.stringify([{"k": "객관식", "ch": "병력 · 전신질환", "q": "다음 병력 중에서 예방적 항생제가 필요치 않은 것은?<div class=\"opts\"><div>① 심장인공판막<\/div><div>② previous history of infective endocarditis<\/div><div>③ 1년 전 liver transplant<\/div><div>④ repaired congenital heart tissue repair<\/div><\/div>", "a": "④ repaired congenital heart tissue repair", "e": "AHA 2007 기준 예방적 항생제 대상: 인공심장판막, 감염성 심내막염 병력, 미수복 청색증성 선천성 심질환, 인공재료로 완전 수복된 선천성 심질환(수복 후 6개월 이내), 수복 후 잔존 결손이 있는 경우, 심장이식 후 판막질환. 수복이 끝나 6개월 이상지난 선천성 심질환은 대상이 아니다. 장기이식(liver transplant) 환자는 면역억제 상태라 주치의와 상의해 투여를 고려하는 대상으로 교재에 들어간다.<br>※ 같은 문제의 다른 보기 세트(joint replacement / insulin dependent DM / repaired congenital heart / 1년 전 liver transplant)로도 출제됨 — 답은 동일하게 repaired congenital heart."}, {"k": "객관식", "ch": "치수생물학 · 미생물학", "q": "치수의 A-δ 신경섬유에 대한 내용으로 틀린 것은?<div class=\"opts\"><div>① 날카롭게 찌르는 듯한 통증<\/div><div>② 느린 전달<\/div><div>③ 다른 곳으로 연관통을 유발하는 일이 드물다<\/div><div>④ 찬 것에 민감하다<\/div><div>⑤ 쉽게 위치를 확인할 수 있다<\/div><\/div>", "a": "② 느린 전달", "e": "A-δ: 유수신경, 빠른 전달, 날카롭고 찌르는 통증, 위치 확인 쉬움, 연관통 드묾, 찬 자극·상아질 자극(유체역학설)에 반응, 낮은 역치(초기 치수염에서 EPT 작은 전류에 반응). C 섬유: 무수, 느린 전달, 둔하고 욱신거리는 통증, 위치 불분명·연관통, 열·염증 매개물질에 반응, 저산소에도 오래 생존."}, {"k": "객관식", "ch": "치수생물학 · 미생물학", "q": "anachoresis에 관한 설명으로 옳지 않은 것은?<div class=\"opts\"><div>① 혈액을 타고 이동하던 세균이 손상이 있는 조직 부위로 빠져나와 그곳에 감염을 일으키는 과정이다<\/div><div>② 판막 손상이 있는 환자에서 아급성 심내막염이 발생한다<\/div><div>③ 혈류 내 세균은 충전되지 않은 근관 내로 들어오지 못한다<\/div><div>④ 림프관에서도 아나코레시스가 일어난다<\/div><div>⑤ 치수감염이 심각하게 진행되어 급성 치근단염이나 농양을 일으킨 경우 균혈증을 유발할 수 있다<\/div><\/div>", "a": "④ 림프관에서도 아나코레시스가 일어난다 (족보 기준)", "e": "Anachoresis: 혈류를 타고 이동하던 미생물이 손상·염증 부위로 빠져나와 정착·감염을 일으키는 과정. 판막 손상 환자의 아급성 심내막염이 대표 예이며, 급성 치근단염·농양은 균혈증을 유발할 수 있다. 실험적으로 혈류 내 세균은 기구조작만 하고 충전하지 않은 근관에는 거의 정착하지 못한다고 보고되었다(교재 110p). 족보 풀이는 ①②③⑤를 옳은 것으로 보고 ④를 답으로 골랐다."}, {"k": "객관식", "ch": "진단 — 병력 청취 · 임상검사", "q": "환자의 자각 증상에 대한 판단으로 옳은 것은?<div class=\"opts\"><div>① 환자의 주소는 치과의사의 판단에 따라서 적어야 한다<\/div><div>② 환자의 주소는 진단에 가장 중요한 근거가 된다<\/div><div>③ 동통의 정도로 근관치료의 필요성을 판단할 수 있다<\/div><div>④ 동통의 지속기간은 알아낼 필요가 없다<\/div><div>⑤ 일시적인 자극에 통증을 보였다가 바로 사라지는 일과적 치수자극은 근관치료의 적응증이다<\/div><\/div>", "a": "② 환자의 주소는 진단에 가장 중요한 근거가 된다", "e": "① 주소는 환자의 말 그대로 기록. ③ 동통의 정도만으로 근관치료 필요성을 판단하기 어렵다. ④ 지속시간도 유용한 정보 (자극 제거 후 지속 → 비가역성). ⑤ 자극 시에만 잠깐 아팠다 사라지는 일과성 치수자극은 근관치료 없이 회복 가능성이 높다."}, {"k": "객관식", "ch": "진단 — 병력 청취 · 임상검사", "q": "임상검사 중 시진과 촉진에 대한 설명 중 틀린 것은?<div class=\"opts\"><div>① 일반적으로 환자의 치아와 치주 조직은 건조시키지 않은 상태로 검사해야 한다<\/div><div>② 치은과 같은 연조직의 염증이 있는 경우는 건강한 치은과 쉽게 감별된다<\/div><div>③ 시진 시 이환된 치아의 인접한 연조직도 포함시켜서 종창의 여부를 확인한다<\/div><div>④ 치관부가 근관치료 후 적절히 수복될 수 있는지를 확인한다<\/div><div>⑤ 눈, 손가락, 탐침을 이용하여 관찰한다<\/div><\/div>", "a": "① 일반적으로 환자의 치아와 치주 조직은 건조시키지 않은 상태로 검사해야 한다", "e": "시진은 밝은 조명 아래 건조시킨 상태로 검사한다(색 변화, 균열, 누공, 종창 관찰). 눈·손가락·탐침 이용, 인접 연조직 종창 확인, 근관치료 후 수복 가능성(치관부 잔존량)도 함께 평가한다."}, {"k": "객관식", "ch": "진단 — 병력 청취 · 임상검사", "q": "치수 생활력 검사에서 허위 양성 반응이 나타나는 경우가 아닌 것은?<div class=\"opts\"><div>① 다근치에서 치수가 부분적으로 괴사되어 1개 치근에서 아직 생활치수를 가진 치아<\/div><div>② 근관 내 액화된 부패치수를 가진 경우<\/div><div>③ 검사할 치아의 건조, 격리가 되지 않았을 때<\/div><div>④ 큰 금속 수복물 등으로 인해 전류가 치주 조직으로 흐르는 경우<\/div><div>⑤ 치근 형성이 불완전한 미성숙한 치아<\/div><\/div>", "a": "⑤ 치근 형성이 불완전한 미성숙한 치아", "e": "미성숙치(치근 미완성)는 신경총 미발달로 생활치인데도 반응이 없는 허위 음성을 보인다. 허위 양성: 다근치 부분 괴사, 액화괴사(전류가 액체를 통해 치주조직으로), 격리·건조 불량, 금속 수복물로 전류가 치주조직에 흐름, 불안한 환자의 과잉반응. 허위 음성: 미성숙치, 외상 직후, 석회화 근관, 진통제·마취·약물 복용, 큰 수복물."}, {"k": "객관식", "ch": "진단 — 병력 청취 · 임상검사", "q": "통증이 심하면 환자는 통증이 하악에서 오는지 상악에서 오는지 모를 수 있다. 이때 해야 하는 검사는?<div class=\"opts\"><div>① 온도검사<\/div><div>② 마취검사<\/div><div>③ 와동형성검사<\/div><div>④ 투과 광선검사<\/div><div>⑤ 교합검사<\/div><\/div>", "a": "② 마취검사", "e": "마취검사: 다른 검사로 원인치를 찾지 못했을 때, 의심 치아(또는 악궁)를 마취해 통증 소실로 원인을 확인. 상·하악 구분이나 연관통 감별에 유용하다. 보통 상악(침윤마취)부터 시행하고, 후방 치아부터 전방으로 진행한다."}, {"k": "객관식", "ch": "진단 — 병력 청취 · 임상검사", "q": "25세 남성. 상악 중절치가 EPT·냉검사에서 정상이었고, 우식 치료 중 치수 노출로 근관치료를 시행했다. 1년 후 정기검사에서 치근단 병소가 있었고 자각 증상은 없으며 타진 시 양성이었다. 진단명과 치료계획은?<div class=\"opts\"><div>① 근첨반흔, 재근관치료<\/div><div>② 근첨반흔, 경과관찰<\/div><div>③ 만성치근단농양, 재근관치료<\/div><div>④ 만성치근단농양, 경과관찰<\/div><div>⑤ 만성치근단치주염, 재근관치료<\/div><\/div>", "a": "⑤ 만성치근단치주염, 재근관치료", "e": "근관치료 후 새로 생긴 치근단 병소 + 타진 양성(치주인대 염증) + 무증상 → 만성(무증상) 치근단 치주염, 실패한 근관치료이므로 재근관치료. 누공이 없으므로 만성 치근단 농양이 아니고, 근첨반흔은 타진·증상이 없고 경계가 명확한 투과상으로 치료가 필요 없는 경우다."}, {"k": "객관식", "ch": "진단 — 병력 청취 · 임상검사", "q": "일회 근관치료가 추천되는 경우는?<div class=\"opts\"><div>① 대부분의 재치료<\/div><div>② 누공이 없는 치근단 병소를 가지고 있고 증상이 없는 실활치수를 가진 치아<\/div><div>③ 해부학적으로나 치료 술식에 있어 어려운 치아<\/div><div>④ 타진에 심한 반응을 보이는 급성 치근단치주염을 가진 치아<\/div><div>⑤ 생활 치수를 가진 치아의 보철 치료를 위한 근관치료<\/div><\/div>", "a": "⑤ 생활 치수를 가진 치아의 보철 치료를 위한 근관치료", "e": "일회 근관치료 증례선택 기준: 해부학적·시술적 어려움이 없음, 환자의 긍정적 수용, 충분한 치료시간, 급성 증상이나 지속적인 삼출물이 없음. 생활치수의 의도적 근관치료(보철 목적)가 대표적 적응증이다. 대부분의 재치료, 어려운 해부학 구조, 타진에 심한 급성 치근단치주염, 누공 없는 병소를 가진 무증상 실활치는 다회 치료(수산화칼슘 첩약)를 권장한다. 근관 해부 (C형 근관)"}, {"k": "객관식", "ch": "근관 해부", "q": "C형 주근관이 상아질에 의해 근심측 독립된 근관과 나뉘는 semicolon(;)형 근관은 Melton 분류의 어디에 속하는가?<div class=\"opts\"><div>① Category 1<\/div><div>② Category 2<\/div><div>③ Category 3 subdivision 1<\/div><div>④ Category 3 subdivision 2<\/div><div>⑤ Category 3 subdivision 3<\/div><\/div>", "a": "② Category 2", "e": "Melton 분류: Category Ⅰ = 분리되지 않고 연속된 C자(continuous C) / Category Ⅱ = semicolon형(C의 한쪽이 상아질로 분리되어 독립 근관) / Category Ⅲ = 2개 이상의 분리된 근관(Fan 분류에서 subdivision 1·2·3으로 세분).<br>※ &quot;분리되지 않고 연속된 형태는?&quot;으로 물으면 Category 1."}, {"k": "객관식", "ch": "근관치료 기구", "q": "재근관치료 시 근관이 솜으로 충전되어 있는 경우 이용하는 기구는?<div class=\"opts\"><div>① smooth broach<\/div><div>② barbed broach<\/div><div>③ Gates-Glidden<\/div><div>④ peeso reamer<\/div><div>⑤ lentulo spiral<\/div><\/div>", "a": "② barbed broach", "e": "Barbed broach: 가시(barb)가 있어 치수조직·솜·페이퍼포인트 제거에 사용. 근관벽에 끼지 않게 근관의 2/3까지만 넣고 회전 후 빼낸다. Smooth broach는 근관 탐색용, GG·Peeso는 근관 상부 확대, Lentulo는 paste 도포용."}, {"k": "객관식", "ch": "근관치료 기구", "q": "단면 디자인에서 radial land가 있는 기구는?<div class=\"opts\"><div>① K3<\/div><div>② ProTaper<\/div><div>③ ProTaper Next<\/div><div>④ TF<\/div><div>⑤ SAF<\/div><\/div>", "a": "① K3", "e": "Radial land 있음: K3, ProFile, GT, LightSpeed. 없음: ProTaper(볼록 삼각형), ProTaper Next(편심 직사각형), TF(삼각형), SAF(속이 빈 격자 구조). Radial land는 근관 중심 유지(centering)와 기구의 휨·파절 저항에 유리하지만 절삭 효율은 떨어진다."}, {"k": "객관식", "ch": "근관치료 기구", "q": "다음 K-type file 중 직경이 3번 Gates-Glidden drill의 최대 직경과 같은 것은?<div class=\"opts\"><div>① 70번<\/div><div>② 80번<\/div><div>③ 90번<\/div><div>④ 100번<\/div><div>⑤ 110번<\/div><\/div>", "a": "③ 90번", "e": "GG drill 최대 직경: #1 0.5 · #2 0.7 · #3 0.9 · #4 1.1 · #5 1.3 · #6 1.5 mm(번호마다 0.2mm 증가). K-file 번호 = D0(mm) × 100 → 0.90mm = #90."}, {"k": "객관식", "ch": "근관치료 기구", "q": "Gates-Glidden drill에 관해 옳은 것은?<div class=\"opts\"><div>① 길이는 17mm, 19mm가 있다<\/div><div>② non-cutting tip을 가지고 있다<\/div><div>③ 근관 중간 부위를 확대하기 위해 사용한다<\/div><div>④ 근관 내에서 부러지면 제거하기 어렵다<\/div><div>⑤ 2번의 최대 직경은 0.9mm이다<\/div><\/div>", "a": "② non-cutting tip을 가지고 있다", "e": "① 길이는 15mm, 19mm(교재 기준). ③ 근관 입구(치관측 1/3) 확대용이다. ④ shank 시작 부위에서 부러지도록 설계되어 근관 밖으로 쉽게 제거된다. ⑤ 2번 최대 직경은 0.7mm. 비절삭 팁, 불꽃 모양 head, 저속 사용, 직선 부위에서만 사용."}, {"k": "객관식", "ch": "근관치료 기구", "q": "6번 Gates-Glidden drill의 최대 직경은?<div class=\"opts\"><div>① 0.9mm<\/div><div>② 1.1mm<\/div><div>③ 1.3mm<\/div><div>④ 1.5mm<\/div><div>⑤ 1.7mm<\/div><\/div>", "a": "④ 1.5mm", "e": "#1 0.5 → 번호마다 0.2mm씩 증가 → #6 = 1.5mm."}, {"k": "객관식", "ch": "근관치료 기구", "q": "회전 운동 방식이 다른 하나는?<div class=\"opts\"><div>① ProTaper<\/div><div>② WaveOne<\/div><div>③ Twisted file<\/div><div>④ BT Race<\/div><div>⑤ Lightspeed<\/div><\/div>", "a": "② WaveOne", "e": "WaveOne·Reciproc은 시계·반시계 방향을 번갈아 회전하는 왕복회전운동(reciprocation). 이 방식은 기구 피로와 파절(taper lock)을 줄이고 단일 파일로 근관 형성이 가능하다. ProTaper, Twisted File, BT-Race, LightSpeed는 연속 회전 방식."}, {"k": "객관식", "ch": "감염관리", "q": "핸드피스나 다른 작동 부품이 달린 기구를 손상 없이 멸균할 수 있으나, 포장 멸균한 기구는 반드시 24시간 정도 환기시켜야하는 멸균법은?<div class=\"opts\"><div>① Glutaraldehyde 멸균<\/div><div>② E.O. gas 멸균<\/div><div>③ 건열 멸균<\/div><div>④ 열전도 멸균<\/div><div>⑤ 고압증기 멸균<\/div><\/div>", "a": "② E.O. gas 멸균", "e": "E.O.(ethylene oxide) gas 멸균: 저온(~50℃)이라 열에 약한 기구도 멸균 가능하나 독성 잔류가스 때문에 장시간 환기가 필요하고 시간이 오래 걸린다. Glutaraldehyde는 침지 화학소독(장시간 시 멸균), 건열은 160℃ 이상, 고압증기는 121℃·15psi(부식 가능)."}, {"k": "단답", "ch": "역사 · 미생물", "q": "감염된 부위의 세균이 인체의 다른 부위로 퍼져 전신 질환을 초래한다는 이론으로, 거의 40년 동안 감염된 치아는 발치해야한다는 분위기가 팽배해 근관치료의 암흑기를 만들었다. 이 이론은?", "a": "Focal infection theory (병소감염설)", "e": "1910년대 William Hunter가 제기. 이후 연구 방법론의 결함이 밝혀지면서 폐기되었고, 근관치료가 다시 보편화되었다."}, {"k": "단답", "ch": "역사 · 미생물", "q": "세균 감염의 한 형태로, 어떤 표면에 부착해 세포외기질을 만들고 세균이 그 안에 섞여 존재하는 것. 선진국에서 의사가 치료하는 인체 감염의 60% 이상이 이런 형태로 알려져 있다.", "a": "세균막(biofilm) 감염", "e": "세포외다당질 기질에 싸여 항생제·소독제·숙주 방어에 저항성이 크다. 근관 내 및 치근단 외부(extraradicular) biofilm은 근관치료 실패의 원인이 된다."}, {"k": "단답", "ch": "역사 · 미생물", "q": "이차감염으로 인한 근관 내에서 자주 발견되는 대표 세균. 근관 내 약제에 대한 저항성이 높고, 특히 수산화칼슘에 강해 pH 11.5까지 견딘다.", "a": "Enterococcus faecalis", "e": "그람 양성 통성 혐기성 구균. 근관치료 실패 치아(이차·지속 감염)에서 우세하며, 상아세관 깊이 침투하고 영양 결핍 상태에서도 생존한다. 양성자 펌프로 내부 pH를 유지해 수산화칼슘에 견딘다. CHX가 효과적이다."}, {"k": "빈칸", "ch": "역사 · 미생물", "q": "치수가 건강하면 상아세관이 노출되어도 쉽게 치수감염이 일어나지 않는데, 이는 치수로부터 유래하는 ( )이나 기타 인체 방어기전에 관계하는 인자들이 상아세관 내에 존재하기 때문이다.", "a": "상아세관액(dentinal fluid)의 외향성 흐름", "e": "치수압에 의한 상아세관액의 바깥쪽 흐름이 세균 침투를 막고, 상아세관액 속 항체(면역글로불린)·보체 등이 방어에 관여한다. 치수가 괴사하면 이 방어가 사라져 세관으로 쉽게 감염된다."}, {"k": "단답", "ch": "역사 · 미생물", "q": "과거에는 근관치료 시 세균배양이 중요하게 여겨졌으나 현재는 그 결과를 중요하게 여기지 않는다. 그 이유는?", "a": "세균배양법으로는 근관 내 모든 세균(특히 편성 혐기성균)을 배양할 수 없기 때문", "e": "위음성이 많아 배양 결과와 치료 예후의 상관성이 낮다. 현재는 철저한 화학·기계적 근관세척과 첩약이 더 중요하다고 본다."}, {"k": "빈칸", "ch": "병력 · 전신질환", "q": "골다공증 치료제인 ( )를 투약하는 환자는 BRONJ의 발생 가능성이 높으므로, 외과적 근관치료가 필요한 경우 투약 중단과 함께 환자의 주치의와 상의해야 한다.", "a": "Bisphosphonate (비스포스포네이트)", "e": "BRONJ = bisphosphonate-related osteonecrosis of the jaw. 파골세포를 억제해 골 개조를 막는다. 주사제와 장기복용에서 위험도가 높으며, 비외과적 근관치료가 발치·외과적 치료보다 안전한 대안이다."}, {"k": "단답", "ch": "병력 · 전신질환", "q": "예방적 항생제 투여가 필요하고 penicillin allergy가 없는 성인의 경우, 2007년 AHA 권고에 따르면 어떤 약을 어떻게 사용해야 하는가?", "a": "Amoxicillin 2g 경구, 시술 30~60분 전 1회", "e": "경구 불가 시 ampicillin 2g IM/IV. 페니실린 알레르기가 있으면 clindamycin 600mg, cephalexin 2g, azithromycin·clarithromycin 500mg 중 하나를 사용한다(소아는 amoxicillin 50mg/kg)."}, {"k": "빈칸", "ch": "진단 — 병력 청취 · 임상검사", "q": "환자의 주소는 대부분 ( )에 대한 것이며, 분별력 있는 질문으로 쉽게 잠정 진단을 할 수 있다. 그 종류, 위치, 지속시간, 원인 등을 물어봐야 한다.", "a": "동통(pain)", "e": "동통의 양상(예리/둔함), 위치(국소/방산), 시작·빈도·지속시간, 유발·완화 요인(온도, 저작, 자세), 자발통 여부를 묻는다."}, {"k": "빈칸", "ch": "진단 — 병력 청취 · 임상검사", "q": "타진 시 인접치와 달리 민감한 반응을 보이면, 이는 치수의 생활력 여부가 아니라 보통 ( )에 염증이 있음을 나타낸다.", "a": "치주인대(치근단 치주조직)", "e": "타진은 치수 생활력 검사가 아니다. 반응 정도는 염증 정도에 비례한다. 교합성 외상, 상악동염, 치주질환, 치수염의 치근단파급에서도 양성이 나올 수 있다."}, {"k": "단답", "ch": "진단 — 병력 청취 · 임상검사", "q": "다음은 어떤 임상검사에 대한 설명인가?<br>· related to periodontal ligament<br>· used to occlusal trauma, sinusitis, periodontal disease, or extension of pulpitis<br>· degree of response directly proportion with degree of inflammation", "a": "타진 검사(percussion test)", "e": "손가락이나 기구 손잡이로 수직·수평 방향을 가볍게 두드리고, 정상 대조치(반대측 동명치)와 비교한다."}, {"k": "단답", "ch": "진단 — 병력 청취 · 임상검사", "q": "검사하려는 치아에서 1mm 이내의 움직임이 관찰될 때 진료기록부에 어떻게 기록하는가?", "a": "2도 동요", "e": "1도: 정상보다 약간 큰 움직임 / 2도: 수평 1mm 이내 / 3도: 수평 1mm 이상 또는 수직 동요. 치아가 수직적인 움직임을 보이면 3도 동요로 기록한다."}, {"k": "빈칸", "ch": "진단 — 병력 청취 · 임상검사", "q": "위 문항처럼 동요도가 있는 치아가 ( )의 질환을 가지고 있으면 배농을 통해 동요도를 줄일 수 있다.", "a": "급성 치근단 농양", "e": "치근단 농양의 동요는 화농성 삼출물의 압력과 염증에 의한 일시적 동요라서, 배농과 근관치료 후 대개 회복된다. 치주질환의 골소실에 의한 동요와 구별해야 한다."}, {"k": "빈칸", "ch": "진단 — 병력 청취 · 임상검사", "q": "All sinus tracts should be traced with a ( ) to locate the sources of the tracts, since it may not lie directly beneath the openings of the surface.", "a": "Gutta-percha cone (#25 정도)", "e": "누공(sinus tract)이 있으면 #25 정도의 GP cone을 저항감이 느껴질 때까지 누공 안으로 조심스럽게 밀어 넣고 방사선사진을 찍어 원인치를 확인한다. 누공 개구부 바로 아래 치아가 원인이 아닐 수 있다."}, {"k": "빈칸", "ch": "진단 — 병력 청취 · 임상검사", "q": "Thermal test 결과 자극을 제거한 후에도 환자가 30초 이상 통증을 호소할 때 ( )을 의심해 보아야 한다.", "a": "비가역적(급성) 치수염", "e": "자극 시에만 짧게 아프고 즉시 사라지면 정상 또는 가역적 치수염이다. 오래 지속되는 통증(lingering pain)은 비가역적 치수염을 뜻한다. 열에 아프고 냉에 완화되면 진행된 비가역적 치수염이다."}, {"k": "단답", "ch": "진단 — 병력 청취 · 임상검사", "q": "한랭검사에 사용되는 재료를 두 가지 쓰시오.", "a": "Ethyl chloride, dichlorodifluoromethane(DDM), 드라이아이스(CO₂ snow), 얼음 막대 중 2가지", "e": "면구에 냉매를 적셔 치관 순·협면 중앙 1/3에 대고 반응을 본다. DDM(-50℃)과 드라이아이스(-78℃)는 큰 수복물이 있는 치아에도 효과적이다. 온열검사에는 가열한 GP·compound를 사용한다."}, {"k": "빈칸", "ch": "진단 — 병력 청취 · 임상검사", "q": "EPT 검사 시에는 법랑질이 얇은 부분, 치수각 쪽을 검사해야 한다. 따라서 전치부에서는 tip을 ( )에 대는 것이 좋다.", "a": "절단 1/3 순면 (절단순면)", "e": "EPT 순서: 건조·격리 → 전도매체(치약) → 치수각 가까운 부위 접촉 → 서서히 전류 증가. 금속 수복물·치은에 닿지 않게한다. EPT는 생활력(신경 반응)만 알려 주며, 치수의 건강도는 판단하지 못한다."}, {"k": "빈칸", "ch": "진단 — 병력 청취 · 임상검사", "q": "전기치수생활검사 시 초기 치수염은 ( )신경의 낮은 역치전위 때문에 작은 전류에도 반응을 나타낸다.", "a": "A-δ (A) 신경", "e": "초기 염증에서는 A-δ 섬유가 과민해져 정상보다 낮은 수치에서 반응한다. 치수 괴사가 진행되면 반응이 없어진다."}, {"k": "빈칸", "ch": "진단 — 병력 청취 · 임상검사", "q": "( )은 가장 믿을 수 있는 치수 생활력 검사이며, 다른 검사가 실패했을 때 시행한다.", "a": "와동형성검사(test cavity)", "e": "마취 없이 저속 bur로 법랑-상아 경계까지 삭제해 통증 유무를 본다. 침습적이라 다른 검사가 불확실할 때(전장관 등)에만 시행한다."}, {"k": "단답", "ch": "진단 — 병력 청취 · 임상검사", "q": "동통을 느끼는 환자에게 다른 검사법으로 원인 치아를 찾아내지 못했을 때에 한해 사용하는 검사로, 원인 치아로 의심되는 치아를 마취해 통증이 사라지는 것으로 원인 치아를 확인한다. 연관통이 있는 경우에도 유용하다.", "a": "마취검사(anesthetic test)", "e": "상·하악 구분이 안 될 때 먼저 시행한다. 침윤마취를 후방 치아부터 하나씩 진행해 통증이 소실되는 치아를 찾는다."}, {"k": "단답", "ch": "진단 — 병력 청취 · 임상검사", "q": "다음 사진(교두에 대고 물게 하는 삼각뿔 모양 플라스틱 기구)에 해당하는 기구의 이름(A)을 쓰고, 이를 사용하는 검사(B)가 무엇인지 쓰시오.", "a": "A: Tooth Slooth B: 교합검사(bite test)", "e": "교두 하나씩 물게 해 저작 시 통증(특히 깨물었다가 뗄 때 순간 통증, rebound pain)을 확인한다. 균열치 진단에 쓴다."}, {"k": "빈칸", "ch": "진단 — 병력 청취 · 임상검사", "q": "균열치아 진단에는 타진검사 반응이나 교합검사를 이용할 수 있으며, 이 외에 균열선을 육안으로 관찰할 수 있는 방법 두 가 지를 쓰시오. (빈칸형: 투과조사를 하거나 ( )나 iodine 염색약으로 염색)", "a": "투과조명검사(transillumination), methylene blue(또는 iodine) 염색", "e": "투과조명검사: 광원을 치아에 대면 균열선에서 빛이 차단되어 경계가 보인다. 염색: 균열선에 색소가 침투해 육안으로 확인할 수 있다. 그 밖에 수복물 제거 후 확대경·현미경 관찰, 치주낭 탐침(좁고 깊은 단일 치주낭)도 쓴다."}, {"k": "단답", "ch": "진단 — 병력 청취 · 임상검사", "q": "원뿔 또는 피라미드 형태의 X선속과 평면 검출기로 피사체의 3차원 체적 정보를 얻어 영상을 재구성하는 촬영법. 2차원 방사선사진에서 볼 수 없던 시술상 오류를 발견할 수 있다. (영어 full name)", "a": "Cone Beam Computed Tomography (CBCT)", "e": "근관 해부(MB2, C형 근관), 치근 파절, 흡수, 천공, 병소 범위 평가에 유용하다. 의료용 CT보다 피폭량이 적고 해상도가 높으나, 금속 artifact가 생긴다."}, {"k": "단답", "ch": "근관 해부", "q": "설명하는 근관의 이름(A)과 이 근관이 주로 나타나는 치아(B)를 쓰시오.<br>· 파일 하나를 근심협측 근관에, 다른 하나를 원심 근관에 넣고 촬영하면 두 파일이 동일한 근관 내에 있는 것처럼 보인다.<br>· GP cone을 많이 추가해 잘 충전해도 개개 근관이 뚜렷하지 않고 넓게 부채 모양으로 충전된다.", "a": "A: C형 근관(C-shaped canal) B: 하악 제2대구치", "e": "근심·원심 치근의 협측(또는 설측)이 융합되어 생긴다. 동양인에서 빈도가 높다(한국인 하악 제2대구치 약 30~40%). 협측 융합부가 얇아 과도한 확대 시 strip perforation 위험이 있어 세척 위주로 형성한다."}, {"k": "빈칸", "ch": "기구 · 파일 규격", "q": "( )은 파일 장축의 수직 절단면에서 삭제 날의 leading edge와 삭제되는 면으로의 수직선이 만나 이루는 각으로 정의하며, 기구의 절삭 효율에 영향을 미치는 구조다.", "a": "Rake angle (경사각)", "e": "Positive rake angle이면 절삭(cutting) 효율이 높다. Negative(대부분의 수동 파일)이면 긁어내는(scraping) 작용을 한 다. Helix angle(날과 장축이 이루는 각)과 구별해야 한다."}, {"k": "단답", "ch": "기구 · 파일 규격", "q": "A는 기구 끝에서 손잡이 방향으로 날의 면을 따라 1mm당 증가하는 직경을 의미하며, ISO 기준에 따르면 hand K-file은 B의 A 값을 갖는다. A, B는?", "a": "A: Taper(경사도) B: 0.02 (2%)", "e": "ISO 규격: 날 길이 16mm, D16 = D0 + 0.32mm. 기구 번호 = D0 × 100. NiTi 회전 기구는 4~12% 등 큰 taper와 가변 taper를 가진다."}, {"k": "단답", "ch": "기구 · 파일 규격", "q": "30번 K-file의 손잡이 색(A)과 D0, D16(B)은?", "a": "A: 파란색 B: D0 0.30mm, D16 0.62mm", "e": "ISO 색상: 15 흰 · 20 노랑 · 25 빨강 · 30 파랑 · 35 초록 · 40 검정(45~80, 90~140도 같은 순서로 반복). 특수 크기: 06 분홍, 08 회색, 10 보라. 10번 K-file은 D0 0.10mm, D16 0.42mm."}, {"k": "단답", "ch": "기구 · 파일 규격", "q": "K-type file 중 직경이 3번 Gates-Glidden drill의 최대 직경과 같은 것은?", "a": "#90 K-file", "e": "GG #3 최대 직경 0.9mm = D0 0.90mm → 90번."}, {"k": "단답", "ch": "기구 · 파일 규격", "q": "꼬인 와이어로 된 기구로 저속 핸드피스에 연결해 사용하며, sealer, 시멘트, 수산화칼슘 등의 paste를 근관 내로 도포하는 데 사용하는 것은?", "a": "Lentulo spiral (paste filler)", "e": "시계 방향(정회전)으로 저속 회전시키며 넣고 뺀다. 역회전하거나 근관벽에 걸리면 파절된다. 근관장보다 1~2mm 짧게 사용한다."}, {"k": "단답", "ch": "기구 · 파일 규격", "q": "근관 입구를 찾고 석회화된 근관을 다루기 위해 고안된 기구. 튼튼한 사각형 단면으로 변형 저항성이 크고, 피라미드 형태의 팁을 가지고 있어 석회화된 근관에 잘 들어간다.", "a": "C+ file (C-pilot 계열 탐색용 파일)", "e": "일반 K-file보다 강성이 높아 좁고 석회화된 근관의 초기 탐색(negotiation)과 glide path 형성에 쓴다. 작은 번호 (#6~#15)로 쓴다."}, {"k": "빈칸", "ch": "근관와동 · 근관장 · 근관형성", "q": "( )은 근관 내로 잠정 근관장만큼 들어가며 그 길이에서 binding을 느낄 수 있는 크기를 선택한다. 이 파일의 size가 #10 이 하이면 그대로 방사선사진을 찍었을 때 너무 작아 판별이 곤란할 수 있다.", "a": "IAF (Initial Apical File)", "e": "IAF는 근첨부 원래 직경을 반영하며, MAF(master apical file)는 보통 IAF보다 3단계 크게 정한다. #10 이하면 #15 이상의 파일로 근관장 사진을 찍는다."}, {"k": "빈칸", "ch": "근관와동 · 근관장 · 근관형성", "q": "A. ( )은 기구를 근관에서 약간 끼는 느낌이 들 때까지 넣은 다음 손잡이를 한 바퀴 이상 돌리는 것이다.<br>B. ( )은 기구를 약간 끼는 느낌이 들 때까지 넣은 다음 손잡이를 약간 회전시키거나 전혀 회전시키지 않고 근관 벽에 대고 삭제한 후 기구를 제거하는 것이다.", "a": "A: Reaming B: Filing", "e": "Reaming은 원형 단면으로 형성되어 직선 근관에 적합하다. Filing은 밀고 당기는 동작으로 벽을 긁어 형성하며, 만곡 근관에서 ledge 위험이 있다. 이 밖에 watch-winding, balanced force(반시계 회전으로 절삭) 기법이 있다."}, {"k": "단답", "ch": "근관와동 · 근관장 · 근관형성", "q": "근관장 조사법은 대표적으로 방사선법과 (A)가 있다. 이외에 다른 방법 2가지를 쓰시오(B). (근관장 측정 방법 5가지를 쓰는 형태로도 출제)", "a": "A: 전자근관장측정기(EAL, apex locator) B: 촉감(tactile sense), paper point 검사, 치근단 조직 반응(환자의 통증 반응) 중 2가지", "e": "촉감은 근첨 협착부의 저항감을 느끼는 방법이다(신뢰도 낮음). Paper point 검사는 근첨부에서 젖는 지점(출혈·삼출물)으로 근첨을 추정한다. 치근단 조직 반응은 마취하지 않은 괴사치에서 파일이 근첨을 넘을 때의 통증을 이용한다. 최종 근관장은 방사선적 근첨에서 0.5~1mm 짧게 정한다."}, {"k": "빈칸", "ch": "근관와동 · 근관장 · 근관형성", "q": "일회 근관치료 시 증례선택 기준 4가지 중 나머지 하나를 적으시오.<br>1) 해부학적 어려움과 시술의 어려움이 없는 경우 2) 환자의 긍정적 수용 3) 치료에 충분한 시간 4) ( )", "a": "급성 증상이나 지속적인 삼출물이 없을 때", "e": "근관 건조가 가능해야 당일 충전할 수 있다. 삼출물이 계속 나오거나 급성 증상이 있으면 수산화칼슘 첩약 후 다회 치료한 다."}, {"k": "단답", "ch": "근관와동 · 근관장 · 근관형성", "q": "근관치료 시 플라스틱으로 된 러버댐 클램프를 쓰는 이유를 쓰시오.", "a": "방사선 투과성이라 근관장 측정·충전 확인 방사선 사진에서 근관과 근첨부를 가리지 않기 때문", "e": "금속 클램프는 방사선 불투과성이라 사진에서 겹쳐 근관이 가려진다. 또한 비금속이라 EAL 측정 시 전류 누출이 없고 치아·수복물(도재) 손상이 적다. 단점은 유지력이 약하고 파절될 수 있다는 것이다."}, {"k": "서술·증례", "ch": "서술·증례", "q": "상악 중절치를 근관치료하고 있다. 술전 방사선 사진을 보고 잠정 근관장을 16mm로 정하고 파일을 넣어 방사선 사진을 찍었다. 파일 끝이 방사선적 근첨에서 치관 방향으로 3mm(또는 3.5mm) 차이가 났다. 최종 근관장을 방사선법으로 어떻게 정할지 쓰시오.", "a": "파일 끝과 근첨 사이 거리가 2mm 이상이면 오차가 크므로, 차이만큼 더한 길이(16+3 = 19mm, 3.5mm면 19.5mm)로 TWL을 수정해 파일을 다시 넣고 방사선 사진을 또 찍는다. 파일 끝과 방사선적 근첨의 거리가 0.5~1mm 범위에 들어올 때까지 반복하고, 그 길이(방사선적 근첨에서 0.5~1mm 짧게)를 최종 근관장(WL)으로 정한다."}, {"k": "서술·증례", "ch": "서술·증례", "q": "K-file #90과 3번 Gates-Glidden drill에 대해 아는 대로 서술하시오. (모양, 형태, 직경 등)", "a": "<table class=\"t\"><tr><th><\/th><th>K-file #90<\/th><th>GG drill #3<\/th><\/tr><tr><th>사용<\/th><td>수동(hand) 기구<\/td><td>엔진(저속 contra-angle) 구동<\/td><\/tr><tr><th>형태<\/th><td>정사각형(또는 삼각형) 단면 강선을 꼬아 만든 날, 날 길이 16mm, 2% taper<\/td><td>긴 shank 끝의 짧은 불꽃(flame) 모양 head, 비절삭 안전팁<\/td><\/tr><tr><th>직경<\/th><td>D0 0.90mm, D16 1.22mm<\/td><td>최대 직경 0.9mm(#1 0.5부터 0.2씩 증가), shank 표식 3줄<\/td><\/tr><tr><th>길이<\/th><td>21·25·31mm 등<\/td><td>15mm, 19mm<\/td><\/tr><tr><th>손잡이<\/th><td>흰색(#45·#90 계열)<\/td><td>—<\/td><\/tr><tr><th>용도<\/th><td>근첨·근관 전장 형성(reaming/filing)<\/td><td>근관 입구·치관측 1/3 확대(coronal flaring), 직선 부위에서만 사용<\/td><\/tr><tr><th>파절<\/th><td>—<\/td><td>shank 상부에서 부러지도록 설계되어 제거가 쉬움<\/td><\/tr><\/table>두 기구의 최대(D0) 직경은 0.9mm로 같다."}, {"k": "서술·증례", "ch": "서술·증례", "q": "Wave One과 Reciproc 파일이 다른 파일과 다른 가장 큰 차이점을 서술하시오.", "a": "기존 파일의 연속 회전 방식과 달리 왕복회전운동(reciprocation) 방식을 가진다. 파일을 한 방향으로만 돌리지 않고, 시 계 방향과 반시계 방향으로 번갈아(절삭 방향으로 크게, 반대 방향으로 작게) 회전시키며 근관을 형성한다."}, {"k": "서술·증례", "ch": "서술·증례", "q": "15세 여아가 좌측 하악 제2소구치 주변 통증과 종창으로 내원했다. 치관 형태는 온전하고 우식은 없다. 협측 치은에 농루가 있고 방사선 사진상 넓은 치근단 투과상이 보인다.<br>A. 필요한 진단검사와 예상 결과(필요하면 이유)<br>B. 추정 진단명과 그 이유<br>C. 근관치료 시 교합면·협설 단면에서 적절한 근관 와동 형태를 도해하고 설명", "a": "A. ① 치수 생활력 검사(냉·EPT): 무반응 → 치수 괴사.\n② 타진·촉진: 양성 가능(치근단 염증).\n③ 누공 GP 추적 사진(#25 GP cone): 원인치·병소 확인.\n④ 치주낭 탐침: 정상 → 치주 기원이 아님.\n⑤ 교합면 시진: 중심결절(dens evaginatus) 파절 흔적.\nB. 치수 괴사 + 만성 치근단 농양 (급성 악화 시 급성 치근단 농양). 우식이 없는 하악 소구치의 괴사이므로 중심결절 파절로 치수가 노출된 것으로 추정한다. 누공(농루)이 있으면 만성 치근단 농양이다. 15세라 치근단이 미완성일 수 있다.\nC. 교합면: 교합면 중앙에서 약간 협측의 협설로 긴 타원형 와동(제1소구치보다 둥글고 설측으로 넓음). 협설 단면: 치아 장축을 따라 협측 교두정 아래 치수강을 향해 직선 접근, 치수각 제거로 직선 진입로 확보. 미성숙치면 넓은 근관을 고려해 apexification/재생 치료를 검토한다."}, {"k": "서술·증례", "ch": "서술·증례", "q": "36세 남성. 상악 우측 제1대구치에 동통이 심해 내원했다. 치관에는 이상이 없고 우식도 없다. 방사선 사진으로 근관치료 필요성을 확인하고 근관치료를 시작했다.<br>A. 사용할 기구를 4가지 이내로 쓰고 각각의 사용법<br>B. 교합면 방향의 치관 모양을 그리고 근관 입구를 x로 표시", "a": "A. (예) ① 러버댐(클램프·프레임): 격리.\n② 고속 round bur → Endo-Z bur: 천장 제거 후 비절삭 팁으로 벽을 다듬는다.\n③ DG-16 endodontic explorer: 근관 입구 탐색(MB2 포함).\n④ K-file(#10~15) + 전자근관장측정기: 근관 탐색, 근관장 측정 후 형성. 이 밖에 GG drill(입구 확대), NiTi 회전 파일 등.\nB. 와동 외형은 근심 쪽이 넓은 삼각형(둔각삼각형): 꼭짓점 = MB(근심협측 교두 아래), DB(협측 구 근처), P(구개측, 가장 크다). MB와 P를 잇는 선 위, MB에서 1~3mm 구개측에 MB2를 추가 표시한다(사다리꼴로 그리기도 함). 와동은 사근(oblique ridge)을 가능한 보존하며 근심 쪽 2/3에 위치한다."}, {"k": "서술·증례", "ch": "서술·증례", "q": "28세 대학원생 여성이 #23 치아의 심한 인접면 우식으로 자발통이 있어 내원했다. 근관치료가 필요하다고 설명하자 근관치료를 받아 본 적이 없다며 무엇인지 묻는다. 이 환자에게 근관치료를 설명하시오. (4개 이내 단문)", "a": "① 충치가 치아 속 신경과 혈관(치수)까지 들어가 염증이 생겨서 아픈 것입니다.\n② 근관치료는 마취한 뒤 치아 속의 염증이 생긴 신경조직을 제거하고, 뿌리 속 관을 깨끗이 소독·성형하는 치료입니다.\n③ 소독이 끝나면 관 안을 고무 같은 재료(거타퍼차)로 밀봉해 세균이 다시 들어오지 못하게 합니다.\n④ 보통 여러 번 내원하며, 치료 후에는 치아가 약해지므로 크라운 등으로 씌워 보호하는 것이 좋습니다."}]).replace(/img\/[\w.-]+\.(?:jpe?g|png|webp|gif)/g,m=>IMG[m]||m));
+const $=id=>document.getElementById(id);
+let KINDS=[];
+let ITEMS=[],kinds=new Set(KINDS),CHS=[],chs=new Set(),T=0,ORD='seq';
+let run=[],idx=0,timer=null,t0=0,dur=0,revealed=false,actx=null;
+
+(d=>{ITEMS=d;KINDS=[...new Set(d.map(x=>x.k))];kinds=new Set(KINDS);CHS=[...new Set(d.map(x=>x.ch))];chs=new Set(CHS);buildStart()})(DATA);
+
+function chip(text,pressed,on){const b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=text;b.setAttribute('aria-pressed',pressed);b.onclick=on;return b}
+function pool(){return ITEMS.filter(x=>kinds.has(x.k)&&chs.has(x.ch))}
+function buildStart(){
+  const k=$('kinds');k.innerHTML='';
+  k.append(chip('전체',kinds.size===KINDS.length,()=>{kinds=kinds.size===KINDS.length?new Set():new Set(KINDS);buildStart()}));
+  KINDS.forEach(v=>{const n=ITEMS.filter(x=>x.k===v&&chs.has(x.ch)).length;k.append(chip(`${v} <small>${n}</small>`,kinds.has(v),()=>{kinds.has(v)?kinds.delete(v):kinds.add(v);buildStart()}))});
+  const c=$('chs');c.innerHTML='';
+  CHS.forEach(v=>{const n=ITEMS.filter(x=>x.ch===v&&kinds.has(x.k)).length;c.append(chip(`${v} <small>${n}</small>`,chs.has(v),()=>{chs.has(v)?chs.delete(v):chs.add(v);buildStart()}))});
+  const t=$('times');t.innerHTML='';[0,5,10,15,20].forEach(v=>t.append(chip(v?v+'초':'무제한',T===v,()=>{T=v;buildStart()})));
+  const o=$('order');o.innerHTML='';[['seq','순서대로'],['rnd','섞기']].forEach(([key,l])=>o.append(chip(l,ORD===key,()=>{ORD=key;buildStart()})));
+  const n=pool().length;$('cnt').textContent=`· ${n}문항`;$('go').disabled=!n;
+}
+function show(id){['start','exam'].forEach(k=>$(k).hidden=k!==id);window.scrollTo(0,0)}
+function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=1320;g.gain.setValueAtTime(.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.25);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.25)}catch(e){}}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function fmtQ(s){return esc(s).replace(/\(\s{2,}\)|\(\s*\)/g,'<span class="b">( )</span>').replace(/\n/g,'<br>')}
+
+function begin(list){
+  run=list.slice();if(ORD==='rnd'){for(let i=run.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[run[i],run[j]]=[run[j],run[i]]}}
+  idx=0;$('done').hidden=true;show('exam');load();
+}
+$('go').onclick=()=>begin(pool());
+$('quit').onclick=()=>{clearInterval(timer);show('start');buildStart()};
+
+function load(){
+  const it=run[idx];revealed=false;
+  $('qno').textContent=`${idx+1} / ${run.length}`;
+  $('tags').innerHTML=`<span class="tag${it.k.startsWith('기출')?' gi':''}">${it.k}</span><span class="tag">${it.ch}</span>`;
+  $('kind').textContent=it.k;
+  $('fig').hidden=!it.img;if(it.img)$('figimg').src=it.img;
+  $('q').innerHTML=it.q.replace(/\(\s{2,}\)|\(\s*\)/g,'<span class="b">( )</span>');
+  $('rev').hidden=true;$('bN').hidden=true;$('showBtn').hidden=false;$('bP').disabled=idx===0;
+  const w=document.querySelector('.wrap');w.classList.remove('flash');void w.offsetWidth;w.classList.add('flash');
+  clearInterval(timer);
+  const timed=T>0;$('clock').hidden=!timed;$('bar').hidden=!timed;
+  if(timed){dur=T*1000*(it.k.endsWith('서술')?3:it.k.endsWith('객관식')?2:1);t0=performance.now();timer=setInterval(tick,50);tick()}
+}
+function tick(){
+  const left=Math.max(0,dur-(performance.now()-t0));
+  $('clock').textContent=(left/1000).toFixed(1);
+  const low=left<2000;$('clock').classList.toggle('low',low);$('bar').classList.toggle('low',low);
+  $('barI').style.width=(left/dur*100)+'%';
+  if(left<=0)reveal();
+}
+function reveal(){
+  if(revealed)return;clearInterval(timer);revealed=true;
+  const it=run[idx],ra=$('ra');
+  ra.className='ra'+(it.k.endsWith('OX')?(it.a.startsWith('O')?' o':' x'):'')+(it.a.length>40?' long':'');
+  ra.innerHTML=it.a.replace(/\n/g,'<br>').replace(/<table/g,'<div class="tw"><table').replace(/<\/table>/g,'</table></div>');
+  $('rex').innerHTML=it.e||'';$('rex').hidden=!it.e;
+  $('rev').hidden=false;$('bN').hidden=false;$('showBtn').hidden=true;
+  if(T>0)beep();
+}
+function next(){if(!revealed)return;idx++;if(idx<run.length)load();else{clearInterval(timer);show('start');buildStart();$('done').hidden=false}}
+function back(){if(idx>0){idx--;load()}}
+$('showBtn').onclick=reveal;$('bN').onclick=next;$('bP').onclick=back;
+$('card').onclick=()=>revealed?next():reveal();
+$('fig').onclick=e=>{e.stopPropagation();$('zimg').src=$('figimg').src;$('zoom').hidden=false};
+$('zoom').onclick=()=>$('zoom').hidden=true;
+document.addEventListener('keydown',e=>{
+  if($('exam').hidden)return;
+  if(!$('zoom').hidden){if(e.key==='Escape'||e.key===' '||e.key==='Enter'){e.preventDefault();$('zoom').hidden=true}return}
+  const k=e.key.toLowerCase();
+  if(!revealed&&(k===' '||k==='enter')){e.preventDefault();reveal()}
+  else if(revealed&&(k===' '||k==='enter'||k==='arrowright')){e.preventDefault();next()}
+  else if(k==='arrowleft'||k==='backspace'){e.preventDefault();back()}
+});
+</script>
+
+<script id="resume-js">
+// 진행 상황 기억: 푼 위치·순서·설정을 이 폰에 저장하고, 다시 들어오면 이어서 하기
+(function(){
+  const KEY='ttaengsi:'+(location.pathname.split('/').pop()||'index.html');
+  const get=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+  const put=v=>{try{v?localStorage.setItem(KEY,JSON.stringify(v)):localStorage.removeItem(KEY)}catch(e){}};
+  const valid=s=>s&&s.n===ITEMS.length&&Array.isArray(s.ids)&&s.ids.length&&s.idx<s.ids.length&&s.ids.every(i=>ITEMS[i]);
+  const _load=load;
+  load=function(){_load();put({ids:run.map(it=>ITEMS.indexOf(it)),idx:idx,n:ITEMS.length,T:T,title:document.title,t:Date.now()})};
+  const _next=next;
+  next=function(){const last=revealed&&idx===run.length-1;_next();if(last)put(null);renderResume()};
+  function resume(){const s=get();if(!valid(s))return false;run=s.ids.map(i=>ITEMS[i]);idx=s.idx;T=s.T||0;$('done').hidden=true;show('exam');load();return true}
+  function renderResume(){
+    let b=document.getElementById('resumeBtn');const s=get();
+    if(!valid(s)){if(b)b.remove();return}
+    if(!b){b=document.createElement('button');b.id='resumeBtn';b.type='button';b.className='btn';b.style.cssText='width:100%;padding:16px;font-size:17px';b.onclick=resume;
+      const st=document.getElementById('start');st.insertBefore(b,st.querySelector('.panel'))}
+    b.textContent=`이어서 하기 · ${s.idx+1} / ${s.ids.length}`;
+  }
+  const _build=buildStart;buildStart=function(){_build();renderResume()};
+  $('quit').onclick=()=>{clearInterval(timer);show('start');buildStart()};
+  renderResume();
+  if(/[?&]resume=1/.test(location.search))resume();
+})();
+</script>
+<style id="jump-css">
+.jstrip{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.jstrip::-webkit-scrollbar{display:none}
+.jstrip button{flex:0 0 auto;min-width:38px;height:34px;padding:0 6px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:700 13px var(--mono);cursor:pointer;scroll-snap-align:center}
+.jstrip button.seen{background:var(--soft);color:var(--fg)}
+.jstrip button.cur{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+</style>
+<script id="jump-js">
+// 문항 번호 줄: 가로로 밀어서 원하는 문제로 바로 이동
+(function(){
+  const top=document.querySelector('#exam .top');if(!top)return;
+  const strip=document.createElement('div');strip.className='jstrip';strip.id='jstrip';strip.setAttribute('aria-label','문항 바로가기');top.appendChild(strip);
+  let built=null;const seen=new Set();
+  function build(){strip.innerHTML=run.map((_,i)=>`<button type="button" data-i="${i}">${i+1}</button>`).join('');built=run;seen.clear()}
+  function mark(){
+    if(built!==run)build();
+    seen.add(idx);
+    strip.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('cur',i===idx);b.classList.toggle('seen',seen.has(i)&&i!==idx)});
+    const c=strip.children[idx];if(c){const l=c.offsetLeft-strip.clientWidth/2+c.offsetWidth/2;strip.scrollTo({left:l,behavior:'smooth'})}
+  }
+  strip.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();idx=+b.dataset.i;load()});
+  const _l=load;load=function(){_l();mark()};
+})();
+</script>
+<style id="home-css">
+.btn:not(.ghost){background:#fff;color:var(--accent);border:2px solid var(--accent)}.btn:not(.ghost):disabled{opacity:.45}
+.homebtn{display:inline-flex;align-items:center;gap:4px;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:6px 13px;font:700 13px var(--sans);cursor:pointer}
+.homerow{margin-bottom:10px}
+.tools a.tb{text-decoration:none;display:inline-flex;align-items:center}
+.quitrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quitrow a.btn{text-align:center;text-decoration:none;display:block}
+</style>
+<script id="home-js">
+// 모든 화면에 홈으로 가는 버튼
+(function(){
+  const H='index.html';
+  const mk=(cls,txt)=>{const a=document.createElement('a');a.href=H;a.className=cls;a.textContent=txt;return a};
+  const start=document.getElementById('start'),quit=document.getElementById('quit');
+  if(start){const r=document.createElement('div');r.className='homerow';r.append(mk('homebtn','← 홈'));start.prepend(r)}
+  if(quit){const w=document.createElement('div');w.className='quitrow';quit.replaceWith(w);w.append(quit,mk('btn ghost','← 홈으로'))}
+  const tools=document.querySelector('.tools');
+  if(tools&&!start){tools.prepend(mk('tb','← 홈'))}
+  const sched=document.querySelector('.wrap h1');
+  if(!start&&!tools&&sched){const r=document.createElement('div');r.className='homerow';r.append(mk('homebtn','← 홈'));sched.before(r)}
+})();
+</script>
+<style id="ask-css">
+.askbtn{display:flex;align-items:center;justify-content:center;text-decoration:none;border:2px solid #c96442;background:#fff;border-radius:8px;padding:9px;cursor:pointer;box-sizing:border-box}
+.askbtn:active{opacity:.7}
+.tools a.askbtn{padding:3px 12px;border-radius:999px}.tools a.askbtn img{width:22px;height:22px}
+</style>
+<script id="ask-js">
+// Claude에게 물어보기: 지금 문제/카드를 질문으로 채워 Claude를 연다
+(function(){
+  const ICON='<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAYAAABV7bNHAAAfAklEQVR42s18a5gdZZXuu9b3VdXefUvCJYCIiJBO0gG8JMowR00yMo8eUFGZ2omoj4CKR4VBhKTDZWZ3qUg6CSrD8XIyjh5wwGSX6FF5lDPPnEniHGWYA4Nc0k06JCIMKgkkfd+7qr7vW+dH7ep0mk7IDbWep/8kvat3vbXWu951+4CjvKRaZQDoX3HJoh03LH9koHvZiwOrlj309E0f/MHWFZe8DQCqzd857HsLaOq/Hem9jvSiowJHQCDg2Wo4K03452VfLxhPDTxmeIqRWdmTWPP+zt7av8ZhyJU4tod8b4AIkE2fDttObecbmaQrc/jG/DW1/y0iRETyhwCIjwrcnipBgHqD7mjxvQWjjcyIAKmxbjQxadlTx0FQJUDCrq5DfqBqtcoQQX/3stee3qF/0eZ7N5R97+KSVj97sjv8CyKSWhiqP2mAarWQKYrcwKrwwhbPu3Q0STMi0jl0xETwhxqp9ZV6+45VlTdTFB3yQ/Us6CMiEhb56xkt3rnDSZaMNrKMiYjB3/zPVe87PoxjN50L/skAFBY3IG4BBADxNH4iZV9rI/QpADLxoZdzrUpsf33NxTMFVNk7ljgiaIB0PTUu0GrOKPzXESBxJeQ/XRfbmrsMA4/WU5sCUJIjte9hCWoszYSADwys/NCrK5XYvizJ1vKHToLS+S2+OtXmZqIAEU8zNzK7JzDyLACEtdgdKp8VP384gKJIBKBngt/vFOCJQCshwE2JAGSsuLbAmwEyVxTuc7Dbbt66i3LLxGsVsWASGXvMAPDb166Ln889+dCiLAFS/ByuW/JRhD9BLeSl0RbDjB8EWpHItL9HibGA4Ir+FVe0oxK7Q3mTInLyflGWSLRiMNHTBEhTXsjLWQ1FkXvoyoXeE9XQf+jKhR7R4YF0dD5cyYmSxf33oXqyI9CsRMRNcTNKjbOtgXe6orEKAbK5uviAZL1kwezcdYlOYNoHAQmECXDitgPAZmzmg4HTU60SAbJtZXj9ccfP6ffq9Pjs2Z3b+1csu4YIhxww+ChFlMSVkM/sjYeY+XNEhJfoExEQAVYcHOSqTYsX6yXRFvtyGsyJHE+FpeZ8DycAsQy8rDarVimKIre9e9k3O0rBWiY6UyvuhNDpgaYvbeuuvL4Sx/ZQQDrqKFCJYyu1UM1ZveHHjczGrb6nRGD3eQYRAFVPrS17+g2nnXfyXxIgEh4gAoU58RLhBCsCoQkgOTUWLGoAAJb0zZbpLAeVpvzortzRUfI/OZJkWWKss1ZcPTOZp1QLgK//6roPtzZJno4YIAlDJdXFelN1sT4o2lu7RABi9m4cz7IxzUQixZvfxxOKCUbcNQCA6YUjEeWaAUIznQAQIQFEMXNiXJ017zjQ5zdXFyuKY/vkysotrYF/1XAjNQJ4RMQgMBF5Y0nm2nzvz1tU8l+JIFI7uFTgg5kqxbGlaItZGm0xlTgP0dMRLEWRQy3kOav/8Slr5autgccoIpqICCAgqPHUuMDTFzx1Q+W/UBS5qaAXTzxw9dW+kMy0zuV/TER8xQDJzj27235bRNHJn91UXayXRltM/4rwmhkl/8bxJDMCaNr//qKYqJ7alIR2TpYrB7r0AcEhyJMrwo8oxScBeD4z7qmuKHogKkJnFLmprlGtVtlr9K0dbqQf9hS/xljriHIBKTlUNtDKG6mbmwBc+JL0I7cdmPY9x2lLs6wIBEQgOE8xGoYeX7R+fVYLQ0WT8roCnK3Xhx9u9b2vjqbGOhEGkdDkFyoivqcpyWzfnJb5v2q+XDksC5JqlYkg/SuWrWgL/Ls6An9tSau7Ak/98qnu5XcMXH11QFHkpLb/2yeC9CzoozN74yE4ucnXvB9bE0Ag0qONzPlav7N/RWUpRZGTyVbUUyUAUMbMFEGbk9xe8whGEMhWADixaxft05WhWhptMQMrwsUtvv5Wap04J1y8mCkvwLV4mgSyhaLIbaou1geTCi8BqBaGiqLI9a8I39vq6zX1zNqhRpKNp9YaJ9Ia6Kuoddc/P7EqPIsqOTlPJjmqxE6qVZ7TMv97o0n2QIuveXLYJ4CEIL5mJqK/mcolcV8uIjW43VPkOzcRwTi1DhDqmywFpFrlShzbnTddejop3kBAYJwTahL7ZOsRERd4Sg830mfFyu0C0BIscYcVxYo3oxgnMEGciADkEUEBwHAjzUpavbUF+v/2rVj2bqrEVmS/Go0UnKRA1xsnjqbIXQLUaJK5QPOSbasqF0y2xrCZq1lxs32tQJTzmGLm8SxrGOHHJ4JCU+wNXH11YIy7p6T1yQ3jLE9jOSIQxSwC2NS6j867Lf51HIYvpYmXA2h3M3SK4InEWgKEiyhEecTW46m1IJxU0vSj7Ssrq4kg0SRXKch3zpqNv2wYe3db4PHksN8MVeIpJnFykwBUEGWRZgDu1TwRznL+AfCc1zjhmdwVI0GcP6CUnv9ae6D/fDw1lpsvchq9Zlt9rRJjr5+/trZpU3WxPtTa1H4AFcmfGL0zs263VkyQ/fIrIoLKrHXGCbWV/O6dN3zwvm3XhqdSHFvJfRphVywCkDF001iSDWomwv4KW40lxpY9b8lTq5a/86WcRq+mpnoGxGkmsFBf5x13JNVqldGzWFEltn0rwmvby/7HRhqpAYHzgDlVcMK2BZ4eqqd3zltT+2pB6EeUahDlOc68L3/vBUW4PtCKtCIlkGyKBbAAGEnSrOypi7yS+vm27srbKdpipFpl9EDiWsjnfHnjs9bJ11p8zW4yGYo4QJxigrPuJqlWGVu7ZEL8EZ3mciFFeUQlOJFfAcCH9jzoUbTF9K+oLC17qnc8NVaIVNPCaYoad62+VqNp+lDD+Z+RapWX9GyxOJpklaLIVatVntNbu2s4SS8jwa423/MEsIX420eA5A030kwxvU4R/dPAquWfpShyRJBwaxeJgII0WTeSZM8EWu0jbCIGkR5LMlfy9Vu3jz95IUWRe3jWrKYkkJOLbJ2IyIlAFG0FgM477k+evik8w1N8D0CedY5oijbLJQWcrxQnmXkxsbT8Dbf941hhBEedzUdR5KRa5a418Z2JyHnjmflhm68VM8hNSUYJUI3MWScI2nz9lR2rlt/7q+veP5uiyGz/63f5Z9z+o0GQ9AZKkWCfum4+u+S1CKnWwlAtPOWUPD8inGLdvvvXU2NYaEBE6Ilq6KeG7w60Ojk1zk4XzikvlzgCnLX0iXPWbdwhtTxCH7N6UKET5vdufHrO6o0fGEvt55goafE8FpGsaU3SLK8qAWS0kaUlT32gww8e6F9RWdp5x/2J1ELlBeVvj6Tp1lZfKwFs8cZFhMdTY9oCb9G5Z+ASiiJ39pmlmSR0nJU8xmvFcCK/C4ifJiJRdVrdUfLPH0+NoWlIWQQCgW0PPJ1Y86W56zb8cFN1saZKbIFXoKtRtHUoitz268Pzlaf/vuzpBSON1DQ1t8b+eiMLtPKcwDonPd8tbfhSFMENdFcu8ZWOU2tdUX1sApWVtNLjqenjxvBC9sszrPa2aeaZ1rmsxfO88TR7sHNN7c8GuiuXlLT+fmKskQNmAWLaAk+PJeaf5yxy74pjIIxjR4C8om2fgv0f6g5nzCS1RjFdyURoZNaCckvcZxmwROD2wKN6Zn6yN02vXnjbD37z5MrK5o7AWzySGgsIU7MmKCKuLfC43jAXOO0eg6PnmNhzTtKOsu8P15O1lujrAfPDgMwy1gmm1TviPKVIRHbXxb757N74mWnToleqL1YLQ1Xoh23dy9+vGKvLWnWOJcblWdO+Ly2AkMC2lTxdT81zBnyZp7Adzj3qBB3NWvMEoDPLPg+NJ19KndzT4uutxjlAYDzNOjX2EQLaS54+azwzwvTSYquICBM7X7MaN+a983trP5EpOdsfpHEoACEMmeLYPrbq0lllcWt9zR8TESTG2am84AQ20KyMdU5EVjsgLGk9JzF2IiUQEdfqezyeZf/uhHo8RT81TiRPw4BAM8QBibXTgjPZCkcb2Zfnrq1dd6h6R5AX2NDXR5u7dlGRxiCMHRHkiPtKUgtVQXwD3ZX3MPO6Fq07R5JUAMgUa7IEqPbAw1hqYKcpCjMRrJNxInmAiN7hpMlRAoe8jsxEOCA4ZV9zIzUPDg/OfNvOvXvdVN6ZCgQALIm22INxUzUv+B9d6zmu5C3lnJv4C4r5aiagkTlDBC0CR4QiZXF5BD6w5eYtawcp+suCHE2BEB0g6jZd0WT2L+asrW2SWqgQxi6uhHxi1y7a3TdbDpRaPHNtWE4CnOosdRKhk4jOBeGJJHH/8+yvxHuOSWdyP2taufwvFeP21sCbP1RPHEBSuN2kyHUw0GU6S5nus9IsVc8oeWqwkdw7t9xV2Yo+vSCKs6mW8UQ19P0xPg0aZzqhOYCbR6BzSOR0AU4OtCoFWqGp2tFIzXMp5Lpj1rqdzE07usMZxOqLAK5SzEgya6QJEh3lwMRU11LMRJDdbNzrz1gX/774v0duDE9tt2quhSyEuPMAng/Ia0uebvEVQwDYXIvAOIF1IgAKt3QdZd8fqjd+QsWDbZ5UhFqyYLYgBmIAE1W/nmiCOA7mt5Mjx1OrKhcq4i/7Ws0dTTJX5HHHEqCyp3ncmHuYvVsg2XnisJCIzxVxXYGnjw+aYGTWIbMO1jlHIAdq2iqEpaiEQ4QIlkDO1ypInP04HdVcULPAhXByqSK/2n83lxatX589tuqiWWVpv8XX/CkngszYDETesQGo+YiQBAK/LfC4SfZIrIWxuVXkHCaESRGQRPKurUAEwpqZfa2gmKCZsHc86atb/y20e8UV7Xt57FoROU5Az4BkmMAvKifDoty4NW6MdDCaBdlgxzDqp52P9Ehk+7bu5Rcpwh0tnj5jOEkPGK4P06+dECZHGisQBxBDwE1g8lBNlJf/ch9XnspnmBQRMidoZGbYCbaJyIO+op+Tcf96xrr49zSwctmWjrL/dplIZPJU2DiBcQ7GiiVCQwTjBBkTwhgBoxAaEZJBgEZIMCokYwQaEiu/Fc27NLn/dDYbVKRHzuyNhwqiDBL6nq/0BxqZccfU3XLCRgEKQIUSVZ5i+HnbGtYJxlOTgvCcE+xQoIcd4UEHeWR+78anp+pELZBXjSWZZM4lRFA0MTlGRHmkVUzUSoxWRXwiEYGbPzQN44oAmXNoZCIgb8QCQwPdy34HcS+4Bj/nRI5zLMCxsKAJYHJACuvwPU1+nuRiNDGSWvdsamwfgR5yjCcIeGykNPabRdF949NF5P2EYv+K5Ys8hU0dJa+tntmcwp2DawoXESk0ict9XgSSNyzkALUVgnBzXkjlPs0TGsc6wXhmjkkoo2a2r5mhmeAEGEszEZHtRHgQhH+D8ANpyW4/O4pHpxOCS7CZlyyYLT1buySaJmcjAHhyReV9JU99JDHudAAzCCgD0gKiQIBAMynNDMWUO/YUy6HJsygTbprbfA647Aur4iBybMARQQqSFwDsIMF/WMgvffEf3TPUunPR+vXZ1DzydbNmcemUvdT43SxZeMopAmzG5iJy982WGC/N/KlarXKBXLVa5cvwtN8Y3+tZCVqJdHtJSzkR2+pZKlklARtqFZY2MAfkpEWAMkQCIvLA8JxFmRntAiqDoEjEE0GJQLMAaQdwIjMfn3dMjsyQRCCeZsqMewqE9YA8aJNse9tpenDH8K7sYMr5cJNyKv4hBHC0me+hXAMrK99pL/mXDTcySwfoQhxOFAOBOVe/AmAMgheFMEyQEUyIHSr6a0YEIwQaJGAIkN2WaJCBIQb2+ppfHE/HHp2/9scjRZmEXqKGJ7eBm53OuK+PwkmDiVM1z9Rrd99sCQHggllMn8xNfUd3+BoBrRCij4sgOPoRZJFW3yMrgoaxgpwneYIKpstXCGBQUesGAbmKbro9E5BZ12+c6+7srf2kFobqFZkSbappB0B2dIczHKlPQ+Sa9pJ/0kgjLcjfNYdjjqTkIooA6/BvBJnFzPNafA0nAmMdEuuEBFlTEZII8QRF7rOEItAQpKhqkPEU+5oJ46m5Zd7a2s3HFKDJ5VkB6KnuykcEuKkj8DvHMgNjxebtLkirr5R1gsTYI4n4tuQp1UjN+rQsV+uEXs8WbxbC+QAWAXRWe+BpZiC1DqmZnGKARISntoiKZFgASwIKPMV1Yz5Bx0jyE+KQC4W9fWXlnWC6uaTVW3MQnAWBSWAB4ZktJR6sJ//PQXaVlLoosc4C4OZYCYnIy4pIEXEzywEPJcn6ztW1T07WMQMPcSdAb2GStziR8wGaW/ZUi68VMuuQGgvjnIDITYjtJmCUE5fxNVNq3Yt01Bl8bR8w/d2XnuOTu5GYlnvMGE+NAYSbY1Eu0Kxc/qrWpNZ9I1D8IwbOSYwVEIlmUtbJ4XwB01H29UgjvfOsne5jCPO5yf0KZQLauio8zRNeBMZbSfBmEZwdaDXT1wwRya0sd0srBCpppTzFGEnS+45JRfHpGz90SubMCgg+2Rp4LaONzORbHFACWCaojsDHSJI9nEl2/fzeezdvX7lsS3vZf/tgPXEEsFYM42RQnHQwH1oKIrm/FiDdPbR3xuWL1q/PHrrySm/hBXtdc+LkJZF5243hqeR4AUEWWsFSBp2tmE5p9T1k1iEx5jEH9432LPjuYQNUrVa5pycSIsgz14bl1OeriPHZFs971WiawTlYIiiRvHHXEmidZLbh4NYkw7L27K/Ho9tWLvv+zLJ/yd56YgmQVt/T45n5hYB+WNZqXSMzBgQ9eXDiQFyUEyy59pKnx5LsftVofPCM2380WJRdionXngV9tHnrLpquzLqjO5whTGdbS+czya5HdsqGShynh120n2w1T62sLBemG1o879zEWmQFz+Rm7RSTKnsa9SzbArjrzlodPwwAT64M/6YjCD4/kmSGIKyYxWPKxiV5I1l95axycO1gPTVCUKrJC5Nr2BNdWQBlT2M8M3nZA8jaAs+vZ9lD1un3d665+z8PVLivVqvc06xNb8YSN12KIWGokKvqQyThnipRFLnHPvuB15UDfXvZ895tRfK+WM4zzTl2kjZfq0Zmhq2TW+4uz19XfIH+lZV3Blr9zDlx1jkCSNoDTw02ks91rY2/MrBy2b+3+PrNY6mxWpEyVm4myBWeVmekxqGp+EQRkXUySoR/UUTvzdMY5wDYVt/zGsZsGzemcu66ex87lO5GUVs/sehqTOIxOrx6c+VyrXi1r9Tssbz5RxMziALrKVaeImTW3ZdZWTl3zcb+WhiqsKtLdjb6Xi2sHmSik1JjQSDbUfL0UCP98bw1tYt/s+rSWQ0xj/pKnZYa6xQzlQOaPdpw755R8r8zVE8nlLfkhO8a1v2VIvge80YBKLM2EwGVPK2dc7syYyuda+Mtm6pVvTSKDI71Mku1WmWqxPY/bghP3N69/O6Sp78tgtljqbFEUETEIuJExLUGWonI7+vGfep1t254z9w1G/sfuvJKLwSAV/1OOfDd5XzgwBGRCzTrsdQ8nSq+EgAazp5MwMmZdVBMbJ2MjA6boHOh++5QI3287KlJU/wCANojrG/LvJ+OpuZCQHaXPe0BQD0zjohna61+2t9dec/SKDLNecRjB5A0k9i+68KLZpF+oDXQlzaMtcY51yx0OBFYXysue5rHUlNrZOmfda7e8E0RkFSrPHLKNqE4ttt2DK5tL/lvHU1MSgRWRHACa2z28XNv3ZAvpjBOK2nticAqZjBhJOtAnSqxFXIrTZ5KSFHXTow1JU/PHlbp989eF9+fpNkFqZWt7YGvGWQSY5wTtATM9w50h1csjbYYCUN1uBs/fMANmShyfSsqbwo89b+Y6Mx8WCG3GoBECDKj7Cnj5OnE2src3o3LFtz2g99sqi7WRBAs6KOl0RbT3x1e2up71ww3kgwEDwLb5muVOfPFeWvv/T8Dt18dNDOCOToftbN58om9C6J4by0M1bzV8f2pcfe0+nryFD+PJsa0Bf67+ldWLp+37t7HhkbN0rrJ7m8veT4RiXHOWRHtK/0PA93Lr6U4tghDPhyQpgWoWBRRxOcEnlL1zCTN37UiMIFm5SlWo0n27bEsOW/O6o2xVKtcrVZ5abTF1MKct/qvDc8psfpmap0VgQLg2gKtR5L0nx7diS9ILVRz9jxmm8p4fvGtFREI8gIBEjYFaZnV39YzO6IYlA9HEBOEk8w4X/Ha/u5lr33THfHuh59yF4+l2bfaA08xEawVyawzLZ768rbuZT0UxzYOQz7UjZ+DchCxMx4zKabA14pbPK1mlH1tRfqNc+85a/XGj73hth/uKoaToihy1So4rMVuR3c4Q/kcK+Z2Yx0ERIqI65l5gSGfqMSxjWMAUTESJwtS6/JyZJ5uD06MCddCPn31PTszZz/f4nu8r5pFnDmRFk8fz4Kv5PORXeas1Rs/MZJmf1vyFHuK2QkwnhnbEXjVgVXL1hW1nkMBaVqAlkZbTLVaZS8o3zvYSL7BoMHU2EfG0+xfRtPkltSMn9e5euN9tTBUIvkKZZF6LMFiJoIYwT+0B97cepYPOikip4jEWVx+Zm/8jNRCVVTvdnSHMwSYa51M4COCfOVgQR+hOX89bxG+MtJIH2jLXc0UhczhJLNtgX7ftuuXXUZR5J6ohn7n6o1faKTmCiIaLXlKixMZaWSm1dPXDXQvW795yWJ1KLtjfOCFwsidEd3ZmNtb+zQI80YGZ57Xuab2jrNurd08f+2PR4qq2+SZv83VxSrfl6jcPKNcumSkkRki0iJi2kpapc6u6Vy78b5i4isuNn7I71TMs43bl4gJ4dmi9jShSSqxJbKfSayr80RTRxgilBjrtKY12z+37LQFPbVM/seVXuea2ncS695pnXu8vexrAWgsMWl74H3i1eeffM8z14ZlIsjBOOnlch4SgM68dcPzi9avz0RAUssjwdSS5r59iWUXlzz1+dF8NFeLwLYGnh5upFs6S/NvkjBUzX2xicH1zJlzmwTsRPIJWhLZO3UkUGqh6uy995HMmlvb87UrR/nFmRMpeepEp+UOIhLM2uukuljPX7Pxl3ucfVs9Nfe0B54igj9cz9I23wvHfYp/Xf1oqad65ABN7Hk2GzVClfgluYw0yfnXN3xwXtmjb4mI2Lwb4jxF1MjMC2TpYxRFDl1dUnx+YrsQeP1+W3oCiOD5yb9TtGJqYajmllvWDjayR1smaaN8gt/YtsC/uP/68DKqxBZ9s6UWhmpRbzx05uoNHxpLzVVElJQD5Q810kaL1hclY/WFUQR3oHWvQ8qam4NEcsD1RwBPfDpsy5y721fqhMxKk5PJecycOfpU53STppV8oU2AN+VTdQAEnFoLsLwAAHG8//fIrenOBpx8xjgxnBtc8d04Mcb5nlq3ozt8DcWxDbvyXTapVnlO74avwbh3GCOPzSoHJQBQKm+Dh+ErtHGIMOQoipzXRl9vC7w3jRXTpwLbEfh6LDNr56/Z8P2pk6bNTU154tpwFoDO1FqICDGDMuNSWDWMycMTkzccw1DNW1f7Rers37VM0kZEoMw6W/b08UbojokKJyDF1O5Z62q/2LPHvH0sMV8bz+wX5/Ru3CwidKB2uj4abIq9rSdXVj7bHvgfGU0ykx8CIFlHKfCGG+ldc3tr3fLrUCHa/wvkhwLEVpdovgadkOUjd2AiGLgx56e7AaBnuj8c565Wni03j+3OFrf4euFYkrm8jkR6pJHZ9pL/3oFk27K5qzd8r+DHpc1NAIqiIQBXTd4dOfZHUzSj2PYVlTd5im+pZ8aJgEQkm5GDc+/d5Y2XFw801UULgmYj55Q9Tc2dXahcA40M1vVgPnXz0oW34l6vuS6uK3GXZ9aNeoonhq+IxDEgELdouvnvIti8oku9YVcs1WqVhemWktYtmcuptb3ke8NJ9rPfPl/6cE8E6emp0nT8NbHzxfx6mlRXYCYwsOf8jjg5WLmhEsd2U3WxPrM3fjx1ZlWLr5nQTEOEKN/KoZMmbzHtx6mV2B5Kc/GIz/WhCC4c7psJ4C0NYy0BSXvJ1+Op+eVQMPpXS++8s9HTXM+elvibx1SQYKFp7qYSkWhiWMELFMFJFQc9PKBIQOf1xl8bSdIftJU8LSJZc1KMCDgJALYexskzx8yCBKCyDwugv9XXalaL3zKeZr8azZL3L4ruG5dJLe0DHZz0obTveAeZk+ZDm1TM7zDhBQBAX/jy+VKx2s3y38bSbOfMcuCVfe2nxjohuf9QjsM45gAV4fbM3njIK5UuGG6knx5J0qiRuHe84bYf7nrZ6fbi1BaDrkCrmdY6t39zLA/xh3JaTFMJo/PWeLex9LbhRvLRemY/V0/TN87trd12oML9oV76qM7uAHBGdGcDwDf235g++Oh/MQ8pxG8taSWZcY4ALRPWyc8fSot7P20pIKINvwVw17Fshmoci+nWWsibt+6iJT1b7OHtY8nxQN7rLOjYOXFM8psjsepi3gcAlmCJO5odjWMGEAGCwoSjQ/tMvm28BU7sPeOZuZZAKt9DI1HMyonbc6DjJ3DQE3siF00c0bMFf+wzzI4c1GbdaP7aex/KrNzVFnismbmj5OnhJP1FluKBvJ0dO/yRL/pj/eGJ3Qls5u2Nk27TzBc6J+tHSo2/f2P0o8Hi9Ic/NkD/H7sfJ0XZcNsMAAAAAElFTkSuQmCC" width="26" height="26" alt="">';
+  const txt=h=>{const d=document.createElement('div');d.innerHTML=String(h||'').replace(/<br\s*\/?>/gi,'\n').replace(/<div/gi,'\n<div').replace(/<\/(div|p|li|tr)>/gi,'\n').replace(/<\/t[dh]>/gi,' | ');return d.textContent.replace(/\n{3,}/g,'\n\n').trim()};
+  const cut=(s,n)=>s.length>n?s.slice(0,n)+'…':s;
+  const subject=document.title.replace(/\s*땡시\s*$/,'');
+  // 질문을 클립보드에 복사한 뒤, 정해둔 질문용 대화를 연다 (붙여넣기만 하면 됨)
+  const CHAT='https://claude.ai/chat/708dfd1d-8c31-45a3-b9fa-a54f6f54ad8b';
+  function copy(t){
+    try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand('copy');a.remove();if(ok)return Promise.resolve()}catch(e){}
+    return navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()}
+  function toast(m){let d=document.getElementById('asktoast');if(!d){d=document.createElement('div');d.id='asktoast';d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:50;background:#1a1f2b;color:#fff;padding:12px 16px;border-radius:10px;font:700 14px var(--sans);max-width:86vw;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25)';document.body.appendChild(d)}d.textContent=m;d.hidden=false}
+  function open(q){
+    copy(q).then(()=>toast('질문을 복사했어요. Claude 입력창에 붙여넣기 하세요'),()=>toast('복사가 안 됐어요. Claude만 열게요'))
+      .finally(()=>setTimeout(()=>{const d=document.getElementById('asktoast');if(d)d.hidden=true;window.open(CHAT,'_blank')||(location.href=CHAT)},900))}
+  const row=document.querySelector('#exam .quitrow'),quit=document.getElementById('quit');
+  if(row&&typeof run!=='undefined'){
+    const b=document.createElement('a');b.className='askbtn';b.href='#';b.innerHTML=ICON;b.setAttribute('aria-label','Claude에게 물어보기');b.title='Claude에게 물어보기';
+    b.onclick=e=>{e.preventDefault();const it=run[idx];if(!it)return;
+      let q=`치과대학 ${subject} 공부 중이야. 아래 문제의 정답이 왜 그런지 핵심 위주로 짧게 설명해줘.\n\n[문제]${it.img?' (사진 문제라 사진은 첨부 못 함)':''}\n${cut(txt(it.q),700)}\n\n[정답]\n${cut(txt(it.a),600)}`;
+      if(it.e)q+=`\n\n[해설]\n${cut(txt(it.e),400)}`;open(q)};
+    if(quit)quit.remove();row.append(b);
+  }
+  const tools=document.querySelector('.tools');
+  if(tools&&typeof CARDS!=='undefined'){
+    const b=document.createElement('a');b.className='askbtn';b.href='#';b.innerHTML=ICON;b.setAttribute('aria-label','Claude에게 묻기');b.title='Claude에게 묻기';
+    b.onclick=e=>{e.preventDefault();const c=CARDS[list[pos]];
+      open(`치과대학 ${subject} 공부 중이야. 아래 정리 내용을 이해하기 쉽게 설명하고, 시험에 나올 만한 포인트를 짚어줘.\n\n[${c.sec} - ${c.title}]\n${cut(txt(c.html),1200)}`)};
+    tools.append(b);
+  }
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>
