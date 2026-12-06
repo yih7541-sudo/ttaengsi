@@ -313,6 +313,9 @@ document.addEventListener('keydown',e=>{
 #xm input.xi:focus{background:#fff;box-shadow:0 0 0 2px var(--accent) inset}
 #xm input.xi.ok{border-bottom-color:#1e7d4f;background:#e3f6ea}
 #xm input.xi.ng{border-bottom-color:#c0392b;background:#fde7e4}
+#xm .xans{font-weight:700;padding:1px 6px;border-radius:4px;border-bottom:2px solid}
+#xm .xans.ok{color:#1e7d4f;background:#e3f6ea;border-color:#1e7d4f}
+#xm .xans.ng{color:#c0392b;background:#fde7e4;border-color:#c0392b}
 #xm .xfill{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:15.5px;line-height:2.1;word-break:keep-all}
 #xm .xfill table{border-collapse:collapse;font-size:14px;line-height:1.8}#xm .xfill td,#xm .xfill th{border:1px solid var(--line);padding:4px 6px;vertical-align:top}
 #xm .lab{font-size:12px;font-weight:700;color:var(--muted)}
@@ -525,9 +528,9 @@ document.addEventListener('keydown',e=>{
     if(k==='ox'){const s=A.querySelector('.opt.sel');if(!s)return;const r=plain(it.a).trim()[0];ok=s.dataset.v===r;A.querySelectorAll('.opt').forEach(b=>{if(b.dataset.v===r)b.classList.add('ok');else if(b.classList.contains('sel'))b.classList.add('ng')})}
     else if(k==='mc'||k==='multi'){const sel=new Set([...A.querySelectorAll('.opt.sel')].map(b=>+b.dataset.m));if(!sel.size)return;const r=ansMarks(it.a,X.opts);ok=sel.size===r.size&&[...r].every(m=>sel.has(m));A.querySelectorAll('.opt').forEach(b=>{if(r.has(+b.dataset.m))b.classList.add('ok');else if(b.classList.contains('sel'))b.classList.add('ng')})}
     else if(k==='short'){const inp=A.querySelector('input');ok=match(inp.value,plain(it.a));inp.classList.add(ok?'ok':'ng');inp.readOnly=true}
-    else if(k==='blanks'){const parts=splitAns(it.a,blanksIn(it.q));const ins=[...A.querySelectorAll('input')];ok=ins.every((inp,i)=>{const g=match(inp.value,parts[i]);inp.classList.add(g?'ok':'ng');inp.readOnly=true;return g})}
+    else if(k==='blanks'){const parts=splitAns(it.a,blanksIn(it.q));const ins=[...A.querySelectorAll('input')];ok=ins.every((inp,i)=>{const g=match(inp.value,parts[i]);inp.classList.add(g?'ok':'ng');inp.readOnly=true;if(!g)inp.value=parts[i];return g})}
     else{const bl=X.fill.blanks;if(bl.length){let c=0;bl.forEach(inp=>{const g=match(inp.value,inp.dataset.ans);if(g)c++;inp.classList.add(g?'ok':'ng');inp.readOnly=true;if(!g)inp.title='정답: '+inp.dataset.ans});ok=c===bl.length;X.part=`${c} / ${bl.length}`;
-        bl.forEach(inp=>{if(inp.classList.contains('ng')){const s=document.createElement('span');s.style.cssText='color:#1e7d4f;font-weight:700;margin-left:4px';s.textContent='→ '+inp.dataset.ans;inp.after(s)}})}else self=true}
+        bl.forEach(inp=>{const s=document.createElement('span');const g=inp.classList.contains('ok');s.className='xans '+(g?'ok':'ng');s.textContent=inp.dataset.ans;if(!g&&inp.value.trim())s.title='내 답: '+inp.value;inp.replaceWith(s)})}else self=true}
     X.graded=true;
     const fb=xm.querySelector('#xfb');
     const ansH=/<[a-z]/i.test(it.a)?it.a:esc(it.a).replace(/\n/g,'<br>');
