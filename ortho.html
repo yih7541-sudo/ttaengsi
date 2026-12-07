@@ -582,7 +582,7 @@ document.addEventListener('keydown',e=>{
   const st=document.createElement('style');st.textContent=`
 #blbox{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:16px;font-weight:500;line-height:1.95;word-break:keep-all;overflow-wrap:anywhere}
 #blbox .bk{display:inline-block;min-width:3.2em;padding:0 6px;margin:1px;border-radius:4px;background:#eef1f5;border-bottom:2px solid var(--accent);color:transparent;line-height:1.55;user-select:none}
-#blbox.on .bk{color:var(--accent);font-weight:800;background:#e3f6ea}
+#blbox.on .bk,#blbox .bk.on{color:var(--accent);font-weight:800;background:#e3f6ea}#blbox .bk{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #blbox img{display:none!important}#blbox.on img{display:block!important;max-width:100%;margin:8px 0;background:#fff}
 #blbox table{border-collapse:collapse;font-size:14px}#blbox td,#blbox th{border:1px solid var(--line);padding:3px 6px}
 #blbox .tw{overflow-x:auto}`;document.head.append(st);
@@ -609,6 +609,7 @@ document.addEventListener('keydown',e=>{
     const it=item();cur=it;
     if(!it||!Array.isArray(it.bl)||!it.bl.length)return;
     box=build(it);q.after(box);
+    box.addEventListener('click',e=>{const b=e.target.closest('.bk');if(!b)return;e.stopPropagation();b.classList.add('on')});
   }
   function onReveal(){
     if(!box||rev.hidden)return;box.classList.add('on');
