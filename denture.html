@@ -580,6 +580,51 @@ document.addEventListener('keydown',e=>{
   const _q=document.getElementById('quit');
   window.addEventListener('pageshow',drawPanel);
 })();
+// ---------- 땡시 화면: 서술형은 시험 모드와 같은 빈칸으로 ----------
+(function(){
+  const q=document.getElementById('q'),rev=document.getElementById('rev'),ra=document.getElementById('ra'),rex=document.getElementById('rex');
+  if(!q||!rev||!window.__xm)return;
+  const st=document.createElement('style');st.textContent=`
+#blbox{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:16px;font-weight:500;line-height:1.95;word-break:keep-all;overflow-wrap:anywhere}
+#blbox .bk{display:inline-block;min-width:3.2em;padding:0 6px;margin:1px;border-radius:4px;background:#eef1f5;border-bottom:2px solid var(--accent);color:transparent;line-height:1.55;user-select:none}
+#blbox.on .bk{color:var(--accent);font-weight:800;background:#e3f6ea}
+#blbox img{display:none!important}#blbox.on img{display:block!important;max-width:100%;margin:8px 0;background:#fff}
+#blbox table{border-collapse:collapse;font-size:14px}#blbox td,#blbox th{border:1px solid var(--line);padding:3px 6px}
+#blbox .tw{overflow-x:auto}`;document.head.append(st);
+  let box=null,cur=null,hid=[];
+  function item(){try{return run[idx]}catch(e){return null}}
+  function bodyOf(it){return window.__xm.plain(it.a).trim().length<15&&it.e?it.e:it.a}
+  function build(it){
+    const d=document.createElement('div');d.id='blbox';
+    d.innerHTML=String(bodyOf(it)).replace(/\n/g,'<br>').replace(/<table/g,'<div class="tw"><table').replace(/<\/table>/g,'</table></div>');
+    const tw=document.createTreeWalker(d,NodeFilter.SHOW_TEXT);const nodes=[];let n;while((n=tw.nextNode()))nodes.push(n);
+    const hits=[];let ni=0,off=0;const ov=(h,k,j,L)=>h.k===k&&j<h.j+h.ph.length&&h.j<j+L;
+    for(const ph of it.bl){let hit=null;
+      for(let k=ni;k<nodes.length&&!hit;k++){const j=nodes[k].textContent.indexOf(ph,k===ni?off:0);if(j>=0)hit={k,j,ph}}
+      if(!hit)for(let k=0;k<nodes.length&&!hit;k++){const j=nodes[k].textContent.indexOf(ph);if(j>=0&&!hits.some(h=>ov(h,k,j,ph.length)))hit={k,j,ph}}
+      if(hit&&!hits.some(h=>ov(h,hit.k,hit.j,ph.length))){hits.push(hit);ni=hit.k;off=hit.j+ph.length}}
+    const by=new Map();hits.forEach(h=>{if(!by.has(h.k))by.set(h.k,[]);by.get(h.k).push(h)});
+    by.forEach((L,k)=>{L.sort((a,b)=>a.j-b.j);const nd=nodes[k],t=nd.textContent,fr=document.createDocumentFragment();let pos=0;
+      L.forEach(h=>{fr.append(t.slice(pos,h.j));const sp=document.createElement('span');sp.className='bk';sp.textContent=h.ph;fr.append(sp);pos=h.j+h.ph.length});
+      fr.append(t.slice(pos));nd.replaceWith(fr)});
+    return d;
+  }
+  function onLoad(){
+    if(box){box.remove();box=null}hid.forEach(e=>e.style.display='');hid=[];
+    const it=item();cur=it;
+    if(!it||!Array.isArray(it.bl)||!it.bl.length)return;
+    box=build(it);q.after(box);
+  }
+  function onReveal(){
+    if(!box||rev.hidden)return;box.classList.add('on');
+    // 빈칸 상자에 답이 다 들어가므로 아래 같은 내용은 숨김
+    const usedE=bodyOf(cur)!==cur.a;
+    if(usedE||!cur.e){rev.style.display='none';hid.push(rev)}else{ra.style.display='none';hid.push(ra)}
+  }
+  new MutationObserver(onLoad).observe(q,{childList:true});
+  new MutationObserver(onReveal).observe(rev,{attributes:true,attributeFilter:['hidden']});
+  if(q.innerHTML)onLoad();
+})();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
 </body></html>
