@@ -527,7 +527,7 @@ document.addEventListener('keydown',e=>{
       A.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(X.graded)return;if(k==='mc')A.querySelectorAll('.opt').forEach(x=>x!==b&&x.classList.remove('sel'));b.classList.toggle('sel')})}
     else if(k==='short'){A.innerHTML='<input class="xi" id="x1" type="text" autocomplete="off" autocapitalize="off" placeholder="정답 입력" style="width:100%;font-size:17px;padding:10px">';setTimeout(()=>A.querySelector('input').focus(),50)}
     else if(k==='blanks'){const n=blanksIn(it.q);A.innerHTML=Array.from({length:n},(_,i)=>`<label class="lab">빈칸 ${i+1}</label><input class="xi" data-i="${i}" type="text" autocomplete="off" autocapitalize="off" style="width:100%;font-size:16px;padding:9px">`).join('')}
-    else{let body=it.a;const pa=plain(it.a).trim();if(pa.length<15&&it.e)body=it.e;const f=buildFill(body,it.bl);X.fill=f;
+    else{let body=it.a;const pa=plain(it.a).trim();if(pa.length<15&&it.e)body=it.e;if(it.bb)body=it.bb;const f=buildFill(body,it.bl);X.fill=f;
       if(f.blanks.length){A.innerHTML='<div class="lab">모범답안의 빈칸을 채우세요</div>';A.appendChild(f.box)}else{A.innerHTML='<div class="lab">속으로 답한 뒤 제출하면 모범답안이 나와요. 맞혔는지 직접 체크하세요.</div>'}}
     xm.querySelector('#xs').onclick=()=>X.graded?next():grade();
     xm.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();X.graded?next():grade()}};
@@ -543,7 +543,7 @@ document.addEventListener('keydown',e=>{
     X.graded=true;
     const fb=xm.querySelector('#xfb');
     const ansH=/<[a-z]/i.test(it.a)?it.a:esc(it.a).replace(/\n/g,'<br>');
-    const exH=it.e?(/<[a-z]/i.test(it.e)?it.e:esc(it.e).replace(/\n/g,'<br>')):'';
+    const exH=(it.bb&&k==='essay')?'':it.e?(/<[a-z]/i.test(it.e)?it.e:esc(it.e).replace(/\n/g,'<br>')):'';
     if(self){fb.innerHTML=`<div class="fb"><div class="ans">${ansH}</div>${exH?`<div class="ex">${exH}</div>`:''}<div class="xrow"><button type="button" class="xbtn sm" id="xo">맞혔어요</button><button type="button" class="xbtn sm warn" id="xx">틀렸어요</button></div></div>`;
       xm.querySelector('#xs').hidden=true;fb.querySelector('#xo').onclick=()=>{record(true);next()};fb.querySelector('#xx').onclick=()=>{record(false);next()};return}
     record(ok);
@@ -588,7 +588,7 @@ document.addEventListener('keydown',e=>{
 #blbox .tw{overflow-x:auto}`;document.head.append(st);
   let box=null,cur=null,hid=[];
   function item(){try{return run[idx]}catch(e){return null}}
-  function bodyOf(it){return window.__xm.plain(it.a).trim().length<15&&it.e?it.e:it.a}
+  function bodyOf(it){return it.bb||(window.__xm.plain(it.a).trim().length<15&&it.e?it.e:it.a)}
   function build(it){
     const d=document.createElement('div');d.id='blbox';
     d.innerHTML=String(bodyOf(it)).replace(/\n/g,'<br>').replace(/<table/g,'<div class="tw"><table').replace(/<\/table>/g,'</table></div>');
