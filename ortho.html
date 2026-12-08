@@ -492,18 +492,21 @@ document.addEventListener('keydown',e=>{
   const wrap=start.parentElement;
   const xm=document.createElement('section');xm.id='xm';xm.className='stack';xm.hidden=true;wrap.appendChild(xm);
   const panel=document.createElement('div');panel.className='xpanel';start.appendChild(panel);
-  let XN=20;
+  let XN=20,XO='rnd';try{XO=localStorage.getItem('ttaengsi:xorder')||'rnd'}catch(e){}
+  const ord=L=>XO==='rnd'?shuffle(L):L.slice();
   function drawPanel(){
     const n=pool().length,w=wrongItems().length;
-    panel.innerHTML=`<h3>실전 시험</h3><div class="lab">위에서 고른 문제 종류·범위에서 무작위로 출제해요. 서술형은 모범답안의 핵심 어구를 직접 써 넣어요.</div>
+    panel.innerHTML=`<h3>실전 시험</h3><div class="lab">위에서 고른 문제 종류·범위에서 출제해요. 서술형은 모범답안의 핵심 어구를 직접 써 넣어요.</div>
       <div class="xrow" id="xcnt">${[10,20,50,0].map(v=>`<button type="button" class="chip" aria-pressed="${XN===v}" data-v="${v}">${v?v+'문항':'전체'}</button>`).join('')}</div>
+      <div class="xrow" id="xord">${[['rnd','무작위'],['seq','순서대로']].map(([v,l])=>`<button type="button" class="chip" aria-pressed="${XO===v}" data-v="${v}">${l}</button>`).join('')}</div>
       <div class="xrow"><button type="button" class="xbtn fill" id="xgo" ${n?'':'disabled'}>시험 시작 · ${XN?Math.min(XN,n):n}문항</button></div>
       <h3 style="margin-top:4px">오답노트 <span class="lab">${w}문항</span></h3>
       <div class="xrow"><button type="button" class="xbtn sm" id="xwv" ${w?'':'disabled'}>오답 땡시로 보기</button><button type="button" class="xbtn sm" id="xwt" ${w?'':'disabled'}>오답만 시험</button><button type="button" class="xbtn sm warn" id="xwc" ${w?'':'disabled'}>비우기</button></div>`;
     panel.querySelectorAll('#xcnt .chip').forEach(b=>b.onclick=()=>{XN=+b.dataset.v;drawPanel()});
-    panel.querySelector('#xgo').onclick=()=>{let L=shuffle(pool());if(XN)L=L.slice(0,XN);runExam(L)};
+    panel.querySelectorAll('#xord .chip').forEach(b=>b.onclick=()=>{XO=b.dataset.v;try{localStorage.setItem('ttaengsi:xorder',XO)}catch(e){}drawPanel()});
+    panel.querySelector('#xgo').onclick=()=>{let L=ord(pool());if(XN)L=L.slice(0,XN);runExam(L)};
     panel.querySelector('#xwv').onclick=()=>begin(wrongItems());
-    panel.querySelector('#xwt').onclick=()=>runExam(shuffle(wrongItems()));
+    panel.querySelector('#xwt').onclick=()=>runExam(ord(wrongItems()));
     panel.querySelector('#xwc').onclick=()=>{if(confirmClear()){wput({});drawPanel()}};
   }
   let clearArmed=false;function confirmClear(){if(clearArmed){clearArmed=false;return true}clearArmed=true;const b=panel.querySelector('#xwc');b.textContent='한 번 더 누르면 비워요';setTimeout(()=>{clearArmed=false;drawPanel()},2500);return false}
@@ -565,7 +568,7 @@ document.addEventListener('keydown',e=>{
       ${X.wrong.length?`<h3 style="margin:6px 0 0">틀린 문제 ${X.wrong.length}개 <span class="lab">오답노트에 저장됐어요</span></h3><div class="wl">${X.wrong.map(it=>`<div>${esc(stem(it).slice(0,90))}</div>`).join('')}</div>`:''}
       <div class="xrow">${X.wrong.length?'<button type="button" class="xbtn fill" id="xr">틀린 문제만 다시 시험</button><button type="button" class="xbtn" id="xv">틀린 문제 땡시로 보기</button>':''}<button type="button" class="xbtn" id="xb">처음으로</button></div>`;
     const W=X.wrong.slice();
-    const r=xm.querySelector('#xr');if(r)r.onclick=()=>runExam(shuffle(W));
+    const r=xm.querySelector('#xr');if(r)r.onclick=()=>runExam(ord(W));
     const v=xm.querySelector('#xv');if(v)v.onclick=()=>{showX(false);begin(W)};
     xm.querySelector('#xb').onclick=()=>{showX(false);buildStart()};
     window.scrollTo(0,0);
