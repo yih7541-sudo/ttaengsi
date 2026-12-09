@@ -39,17 +39,23 @@ a.s.sub{padding:12px 14px}a.s.sub .t{font-size:16px}
 const SUBJECTS=[{"file": "ortho.html", "title": "치료교정학 기말", "desc": "OX · 빈칸 · 단답 · Ceph · 서술 · 실험", "n": 158, "exam": "12/8(화) 11시"}, {"file": "omfs.html", "title": "구강악안면외과 땡시", "desc": "보철을 위한 외과수술 · 외상·골절 · 임플란트 + OX 159", "n": 235, "group": "구강악안면외과", "exam": "12/9(수) 9시"}, {"file": "notes-omfs.html", "title": "구강악안면외과 기말 정리", "desc": "카드 뉴스 · 보철을 위한 외과수술 · 임플란트 · 외상", "n": 99, "unit": "장", "group": "구강악안면외과", "exam": "12/9(수) 9시"}, {"file": "denture.html", "title": "총의치 기말", "desc": "교과서 14~19·22장 · 기출 + 교과서 빈칸 92·OX 161 (14~17장)", "n": 417, "exam": "12/9(수) 13시"}, {"file": "endo.html", "title": "근관치료학 기말", "desc": "5장 하악 · 9~12장 · 기출 27 + 예상 80 + 교과서 빈칸·OX 341", "n": 448, "exam": "12/9(수) 16:30"}, {"file": "perio.html", "title": "치주과학 기말", "desc": "Ch38–42 · 객관식 60 · OX 59", "n": 119, "exam": "12/11(금) 9시"}, {"file": "pedo-final.html", "title": "소아외상·소수술 기말 땡시", "desc": "빈칸 101 · 모두 고르시오 22 · 서술형 57 · 사진 134", "n": 314, "group": "소아외상·소수술", "exam": "12/11(금) 13시"}, {"file": "notes-pedo.html", "title": "소아외상·소수술 강의록 정리", "desc": "카드 뉴스 · 발치 · 소수술 · 치성감염 · 중간 외상 핵심", "n": 42, "unit": "장", "group": "소아외상·소수술", "exam": "12/11(금) 13시"}, {"file": "rpd-final.html", "title": "국소의치 기말 땡시", "desc": "객관식 22 · 기출 주관식 9 · 예상 서술 37", "n": 68, "group": "국소의치", "exam": "12/14(월) 13시"}, {"file": "rpd.html", "title": "국소의치 서술형", "desc": "강의록 6개 · 3~4줄 서술형 (구강 내 치료 ~ 교합관계)", "n": 54, "group": "국소의치", "exam": "12/14(월) 13시"}, {"file": "fixed.html", "title": "고정성보철 기말", "desc": "11장 금속-도재 · 17장 레진접착 고정성보철물", "n": 493, "exam": "12/15(화) 9시"}];
 function prog(file){try{const s=JSON.parse(localStorage.getItem('ttaengsi:'+file)||'null');return s&&s.ids&&s.idx<s.ids.length?s:null}catch(e){return null}}
 function render(list){
-  const ps=list.map(s=>({s,p:prog(s.file)})).filter(x=>x.p).sort((a,b)=>b.p.t-a.p.t);
+  const ps=list.filter(s=>{const m=(s.exam||'').match(/(\d+)\/(\d+)\D+?(\d+)(?::(\d+)|시)?/);return !m||Date.now()<=new Date(2026,+m[1]-1,+m[2],+m[3],+(m[4]||0)).getTime()+36e5}).map(s=>({s,p:prog(s.file)})).filter(x=>x.p).sort((a,b)=>b.p.t-a.p.t);
   const recent=ps.length?`<a class="s" href="${ps[0].s.file}?resume=1" style="border-left-color:#1e7d4f;margin-bottom:10px"><span class="n" style="color:#1e7d4f">${ps[0].p.idx+1} / ${ps[0].p.ids.length}</span><div class="t">이어서 공부하기</div><div class="d">${ps[0].s.title}</div></a>`:'';
   document.getElementById('recent').innerHTML=recent;
   const wn=f=>{try{return Object.keys(JSON.parse(localStorage.getItem('ttaengsi:wrong:'+f)||'{}')).length}catch(e){return 0}};
   const card=(s,sub)=>{const p=prog(s.file),w=wn(s.file);
     return `<a class="s${sub?' sub':''}" href="${s.file}"><span class="n">${p?`${p.idx+1} / ${p.ids.length}`:s.n+(s.unit||'문항')}</span><div class="t">${s.title}${w?`<span class="wn">오답 ${w}</span>`:''}</div><div class="d">${s.exam&&!sub?`<span class="ex">${s.exam}</span>`:''}${s.desc||''}</div>${p?`<div class="pb"><i style="width:${Math.round(p.idx/p.ids.length*100)}%"></i></div>`:''}</a>`};
+  // 시험 끝난 과목(시작 1시간 뒤)은 맨 아래 '끝난 시험' 칸으로
+  const endOf=s=>{const m=(s.exam||'').match(/(\d+)\/(\d+)\D+?(\d+)(?::(\d+)|시)?/);if(!m)return null;return new Date(2026,+m[1]-1,+m[2],+m[3],+(m[4]||0)).getTime()+36e5};
+  const isDone=s=>{const e=endOf(s);return e&&Date.now()>e};
+  const done=list.filter(isDone);list=list.filter(s=>!isDone(s));
   // 같은 group끼리 묶어서 펼치는 칸으로
   const out=[],seen={};
   list.forEach(s=>{if(!s.group){out.push(card(s));return}if(seen[s.group])return;seen[s.group]=1;
     const ch=list.filter(x=>x.group===s.group);const open=OPEN.has(s.group);const q=ch.filter(x=>!x.unit).reduce((a,x)=>a+x.n,0),cd=ch.filter(x=>x.unit).reduce((a,x)=>a+x.n,0);const tot=[q?q+'문항':'',cd?cd+'장':''].filter(Boolean).join(' · ');
     out.push(`<div class="grp${open?' open':''}"><button type="button" class="s gh" data-g="${s.group}"><span class="n">${tot} ${open?'▲':'▼'}</span><div class="t">${s.group}</div><div class="d">${s.exam?`<span class="ex">${s.exam}</span>`:''}${ch.map(x=>x.title).join(' · ')}</div></button>${open?'<div class="gl">'+ch.map(x=>card(x,1)).join('')+'</div>':''}</div>`)});
+  if(done.length){const open=OPEN.has('__done');
+    out.push(`<div class="grp done${open?' open':''}" style="margin-top:14px;opacity:.75"><button type="button" class="s gh" data-g="__done" style="border-left-color:#9aa3b2"><span class="n">${done.length}개 ${open?'▲':'▼'}</span><div class="t">끝난 시험</div><div class="d">${done.map(x=>x.title).join(' · ')}</div></button>${open?'<div class="gl" style="border-left-color:#9aa3b2">'+done.map(x=>card(x,1)).join('')+'</div>':''}</div>`)}
   document.getElementById('list').innerHTML=out.join('');
 }
 let OPEN=new Set();try{OPEN=new Set(JSON.parse(localStorage.getItem('ttaengsi:open')||'[]'))}catch(e){}
