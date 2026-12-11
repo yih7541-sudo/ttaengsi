@@ -327,6 +327,9 @@ document.addEventListener('keydown',e=>{
 #xm input.xi:focus{background:#fff;box-shadow:0 0 0 2px var(--accent) inset}
 #xm input.xi.ok{border-bottom-color:#1e7d4f;background:#e3f6ea}
 #xm input.xi.ng{border-bottom-color:#c0392b;background:#fde7e4}
+#xm .xans{font-weight:700;padding:1px 6px;border-radius:4px;border-bottom:2px solid}
+#xm .xans.ok{color:#1e7d4f;background:#e3f6ea;border-color:#1e7d4f}
+#xm .xans.ng{color:#c0392b;background:#fde7e4;border-color:#c0392b}
 #xm .xfill{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:15.5px;line-height:2.1;word-break:keep-all}
 #xm .xfill table{border-collapse:collapse;font-size:14px;line-height:1.8}#xm .xfill td,#xm .xfill th{border:1px solid var(--line);padding:4px 6px;vertical-align:top}
 #xm .lab{font-size:12px;font-weight:700;color:var(--muted)}
@@ -395,10 +398,12 @@ document.addEventListener('keydown',e=>{
   }
   const isOX=it=>/OX/.test(it.k);
   const ESSAY=/서술|실험|증례|주관식/;
-  function blanksIn(q){return (plain(q).match(/\(\s*[㉠-㉣]?\s*\)|\(\s{2,}\)|\(\s*\)/g)||[]).length}
+  function blanksIn(q){const t=plain(q);const n=(t.match(/\(\s*[㉠-㉣]?\s*\)|\(\s{2,}\)|\(\s*\)/g)||[]).length;const L=new Set((t.match(/\(([A-D])\)/g)||[]));return n+L.size}
   function splitAns(a,n){
     let t=plain(a).trim();
-    let parts=t.split(/\s*[㉠㉡㉢㉣]\s*/).filter(Boolean);
+    let parts=t.split(/\s*\([A-D]\)\s*/).filter(Boolean);
+    if(/\([A-D]\)/.test(t)&&parts.length===n)return parts;
+    parts=t.split(/\s*[㉠㉡㉢㉣]\s*/).filter(Boolean);
     if(parts.length===n)return parts;
     for(const sep of [/\s*\/\s*/,/\s*→\s*/,/\s*,\s*/,/\n+/]){parts=t.split(sep).filter(Boolean);if(parts.length===n)return parts}
     return null;
@@ -419,45 +424,94 @@ document.addEventListener('keydown',e=>{
   const PRED=/(다|게|도록|수록|거나|면서|지만|는데|어서|아서|해서|하고|이고|되고|하며|되며|하면|되면|으면|지|히|려면|처럼|으며|해야|되어)$/;
   const NUMRE=/(?:약\s*)?\d+(?:[.,]\d+)?(?:\s*[~∼-]\s*\d+(?:[.,]\d+)?)?\s*(?:mmHg|Ncm|mm|cm|mL|ml|mg|kg|g|µm|℃|°|%|초|분|시간|일|주|개월|년|세|회|배|번|개|도|단계)/;
   const ENGRE=/[A-Za-z][A-Za-z0-9'’+\-]*(?:\s+[A-Za-z][A-Za-z0-9'’+\-]*){0,3}/g;
-  function pickPhrase(t){
-    const s=t.trim();if(s.length<2)return null;
-    const lab=s.match(/^([^:：]{2,24})[:：]/);
-    if(lab){const l=lab[1].replace(/\s*\(.*?\)\s*/g,'').replace(/^[①-⑨\d.)\s-]+/,'').trim();if(l.length>=2&&!GEN.has(l))return l}
-    const core=s.replace(/^[①-⑨\d]+[.)]?\s*|^[-·•]\s*/,'').replace(/\s*\(.*?\)\s*$/,'').trim();
-    if(core.length>=2&&core.length<=14&&!/[다요]\.?$/.test(core))return core;
-    const n=s.match(NUMRE);if(n)return n[0].trim();
-    let best=null;for(const m of s.matchAll(ENGRE)){const e=m[0].trim();if(e.length>=4&&!/^(and|with|the|for)$/i.test(e)){best=e;break}}
-    if(best)return best;
-    let kb='',bs=-1;for(const w of s.match(/[가-힣A-Za-z0-9·]+/g)||[]){if(PRED.test(w))continue;let w2=w.replace(STRIP,'').replace(STRIP,'');if(w2.length<2||GEN.has(w2))continue;const sc=w2.length+(/(술|증|염|골|근|신경|관|막|판|절개|이식|고정|손상|흡수|출혈|마취|조직|점막|치은|결손|장애|검사|치수|근관|파일)$/.test(w2)?3:0);if(sc>bs){kb=w2;bs=sc}}
-    return kb||null;
+  // 서술형 빈칸: 항목 이름(특징:, 술전 항생제 — 등)은 두고 내용 속 핵심어(약 이름·숫자·부위·전문용어)를 고른다
+  const STOP=new Set([...GEN,'특징','설명','내용','부위','형태','경우','사용','방법','이유','결과','목적','원인','치료','예방','관리','상태','정도','필요','가능','중요','주의','시행','적용','기본','일반','주로','보통','대부분','반드시','다시','가장','매우','너무','충분히','바로','때문','위해','통해','대한','관련','이후','이전','동안','정상','술식','처치','수술','과정','시기','변화','증가','감소','발생','형성','유지','확인','모양','방향','쪽','면','측','부분','전체','각각','다른','같은','모든','하나','둘','양','수','것','등','및','또는','후','전','중','내','외','시','때']);
+  const ENGSTOP=/^(Class|class|Grade|Kennedy|RPD|PO|IV|IM|SC|or|and|with|the|for|of|in|to|unit|units|mg|mL|ml|kg|mm|cm|vs|e\.g|i\.e|etc|type|Type|test|stage)$/;
+  const LOCRE=/(?:상악|하악|좌측|우측|상하악)\s?(?:좌측|우측)?\s?(?:제?[12]\s?)?(?:중절치|측절치|절치|견치|소구치|대구치|전치부?|구치부?|유구치|유전치|치아)|(?:협측|설측|구개측|순측|근심|원심|치경부|치근단|근단|치관|분지부|치근이개부)\s?(?:\d\/\d)?/g;
+  const SUFX=/(술|증|염|골|근|신경|관|막|판|절개|이식|고정|손상|흡수|출혈|마취|조직|점막|치은|결손|장애|치수|근관|파일|성|제|균|세포|종|낭|선|혈|통|법|재|치|교합|부|면)$/;
+  const KSTRIP=/(으로써|으로|에서|에게|까지|부터|이며|이고|이나|이면|이라|은|는|이|가|을|를|에|의|로|와|과|만)$/;
+  function blankCands(text){
+    let t=text,off=0;
+    const lab=t.match(/^(\s*[^:：—–]{1,28}?)\s*(?:[:：]|\s[—–]\s|\s[—–])/);
+    if(lab){off=lab[0].length}
+    const out=[];const content=t.slice(off);
+    const segRe=/[^,，;→/]+?(?:[.。](?=\s)|$|(?=[,，;→/]))/g;let m;
+    while((m=segRe.exec(content))){
+      const seg=m[0],base=off+m.index,c=[];
+      for(const x of seg.matchAll(LOCRE)){const ph=x[0].trim();if(ph.length>=2)c.push({ph,i:base+x.index,sc:9+Math.min(ph.length,6)/10})}
+      for(const x of seg.matchAll(ENGRE)){let ph=x[0].trim().replace(/\s+(PO|IV|IM|SC|or|and)\b.*$/,'');if(ph.length>=3&&!ENGSTOP.test(ph))c.push({ph,i:base+x.index,sc:8+Math.min(ph.length,12)/12+(/(cillin|mycin|cycline|azole|floxacin|cef|ceph|lin|ine|ol|ide|ate|phen|caine)$/i.test(ph)?1:0)})}
+      const nr=new RegExp(NUMRE.source,'g');for(const x of seg.matchAll(nr))c.push({ph:x[0].trim(),i:base+x.index,sc:6.5});
+      for(const x of seg.matchAll(/[가-힣]+/g)){let w=x[0];if(PRED.test(w))continue;let verbal=false;
+        const vm=w.match(/^(.{2,}?)(시키는|시킬|시켜|시킴|되기|하기|하는|되는|하여|해서|하고|되고|한|된|할|될|함|됨)$/);if(vm){w=vm[1];verbal=true}
+        w=w.replace(KSTRIP,'');if(w.length<2||STOP.has(w))continue;
+        if(!verbal&&/(운|쁜|질|짐|져|므|게|히|던|기|하|되|키|적|나면|들면|끼면|끼리|에서도|이라도)$/.test(w))continue;
+        c.push({ph:w,i:base+x.index,sc:3+(SUFX.test(w)?2.5:0)+Math.min(w.length,6)/3-(verbal?2:0)})}
+      // 겹치는 후보 정리: 점수 높은 것 우선
+      c.sort((a,b)=>b.sc-a.sc);const pick=[];
+      for(const k of c){if(pick.some(p=>k.i<p.i+p.ph.length&&p.i<k.i+k.ph.length))continue;if(pick.length&&k.sc<7.9)break;pick.push(k);if(pick.length>=2)break}
+      out.push(...pick);
+    }
+    return out;
   }
-  function buildFill(html){
+  function buildFill(html,bl){
     const box=document.createElement('div');box.className='xfill';box.innerHTML=String(html).replace(/\n/g,'<br>').replace(/<img[^>]*>/g,'').replace(/<svg[\s\S]*?<\/svg>/g,'');
     const tw=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);const nodes=[];let n;while((n=tw.nextNode()))if(n.textContent.trim().length>=2)nodes.push(n);
-    let chosen=nodes.map(nd=>({nd,ph:pickPhrase(nd.textContent)})).filter(x=>x.ph&&x.nd.textContent.includes(x.ph));
-    const MAX=8;if(chosen.length>MAX){const step=chosen.length/MAX;chosen=Array.from({length:MAX},(_,i)=>chosen[Math.floor(i*step)])}
-    const blanks=[];
-    chosen.forEach(({nd,ph})=>{const t=nd.textContent,j=t.indexOf(ph);const inp=document.createElement('input');inp.className='xi';inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','off');inp.size=Math.max(4,Math.min(22,ph.length+2));inp.dataset.ans=ph;
-      const frag=document.createDocumentFragment();frag.append(t.slice(0,j),inp,t.slice(j+ph.length));nd.replaceWith(frag);blanks.push(inp)});
+    if(Array.isArray(bl)){
+      // 문항별로 직접 고른 핵심어(bl)를 본문 순서대로 찾아 빈칸으로
+      const all=[];let ni=0,off=0;
+      for(const ph of bl){let k=ni,o=off,hit=null;
+        while(k<nodes.length){const j=nodes[k].textContent.indexOf(ph,k===ni?o:0);if(j>=0){hit={nd:nodes[k],ni:k,ph,i:j};break}k++}
+        if(!hit){for(let q=0;q<nodes.length&&!hit;q++){const j=nodes[q].textContent.indexOf(ph);if(j>=0&&!all.some(a=>a.nd===nodes[q]&&j<a.i+a.ph.length&&a.i<j+ph.length))hit={nd:nodes[q],ni:q,ph,i:j}}}
+        if(hit&&!all.some(a=>a.nd===hit.nd&&hit.i<a.i+a.ph.length&&a.i<hit.i+ph.length)){all.push(hit);ni=hit.ni;off=hit.i+ph.length}}
+      return place(all);
+    }
+    const LABW=new Set([...STOP,'금기','적응증','비적응증','수술법','진단','합병증','양상','정의','장점','단점','술식','영향 요소','치료법','특징','주의사항','기전','분류','임상 증상','처치','예후','예방법','감별진단','소견','검사','방법','과정','순서','원칙','목적','종류','원인','기타','참고','요약','정답','오답','해설']);
+    let all=[];nodes.forEach((nd,ni)=>{const t=nd.textContent,pe=nd.parentElement;
+      if(pe&&/^(B|STRONG)$/.test(pe.tagName)){const tr=t.trim(),core=tr.replace(/\(.*?\)/g,'').replace(/^[①-⑳\d.)\s]+/,'').replace(/[\s:：]+$/,'').trim();
+        const nx=(pe.nextSibling&&pe.nextSibling.textContent||'');const isLab=/^\s*[—–:：-]/.test(nx)||/[:：]\s*$/.test(tr);
+        if(core.length>=2&&tr.length<=26&&!LABW.has(core)&&!/^[OX](\(|$)/.test(core)&&!/[다요]\.?$/.test(core)&&(!isLab||(/[A-Za-z]/.test(core)&&!/^\s*\d+\)/.test(tr)&&!/[가-힣]{2}/.test(core)))){all.push({nd,ni,ph:tr.replace(/[\s:：]+$/,''),i:t.indexOf(tr),sc:11});return}
+        if(isLab)return}
+      blankCands(t).forEach(c=>all.push({nd,ni,...c}))});
+    {const seen=new Set();all=all.filter(c=>{const k=c.ph.toLowerCase();if(seen.has(k))return false;seen.add(k);return true})}
+    const MAX=Math.max(6,Math.min(14,Math.round(box.textContent.length/45)));
+    if(all.length>MAX){
+      // 문장(노드)마다 최고점 하나씩 먼저, 남는 자리는 점수 순
+      const first=new Map();all.forEach(c=>{const f=first.get(c.ni);if(!f||c.sc>f.sc)first.set(c.ni,c)});
+      let keep=[...first.values()].sort((a,b)=>b.sc-a.sc).slice(0,MAX);
+      if(keep.length<MAX){const rest=all.filter(c=>!keep.includes(c)).sort((a,b)=>b.sc-a.sc);keep=keep.concat(rest.slice(0,MAX-keep.length))}
+      all=keep;
+    }
+    return place(all);
+    function place(all){
+    const blanks=[];const byNode=new Map();all.forEach(c=>{if(!byNode.has(c.nd))byNode.set(c.nd,[]);byNode.get(c.nd).push(c)});
+    byNode.forEach((list,nd)=>{list.sort((a,b)=>a.i-b.i);const t=nd.textContent;const frag=document.createDocumentFragment();let pos=0;
+      list.forEach(c=>{if(c.i<pos)return;frag.append(t.slice(pos,c.i));const inp=document.createElement('input');inp.className='xi';inp.type='text';inp.autocomplete='off';inp.setAttribute('autocapitalize','off');inp.size=Math.max(4,Math.min(22,c.ph.length+2));inp.dataset.ans=c.ph;frag.append(inp);blanks.push(inp);pos=c.i+c.ph.length});
+      frag.append(t.slice(pos));nd.replaceWith(frag)});
+    // 화면 순서대로 정렬
+    blanks.sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
     return{box,blanks};
+    }
   }
   // ---------- 화면 ----------
   const start=document.getElementById('start');
   const wrap=start.parentElement;
   const xm=document.createElement('section');xm.id='xm';xm.className='stack';xm.hidden=true;wrap.appendChild(xm);
   const panel=document.createElement('div');panel.className='xpanel';start.appendChild(panel);
-  let XN=20;
+  let XN=20,XO='rnd';try{XO=localStorage.getItem('ttaengsi:xorder')||'rnd'}catch(e){}
+  const ord=L=>XO==='rnd'?shuffle(L):L.slice();
   function drawPanel(){
     const n=pool().length,w=wrongItems().length;
-    panel.innerHTML=`<h3>실전 시험</h3><div class="lab">위에서 고른 문제 종류·범위에서 무작위로 출제해요. 서술형은 모범답안의 핵심 어구를 직접 써 넣어요.</div>
+    panel.innerHTML=`<h3>실전 시험</h3><div class="lab">위에서 고른 문제 종류·범위에서 출제해요. 서술형은 모범답안의 핵심 어구를 직접 써 넣어요.</div>
       <div class="xrow" id="xcnt">${[10,20,50,0].map(v=>`<button type="button" class="chip" aria-pressed="${XN===v}" data-v="${v}">${v?v+'문항':'전체'}</button>`).join('')}</div>
+      <div class="xrow" id="xord">${[['rnd','무작위'],['seq','순서대로']].map(([v,l])=>`<button type="button" class="chip" aria-pressed="${XO===v}" data-v="${v}">${l}</button>`).join('')}</div>
       <div class="xrow"><button type="button" class="xbtn fill" id="xgo" ${n?'':'disabled'}>시험 시작 · ${XN?Math.min(XN,n):n}문항</button></div>
       <h3 style="margin-top:4px">오답노트 <span class="lab">${w}문항</span></h3>
       <div class="xrow"><button type="button" class="xbtn sm" id="xwv" ${w?'':'disabled'}>오답 땡시로 보기</button><button type="button" class="xbtn sm" id="xwt" ${w?'':'disabled'}>오답만 시험</button><button type="button" class="xbtn sm warn" id="xwc" ${w?'':'disabled'}>비우기</button></div>`;
     panel.querySelectorAll('#xcnt .chip').forEach(b=>b.onclick=()=>{XN=+b.dataset.v;drawPanel()});
-    panel.querySelector('#xgo').onclick=()=>{let L=shuffle(pool());if(XN)L=L.slice(0,XN);runExam(L)};
+    panel.querySelectorAll('#xord .chip').forEach(b=>b.onclick=()=>{XO=b.dataset.v;try{localStorage.setItem('ttaengsi:xorder',XO)}catch(e){}drawPanel()});
+    panel.querySelector('#xgo').onclick=()=>{let L=ord(pool());if(XN)L=L.slice(0,XN);runExam(L)};
     panel.querySelector('#xwv').onclick=()=>begin(wrongItems());
-    panel.querySelector('#xwt').onclick=()=>runExam(shuffle(wrongItems()));
+    panel.querySelector('#xwt').onclick=()=>runExam(ord(wrongItems()));
     panel.querySelector('#xwc').onclick=()=>{if(confirmClear()){wput({});drawPanel()}};
   }
   let clearArmed=false;function confirmClear(){if(clearArmed){clearArmed=false;return true}clearArmed=true;const b=panel.querySelector('#xwc');b.textContent='한 번 더 누르면 비워요';setTimeout(()=>{clearArmed=false;drawPanel()},2500);return false}
@@ -481,7 +535,7 @@ document.addEventListener('keydown',e=>{
       A.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(X.graded)return;if(k==='mc')A.querySelectorAll('.opt').forEach(x=>x!==b&&x.classList.remove('sel'));b.classList.toggle('sel')})}
     else if(k==='short'){A.innerHTML='<input class="xi" id="x1" type="text" autocomplete="off" autocapitalize="off" placeholder="정답 입력" style="width:100%;font-size:17px;padding:10px">';setTimeout(()=>A.querySelector('input').focus(),50)}
     else if(k==='blanks'){const n=blanksIn(it.q);A.innerHTML=Array.from({length:n},(_,i)=>`<label class="lab">빈칸 ${i+1}</label><input class="xi" data-i="${i}" type="text" autocomplete="off" autocapitalize="off" style="width:100%;font-size:16px;padding:9px">`).join('')}
-    else{let body=it.a;const pa=plain(it.a).trim();if(pa.length<15&&it.e)body=it.e;const f=buildFill(body);X.fill=f;
+    else{let body=it.a;const pa=plain(it.a).trim();if(pa.length<15&&it.e)body=it.e;if(it.bb)body=it.bb;const f=buildFill(body,it.bl);X.fill=f;
       if(f.blanks.length){A.innerHTML='<div class="lab">모범답안의 빈칸을 채우세요</div>';A.appendChild(f.box)}else{A.innerHTML='<div class="lab">속으로 답한 뒤 제출하면 모범답안이 나와요. 맞혔는지 직접 체크하세요.</div>'}}
     xm.querySelector('#xs').onclick=()=>X.graded?next():grade();
     xm.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();X.graded?next():grade()}};
@@ -491,13 +545,13 @@ document.addEventListener('keydown',e=>{
     if(k==='ox'){const s=A.querySelector('.opt.sel');if(!s)return;const r=plain(it.a).trim()[0];ok=s.dataset.v===r;A.querySelectorAll('.opt').forEach(b=>{if(b.dataset.v===r)b.classList.add('ok');else if(b.classList.contains('sel'))b.classList.add('ng')})}
     else if(k==='mc'||k==='multi'){const sel=new Set([...A.querySelectorAll('.opt.sel')].map(b=>+b.dataset.m));if(!sel.size)return;const r=ansMarks(it.a,X.opts);ok=sel.size===r.size&&[...r].every(m=>sel.has(m));A.querySelectorAll('.opt').forEach(b=>{if(r.has(+b.dataset.m))b.classList.add('ok');else if(b.classList.contains('sel'))b.classList.add('ng')})}
     else if(k==='short'){const inp=A.querySelector('input');ok=match(inp.value,plain(it.a));inp.classList.add(ok?'ok':'ng');inp.readOnly=true}
-    else if(k==='blanks'){const parts=splitAns(it.a,blanksIn(it.q));const ins=[...A.querySelectorAll('input')];ok=ins.every((inp,i)=>{const g=match(inp.value,parts[i]);inp.classList.add(g?'ok':'ng');inp.readOnly=true;return g})}
+    else if(k==='blanks'){const parts=splitAns(it.a,blanksIn(it.q));const ins=[...A.querySelectorAll('input')];ok=ins.every((inp,i)=>{const g=match(inp.value,parts[i]);inp.classList.add(g?'ok':'ng');inp.readOnly=true;if(!g)inp.value=parts[i];return g})}
     else{const bl=X.fill.blanks;if(bl.length){let c=0;bl.forEach(inp=>{const g=match(inp.value,inp.dataset.ans);if(g)c++;inp.classList.add(g?'ok':'ng');inp.readOnly=true;if(!g)inp.title='정답: '+inp.dataset.ans});ok=c===bl.length;X.part=`${c} / ${bl.length}`;
-        bl.forEach(inp=>{if(inp.classList.contains('ng')){const s=document.createElement('span');s.style.cssText='color:#1e7d4f;font-weight:700;margin-left:4px';s.textContent='→ '+inp.dataset.ans;inp.after(s)}})}else self=true}
+        bl.forEach(inp=>{const s=document.createElement('span');const g=inp.classList.contains('ok');s.className='xans '+(g?'ok':'ng');s.textContent=inp.dataset.ans;if(!g&&inp.value.trim())s.title='내 답: '+inp.value;inp.replaceWith(s)})}else self=true}
     X.graded=true;
     const fb=xm.querySelector('#xfb');
     const ansH=/<[a-z]/i.test(it.a)?it.a:esc(it.a).replace(/\n/g,'<br>');
-    const exH=it.e?(/<[a-z]/i.test(it.e)?it.e:esc(it.e).replace(/\n/g,'<br>')):'';
+    const exH=(it.bb&&k==='essay')?'':it.e?(/<[a-z]/i.test(it.e)?it.e:esc(it.e).replace(/\n/g,'<br>')):'';
     if(self){fb.innerHTML=`<div class="fb"><div class="ans">${ansH}</div>${exH?`<div class="ex">${exH}</div>`:''}<div class="xrow"><button type="button" class="xbtn sm" id="xo">맞혔어요</button><button type="button" class="xbtn sm warn" id="xx">틀렸어요</button></div></div>`;
       xm.querySelector('#xs').hidden=true;fb.querySelector('#xo').onclick=()=>{record(true);next()};fb.querySelector('#xx').onclick=()=>{record(false);next()};return}
     record(ok);
@@ -519,15 +573,61 @@ document.addEventListener('keydown',e=>{
       ${X.wrong.length?`<h3 style="margin:6px 0 0">틀린 문제 ${X.wrong.length}개 <span class="lab">오답노트에 저장됐어요</span></h3><div class="wl">${X.wrong.map(it=>`<div>${esc(stem(it).slice(0,90))}</div>`).join('')}</div>`:''}
       <div class="xrow">${X.wrong.length?'<button type="button" class="xbtn fill" id="xr">틀린 문제만 다시 시험</button><button type="button" class="xbtn" id="xv">틀린 문제 땡시로 보기</button>':''}<button type="button" class="xbtn" id="xb">처음으로</button></div>`;
     const W=X.wrong.slice();
-    const r=xm.querySelector('#xr');if(r)r.onclick=()=>runExam(shuffle(W));
+    const r=xm.querySelector('#xr');if(r)r.onclick=()=>runExam(ord(W));
     const v=xm.querySelector('#xv');if(v)v.onclick=()=>{showX(false);begin(W)};
     xm.querySelector('#xb').onclick=()=>{showX(false);buildStart()};
     window.scrollTo(0,0);
   }
-  window.__xm={X:()=>X,ansMarks,splitAns,plain,blanksIn};
+  window.__xm={X:()=>X,ansMarks,splitAns,plain,blanksIn,kind,buildFill};
   // 땡시 화면에서 돌아올 때 패널 숫자 갱신
   const _q=document.getElementById('quit');
   window.addEventListener('pageshow',drawPanel);
+})();
+// ---------- 땡시 화면: 서술형은 시험 모드와 같은 빈칸으로 ----------
+(function(){
+  const q=document.getElementById('q'),rev=document.getElementById('rev'),ra=document.getElementById('ra'),rex=document.getElementById('rex');
+  if(!q||!rev||!window.__xm)return;
+  const st=document.createElement('style');st.textContent=`
+#blbox{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:16px;font-weight:500;line-height:1.95;word-break:keep-all;overflow-wrap:anywhere}
+#blbox .bk{display:inline-block;min-width:3.2em;padding:0 6px;margin:1px;border-radius:4px;background:#eef1f5;border-bottom:2px solid var(--accent);color:transparent;line-height:1.55;user-select:none}
+#blbox.on .bk,#blbox .bk.on{color:var(--accent);font-weight:800;background:#e3f6ea}#blbox .bk{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#blbox img{display:none!important}#blbox.on img{display:block!important;max-width:100%;margin:8px 0;background:#fff}
+#blbox table{border-collapse:collapse;font-size:14px}#blbox td,#blbox th{border:1px solid var(--line);padding:3px 6px}
+#blbox .tw{overflow-x:auto}`;document.head.append(st);
+  let box=null,cur=null,hid=[];
+  function item(){try{return run[idx]}catch(e){return null}}
+  function bodyOf(it){return it.bb||(window.__xm.plain(it.a).trim().length<15&&it.e?it.e:it.a)}
+  function build(it){
+    const d=document.createElement('div');d.id='blbox';
+    d.innerHTML=String(bodyOf(it)).replace(/\n/g,'<br>').replace(/<table/g,'<div class="tw"><table').replace(/<\/table>/g,'</table></div>');
+    const tw=document.createTreeWalker(d,NodeFilter.SHOW_TEXT);const nodes=[];let n;while((n=tw.nextNode()))nodes.push(n);
+    const hits=[];let ni=0,off=0;const ov=(h,k,j,L)=>h.k===k&&j<h.j+h.ph.length&&h.j<j+L;
+    for(const ph of it.bl){let hit=null;
+      for(let k=ni;k<nodes.length&&!hit;k++){const j=nodes[k].textContent.indexOf(ph,k===ni?off:0);if(j>=0)hit={k,j,ph}}
+      if(!hit)for(let k=0;k<nodes.length&&!hit;k++){const j=nodes[k].textContent.indexOf(ph);if(j>=0&&!hits.some(h=>ov(h,k,j,ph.length)))hit={k,j,ph}}
+      if(hit&&!hits.some(h=>ov(h,hit.k,hit.j,ph.length))){hits.push(hit);ni=hit.k;off=hit.j+ph.length}}
+    const by=new Map();hits.forEach(h=>{if(!by.has(h.k))by.set(h.k,[]);by.get(h.k).push(h)});
+    by.forEach((L,k)=>{L.sort((a,b)=>a.j-b.j);const nd=nodes[k],t=nd.textContent,fr=document.createDocumentFragment();let pos=0;
+      L.forEach(h=>{fr.append(t.slice(pos,h.j));const sp=document.createElement('span');sp.className='bk';sp.textContent=h.ph;fr.append(sp);pos=h.j+h.ph.length});
+      fr.append(t.slice(pos));nd.replaceWith(fr)});
+    return d;
+  }
+  function onLoad(){
+    if(box){box.remove();box=null}hid.forEach(e=>e.style.display='');hid=[];
+    const it=item();cur=it;
+    if(!it||!Array.isArray(it.bl)||!it.bl.length)return;
+    box=build(it);q.after(box);
+    box.addEventListener('click',e=>{const b=e.target.closest('.bk');if(!b)return;e.stopPropagation();b.classList.add('on')});
+  }
+  function onReveal(){
+    if(!box||rev.hidden)return;box.classList.add('on');
+    // 빈칸 상자에 답이 다 들어가므로 아래 같은 내용은 숨김
+    const usedE=bodyOf(cur)!==cur.a;
+    if(usedE||!cur.e){rev.style.display='none';hid.push(rev)}else{ra.style.display='none';hid.push(ra)}
+  }
+  new MutationObserver(onLoad).observe(q,{childList:true});
+  new MutationObserver(onReveal).observe(rev,{attributes:true,attributeFilter:['hidden']});
+  if(q.innerHTML)onLoad();
 })();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
