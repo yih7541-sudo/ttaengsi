@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>응용구강생리 핵심 단어</title>
+<style>
+:root{--bg:#ffffff;--panel:#fff;--fg:#1a1f2b;--muted:#5d6577;--line:#d8dce5;--accent:#2f9a68;--accent-fg:#fff;--soft:#e3f3ea;--star:#b7791f;
+--sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--panel:#181c26;--fg:#e5e8f0;--muted:#98a0b3;--line:#2a3040;--accent:#7fd3a6;--accent-fg:#0d1220;--soft:#1f2535;--star:#f0b95a;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);display:flex;flex-direction:column;overflow:hidden}
+.top{padding:12px 16px 8px;max-width:760px;width:100%;margin:0 auto}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sec{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.no{font:700 13px var(--mono);color:var(--muted);white-space:nowrap}
+.bar{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);transition:width .2s}
+.tools{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.body .bl{border-radius:4px;padding:0 3px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.blankmode .body .bl:not(.on){color:transparent;background:var(--soft);border-bottom:2px solid #b04a1f;user-select:none}
+.blankmode .body .bl:not(.on) *{color:transparent}
+.blankmode .body .bl.on{background:#fde8d8;color:#8a3510;font-weight:700}
+@media (prefers-color-scheme:dark){.blankmode .body .bl.on{background:#4a2a18;color:#ffd3a0}}
+.tb.mode[aria-pressed="true"]{background:#b04a1f;border-color:#b04a1f;color:#fff}
+.hintbar{font-size:12px;color:var(--muted);margin-top:6px}
+
+.tb{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:6px 12px;font:700 13px var(--sans);cursor:pointer}
+.tb[aria-pressed="true"]{background:var(--star);border-color:var(--star);color:#fff}
+.stage{flex:1;min-height:0;max-width:760px;width:100%;margin:0 auto;padding:4px 16px 8px;touch-action:pan-y}
+.card{height:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 20px 26px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.card.in-r{animation:inr .2s ease}.card.in-l{animation:inl .2s ease}
+@keyframes inr{from{transform:translateX(24px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes inl{from{transform:translateX(-24px);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.card.in-r,.card.in-l{animation:none}}
+.st{display:inline-block;font:700 12px var(--sans);color:#fff;background:var(--star);border-radius:999px;padding:2px 9px;margin-bottom:8px}
+h2{font-size:23px;font-weight:900;margin:0 0 14px;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
+.body{font-size:16.5px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+.body p{margin:0 0 10px}
+.body ol,.body ul{margin:0 0 6px;padding-left:1.3em}
+.body li{margin:4px 0}
+.body li::marker{color:var(--accent);font-weight:700}
+.body ul ul,.body ol ul{margin-top:2px}
+.body ul ul li{font-size:15.5px;color:var(--fg)}
+.body b{color:var(--accent)}
+.body .gi{display:inline-block;font-size:12px;font-weight:700;color:var(--star);border:1px solid var(--star);border-radius:999px;padding:0 7px;margin-left:4px;line-height:1.5;vertical-align:1px}
+.body table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 10px}.body table.t th,.body table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.body table.t th{background:var(--soft)}
+.st.mid{background:var(--accent)}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;width:100%;margin:0 auto;padding:8px 16px max(14px,env(safe-area-inset-bottom,0px))}
+.btn{border:0;border-radius:10px;padding:15px;font:700 16px var(--sans);cursor:pointer;background:var(--accent);color:var(--accent-fg)}
+.btn.ghost{background:var(--panel);color:var(--fg);border:1px solid var(--line)}
+.btn:disabled{opacity:.35}
+.toc{position:fixed;inset:0;z-index:10;background:var(--bg);overflow-y:auto;padding:16px 16px 40px}
+.toc .in{max-width:760px;margin:0 auto}
+.toc h3{font-size:14px;color:var(--muted);margin:18px 0 6px}
+.toc a{display:flex;gap:10px;padding:10px 12px;border-radius:8px;color:var(--fg);text-decoration:none;font-size:15px;background:var(--panel);border:1px solid var(--line);margin-bottom:6px}
+.toc a.cur{border-color:var(--accent);border-width:2px}
+.toc a .k{font:700 12px var(--mono);color:var(--muted);min-width:2.2em;padding-top:2px}
+.toc a .s{color:var(--star);font-weight:700}
+.memo{margin-top:14px;padding:10px 12px 4px;border-radius:10px;background:#f5f1fb;border-left:4px solid #8a6bc2}.memo .mh{font:700 12px var(--sans);color:#6b4e9b;margin-bottom:4px}.memo ul{margin:0;padding-left:18px}.memo li{color:#3d3352;font-size:.95em}.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:14px}.figs img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:zoom-in}#zm{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:12px}#zm img{max-width:100%;max-height:100%;background:#fff}
+@media (prefers-color-scheme:dark){.memo{background:#241f30}.memo li{color:#d6cdea}}
+</style></head><body>
+<div class="top">
+  <div class="row"><div class="sec" id="sec"></div><div class="no" id="no"></div></div>
+  <div class="bar"><i id="barI"></i></div>
+  <div class="tools"><button class="tb" id="tocBtn" type="button">목차</button><button class="tb" id="starBtn" type="button" aria-pressed="false">★ 기출만</button><button class="tb mode" id="modeBtn" type="button" aria-pressed="true">빈칸</button></div>
+</div>
+<div class="stage" id="stage"><article class="card" id="card"><span class="st" id="st">★ 기출</span><h2 id="ttl"></h2><div class="body" id="body"></div></article></div>
+<div class="nav"><button class="btn ghost" id="prev" type="button">← 이전</button><button class="btn" id="next" type="button">다음 →</button></div>
+<div class="toc" id="toc" hidden><div class="in"><div class="row"><b style="font-size:20px">목차</b><button class="tb" id="tocClose" type="button">닫기</button></div><div id="tocList"></div></div></div>
+<script>
+const CARDS=[{"sec": "26장 자율신경계", "title": "26장 자율신경계 핵심 단어 (1/3)", "star": false, "html": "<ul><li>절전섬유 = <span class=\"bl\">B(유수)<\/span> / 절후섬유 = <span class=\"bl\">C(무수)<\/span><\/li><li>교감 = <span class=\"bl\">T1~L2<\/span>(흉요수부) / 부교감 = <span class=\"bl\">뇌신경 Ⅲ·Ⅶ·Ⅸ·Ⅹ + S2~4<\/span>(뇌천수부)<\/li><li><span class=\"bl\">중간측각(intermediolateral horn)<\/span>: 교감 절전 세포체가 있는 곳<\/li><li><span class=\"bl\">백교통지<\/span> → 교감신경절 사슬 → <span class=\"bl\">회교통지<\/span><\/li><li>교감신경절: <span class=\"bl\">추골옆신경절<\/span> / <span class=\"bl\">추골전신경절<\/span>(3개)<\/li><li><span class=\"bl\">미주신경<\/span>: 부교감의 75%<\/li><li><span class=\"bl\">악하신경절<\/span>(상타액핵 → 악하선·설하선) / <span class=\"bl\">이신경절<\/span>(하타액핵 → 이하선)<\/li><\/ul>", "nb": 12}, {"sec": "26장 자율신경계", "title": "26장 자율신경계 핵심 단어 (2/3)", "star": false, "html": "<ul><li><span class=\"bl\">니코틴 수용체<\/span>: 자율신경절(교감·부교감 공통), 신경근접합부<\/li><li><span class=\"bl\">무스카린 수용체<\/span>: 부교감 효과기, <span class=\"bl\">아트로핀<\/span>으로 차단<\/li><li><span class=\"bl\">α<\/span>(혈관수축, 동공산대, 괄약근 수축) / <span class=\"bl\">β1<\/span>(심장) / <span class=\"bl\">β2<\/span>(혈관·기관지 이완)<\/li><li><span class=\"bl\">콜린성 교감<\/span>: 땀샘, 골격근 혈관확장신경<\/li><li><span class=\"bl\">AChE<\/span>: 아세틸콜린 분해 / <span class=\"bl\">재흡수 50~80%<\/span>: 노르아드레날린 제거<\/li><li><span class=\"bl\">발산 1:10~1:100<\/span>: 교감 효과가 광범위한 이유<\/li><li><span class=\"bl\">부교감 우세 장기<\/span>: 심장, 방광, 외분비선<\/li><\/ul>", "nb": 11}, {"sec": "26장 자율신경계", "title": "26장 자율신경계 핵심 단어 (3/3)", "star": false, "html": "<ul><li><span class=\"bl\">협동작용(functional synergy)<\/span>: 압력감수기 반사<\/li><li><span class=\"bl\">부신수질<\/span>: 교감 <span class=\"bl\">절전<\/span>섬유가 지배, <span class=\"bl\">아드레날린 80% / 노르아드레날린 20%<\/span><\/li><li><span class=\"bl\">fight or flight<\/span>(교감신경-부신계)<\/li><li><span class=\"bl\">연수<\/span>: 긴장성 활동의 중추 / <span class=\"bl\">후시상하부<\/span>: 혈압 2배<\/li><li><b>연관통<\/b><\/li><\/ul>", "nb": 7}, {"sec": "27장 구강진료와 생체반응", "title": "27장 구강진료와 생체반응 핵심 단어 (1/2)", "star": false, "html": "<ul><li><span class=\"bl\">편도·시상하부·망상체<\/span>: 스트레스 반응을 조절하는 변연계 구조<\/li><li>CRF → <span class=\"bl\">ACTH<\/span> → <span class=\"bl\">코르티솔<\/span><\/li><li><span class=\"bl\">편도<\/span>는 ACTH 촉진 / <span class=\"bl\">고속로(압력감수기)<\/span>는 억제<\/li><li>글루카곤: <span class=\"bl\">β·cAMP·미주신경<\/span>은 증가 / <span class=\"bl\">α<\/span>는 억제<\/li><li><span class=\"bl\">얕은 마취·통증<\/span>: 혈압상승의 가장 흔한 원인<\/li><li><span class=\"bl\">Physostigmine<\/span>: 각성섬망 치료<\/li><li><span class=\"bl\">침윤마취<\/span>: 부정맥을 줄이는 마취법(Kaufman)<\/li><li><span class=\"bl\">1:25,000 노르아드레날린<\/span>: 반사성 <span class=\"bl\">서맥<\/span> + 혈압 상승<\/li><\/ul>", "nb": 12}, {"sec": "27장 구강진료와 생체반응", "title": "27장 구강진료와 생체반응 핵심 단어 (2/2)", "star": false, "html": "<ul><li><span class=\"bl\">실신 53%<\/span>: 가장 흔한 응급 / 처치는 눕히고 다리 올리기 → <span class=\"bl\">10~15초<\/span> 회복<\/li><li><span class=\"bl\">혀<\/span>: 기도폐쇄의 가장 흔한 원인<\/li><li>기도 소리: <span class=\"bl\">무음<\/span>(완전 폐쇄), <span class=\"bl\">코골이<\/span>(혀), <span class=\"bl\">gurgling<\/span>(액체), <span class=\"bl\">wheezing<\/span>(기관지경련)<\/li><li><span class=\"bl\">저탄산혈증 → 수족연축<\/span>: 과다호흡 / 종이봉투는 추천하지 않음<\/li><li><span class=\"bl\">수동적 역류(regurgitation)<\/span>: 깊은 진정 시 위험<\/li><li><span class=\"bl\">대사성 산증 → 발작 역치↓<\/span> → 환기가 핵심 / 발작은 <span class=\"bl\">2~5분<\/span> 안에 저절로 멈춤<\/li><li><span class=\"bl\">Type Ⅰ, 빈맥, 5% 포도당 금기 아님<\/span>: 저혈당<\/li><\/ul>", "nb": 12}, {"sec": "28장 대뇌의 복합기능", "title": "28장 대뇌의 복합기능 핵심 단어 (1/3)", "star": false, "html": "<ul><li><span class=\"bl\">Papez 회로<\/span>: 해마 → 유두체 → 시상 전핵 → 띠피질<\/li><li><span class=\"bl\">내측전뇌속(MFB)<\/span>: 뇌간-변연계를 잇는 가장 중요한 경로이자 보상중추<\/li><li>시상하부 핵별 기능:<ul><li><span class=\"bl\">시각로전핵<\/span>: 체온<\/li><li><span class=\"bl\">시각로상핵<\/span>: ADH<\/li><li><span class=\"bl\">뇌실옆핵<\/span>: 옥시토신<\/li><li><span class=\"bl\">외측부<\/span>: 갈증·기아<\/li><li><span class=\"bl\">복내측핵<\/span>: 포만, 분노 억제<\/li><li><span class=\"bl\">유두체<\/span>: 핥기·연하<\/li><\/ul><\/li><li><span class=\"bl\">중심회색질<\/span>: 처벌중추 / <span class=\"bl\">Chlorpromazine<\/span>: 보상·처벌 둘 다 억제<\/li><li><span class=\"bl\">Klüver-Bucy 증후군<\/span>: 편도 양측 손상<\/li><li><span class=\"bl\">해마 3층<\/span>, 해마 손상 → <span class=\"bl\">선행성 건망증<\/span><\/li><\/ul>", "nb": 13}, {"sec": "28장 대뇌의 복합기능", "title": "28장 대뇌의 복합기능 핵심 단어 (2/3)", "star": false, "html": "<ul><li><span class=\"bl\">반대측 무시증후군<\/span>: <span class=\"bl\">우측<\/span> 두정엽 손상<\/li><li><span class=\"bl\">실인증<\/span> / <span class=\"bl\">얼굴실인증<\/span>: 측두엽 <span class=\"bl\">아래쪽<\/span> 손상<\/li><li>전두엽: <span class=\"bl\">배외측<\/span> 손상 → 작업기억 장애 / <span class=\"bl\">복내측<\/span> 손상 → 계획·자제력 장애<\/li><li><span class=\"bl\">Broca<\/span>(운동성 실어증) / <span class=\"bl\">Wernicke<\/span>(감각성 실어증) / <span class=\"bl\">궁상속<\/span>(전도성 실어증) / <span class=\"bl\">실율증<\/span>(우반구)<\/li><li>수면 단계: <span class=\"bl\">θ파<\/span>(1단계) → <span class=\"bl\">수면방추<\/span>(2단계) → <span class=\"bl\">δ파<\/span>(4단계, 서파수면)<\/li><li><span class=\"bl\">REM<\/span>: <span class=\"bl\">PGO파<\/span>, 근육 이완, 생생한 꿈 / 잠꼬대·몽유병은 <span class=\"bl\">non-REM<\/span><\/li><\/ul>", "nb": 17}, {"sec": "28장 대뇌의 복합기능", "title": "28장 대뇌의 복합기능 핵심 단어 (3/3)", "star": false, "html": "<ul><li>각성계: <span class=\"bl\">콜린성, 청반핵<\/span>(NA), <span class=\"bl\">솔기핵<\/span>(5-HT), <span class=\"bl\">융기유두핵<\/span>(히스타민·<span class=\"bl\">오렉신<\/span>) → <span class=\"bl\">VLPO<\/span>가 억제해서 잠<\/li><li>폐쇄성 수면무호흡 → <span class=\"bl\">구강 내 장치<\/span><\/li><li><span class=\"bl\">서술적 기억<\/span>(해마) vs <span class=\"bl\">비서술적 기억<\/span>(기저핵·소뇌) / 저장소는 <span class=\"bl\">대뇌피질<\/span><\/li><li><span class=\"bl\">선행성 vs 역행성<\/span> 기억상실증<\/li><li><span class=\"bl\">Korsakoff 증후군<\/span>: 비타민 B₁ 부족, 유두체·내측 시상 병변<\/li><\/ul>", "nb": 11}];
+const $=id=>document.getElementById(id);
+const KEY='ttaengsi:'+(location.pathname.split('/').pop()||'notes.html');
+let onlyStar=false,list=CARDS.map((_,i)=>i),pos=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({ids:list,idx:pos,n:CARDS.length,star:onlyStar,t:Date.now()}))}catch(e){}}
+function restore(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.n===CARDS.length){onlyStar=!!s.star;build();pos=Math.min(s.idx||0,list.length-1)}}catch(e){}}
+function build(){list=CARDS.map((c,i)=>i).filter(i=>!onlyStar||CARDS[i].star);$('starBtn').setAttribute('aria-pressed',onlyStar)}
+function render(dir){
+  const c=CARDS[list[pos]];
+  $('sec').textContent=c.sec;$('no').textContent=`${pos+1} / ${list.length}`;
+  $('barI').style.width=((pos+1)/list.length*100)+'%';
+  $('st').hidden=!(c.star||c.tag);$('st').textContent=c.tag?(c.star?'★ ':'')+c.tag:'★ 기출';$('st').classList.toggle('mid',!c.star);$('ttl').textContent=c.title;$('body').innerHTML=c.html;
+  const card=$('card');card.scrollTop=0;card.classList.remove('in-r','in-l');if(dir){void card.offsetWidth;card.classList.add(dir>0?'in-r':'in-l')}
+  $('prev').disabled=pos===0;label();
+  save();
+}
+let BLANK=true;try{BLANK=localStorage.getItem('ttaengsi:blankmode')!=='0'}catch(e){}
+function hidden(){return BLANK?[...$('body').querySelectorAll('.bl:not(.on)')]:[]}
+function label(){const h=hidden().length;$('next').textContent=h?'정답 보기':(pos===list.length-1?'처음으로':'다음 →');document.body.classList.toggle('blankmode',BLANK);$('modeBtn').setAttribute('aria-pressed',BLANK);$('modeBtn').textContent=BLANK?'빈칸 ON':'빈칸 OFF'}
+$('body').addEventListener('click',e=>{const b=e.target.closest('.bl');if(!b||!BLANK)return;b.classList.toggle('on');label()});
+$('modeBtn').onclick=()=>{BLANK=!BLANK;try{localStorage.setItem('ttaengsi:blankmode',BLANK?'1':'0')}catch(e){}label()};
+function go(d){if(d>0&&pos===list.length-1){pos=0;render(1);return}const n=pos+d;if(n<0||n>=list.length)return;pos=n;render(d)}
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>{const h=hidden();if(h.length){h.forEach(b=>b.classList.add('on'));label();return}go(1)};
+$('starBtn').onclick=()=>{const cur=list[pos];onlyStar=!onlyStar;build();const i=list.indexOf(cur);pos=i>=0?i:Math.max(0,list.findIndex(x=>x>cur));if(pos<0)pos=0;render(0)};
+$('tocBtn').onclick=()=>{let h='',last='';list.forEach((ci,i)=>{const c=CARDS[ci];if(c.sec!==last){h+=`<h3>${c.sec}</h3>`;last=c.sec}h+=`<a href="#" data-i="${i}" class="${i===pos?'cur':''}"><span class="k">${i+1}</span><span>${c.star?'<span class="s">★</span> ':''}${c.title}</span></a>`});$('tocList').innerHTML=h;$('toc').hidden=false;const cur=$('tocList').querySelector('.cur');if(cur)cur.scrollIntoView({block:'center'})};
+$('tocClose').onclick=()=>$('toc').hidden=true;
+$('tocList').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();pos=+a.dataset.i;$('toc').hidden=true;render(0)};
+// 좌우로 밀어서 넘기기
+let sx=0,sy=0,st=0;
+$('stage').addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+$('stage').addEventListener('touchend',e=>{const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-st<800)go(dx<0?1:-1)},{passive:true});
+document.addEventListener('keydown',e=>{if(!$('toc').hidden){if(e.key==='Escape')$('toc').hidden=true;return}if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+build();restore();render(0);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+<style id="home-css">
+.btn:not(.ghost){background:#fff;color:var(--accent);border:2px solid var(--accent)}.btn:not(.ghost):disabled{opacity:.45}
+.homebtn{display:inline-flex;align-items:center;gap:4px;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:6px 13px;font:700 13px var(--sans);cursor:pointer}
+.homerow{margin-bottom:10px}
+.tools a.tb{text-decoration:none;display:inline-flex;align-items:center}
+.quitrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quitrow a.btn{text-align:center;text-decoration:none;display:block}
+</style>
+<div id="zm" hidden><img alt=""></div><script>(function(){const z=document.getElementById("zm");document.getElementById("body").addEventListener("click",e=>{const i=e.target.closest(".figs img");if(!i)return;e.stopPropagation();z.querySelector("img").src=i.src;z.hidden=false});z.onclick=()=>z.hidden=true})();</script><script id="home-js">
+// 모든 화면에 홈으로 가는 버튼
+(function(){
+  const H='index.html';
+  const mk=(cls,txt)=>{const a=document.createElement('a');a.href=H;a.className=cls;a.textContent=txt;return a};
+  const start=document.getElementById('start'),quit=document.getElementById('quit');
+  if(start){const r=document.createElement('div');r.className='homerow';r.append(mk('homebtn','← 홈'));start.prepend(r)}
+  if(quit){const w=document.createElement('div');w.className='quitrow';quit.replaceWith(w);w.append(quit,mk('btn ghost','← 홈으로'))}
+  const tools=document.querySelector('.tools');
+  if(tools&&!start){tools.prepend(mk('tb','← 홈'))}
+  const sched=document.querySelector('.wrap h1');
+  if(!start&&!tools&&sched){const r=document.createElement('div');r.className='homerow';r.append(mk('homebtn','← 홈'));sched.before(r)}
+})();
+</script>
+<style id="ask-css">
+.askbtn{display:flex;align-items:center;justify-content:center;text-decoration:none;border:2px solid #c96442;background:#fff;border-radius:8px;padding:9px;cursor:pointer;box-sizing:border-box}
+.askbtn:active{opacity:.7}
+.tools a.askbtn{padding:3px 12px;border-radius:999px}.tools a.askbtn img{width:22px;height:22px}
+</style>
+<script id="ask-js">
+// Claude에게 물어보기: 지금 문제/카드를 질문으로 채워 Claude를 연다
+(function(){
+  const ICON='<img src="data:image/png;base64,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" width="26" height="26" alt="">';
+  const txt=h=>{const d=document.createElement('div');d.innerHTML=String(h||'').replace(/<br\s*\/?>/gi,'\n').replace(/<div/gi,'\n<div').replace(/<\/(div|p|li|tr)>/gi,'\n').replace(/<\/t[dh]>/gi,' | ');return d.textContent.replace(/\n{3,}/g,'\n\n').trim()};
+  const cut=(s,n)=>s.length>n?s.slice(0,n)+'…':s;
+  const subject=document.title.replace(/\s*땡시\s*$/,'');
+  // 질문을 클립보드에 복사한 뒤, 정해둔 질문용 대화를 연다 (붙여넣기만 하면 됨)
+  const CHAT='https://claude.ai/chat/708dfd1d-8c31-45a3-b9fa-a54f6f54ad8b';
+  function copy(t){
+    try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand('copy');a.remove();if(ok)return Promise.resolve()}catch(e){}
+    return navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()}
+  function toast(m){let d=document.getElementById('asktoast');if(!d){d=document.createElement('div');d.id='asktoast';d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:50;background:#1a1f2b;color:#fff;padding:12px 16px;border-radius:10px;font:700 14px var(--sans);max-width:86vw;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25)';document.body.appendChild(d)}d.textContent=m;d.hidden=false}
+  function open(q){
+    copy(q).then(()=>toast('질문을 복사했어요. Claude 입력창에 붙여넣기 하세요'),()=>toast('복사가 안 됐어요. Claude만 열게요'))
+      .finally(()=>setTimeout(()=>{const d=document.getElementById('asktoast');if(d)d.hidden=true;window.open(CHAT,'_blank')||(location.href=CHAT)},900))}
+  const row=document.querySelector('#exam .quitrow'),quit=document.getElementById('quit');
+  if(row&&typeof run!=='undefined'){
+    const b=document.createElement('a');b.className='askbtn';b.href='#';b.innerHTML=ICON;b.setAttribute('aria-label','Claude에게 물어보기');b.title='Claude에게 물어보기';
+    b.onclick=e=>{e.preventDefault();const it=run[idx];if(!it)return;
+      let q=`치과대학 ${subject} 공부 중이야. 아래 문제의 정답이 왜 그런지 핵심 위주로 짧게 설명해줘.\n\n[문제]${it.img?' (사진 문제라 사진은 첨부 못 함)':''}\n${cut(txt(it.q),700)}\n\n[정답]\n${cut(txt(it.a),600)}`;
+      if(it.e)q+=`\n\n[해설]\n${cut(txt(it.e),400)}`;open(q)};
+    if(quit)quit.remove();row.append(b);
+  }
+  const tools=document.querySelector('.tools');
+  if(tools&&typeof CARDS!=='undefined'){
+    const b=document.createElement('a');b.className='askbtn';b.href='#';b.innerHTML=ICON;b.setAttribute('aria-label','Claude에게 묻기');b.title='Claude에게 묻기';
+    b.onclick=e=>{e.preventDefault();const c=CARDS[list[pos]];
+      open(`치과대학 ${subject} 공부 중이야. 아래 정리 내용을 이해하기 쉽게 설명하고, 시험에 나올 만한 포인트를 짚어줘.\n\n[${c.sec} - ${c.title}]\n${cut(txt(c.html),1200)}`)};
+    tools.append(b);
+  }
+})();
+</script>
+</body></html>
