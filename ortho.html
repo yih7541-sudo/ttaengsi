@@ -625,6 +625,51 @@ document.addEventListener('keydown',e=>{
   if(q.innerHTML)onLoad();
 })();
 </script>
+<script id="chk-js">
+// 다시 볼 문제 체크: 땡시 중 ☆ 체크 → 저장, 시작 화면에서 체크한 문제만 땡시
+(function(){
+  if(typeof ITEMS==='undefined'||!document.getElementById('start')||!document.getElementById('exam'))return;
+  const $=id=>document.getElementById(id);
+  const FILE=location.pathname.split('/').pop()||'index.html';
+  const KEY='ttaengsi:chk:'+FILE;
+  const plain=h=>{const d=document.createElement('div');d.innerHTML=String(h||'');return d.textContent};
+  const key=it=>it.k+'|'+plain(it.q).replace(/\s+/g,'');
+  const get=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
+  const put=o=>{try{Object.keys(o).length?localStorage.setItem(KEY,JSON.stringify(o)):localStorage.removeItem(KEY)}catch(e){}};
+  // 예전 오답노트(시험 모드)에 있던 문제는 체크로 한 번 옮김
+  try{const W='ttaengsi:wrong:'+FILE,w=JSON.parse(localStorage.getItem(W)||'{}');const wk=Object.keys(w);
+    if(wk.length){const c=get();ITEMS.forEach(it=>{if(w[plain(it.q).replace(/\s+/g,'').slice(0,80)])c[key(it)]=Date.now()});put(c);localStorage.removeItem(W)}}catch(e){}
+  const st=document.createElement('style');st.textContent=`
+.xpanel{display:none!important}
+.chkb{flex:none;align-self:center;border:1.5px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:7px 14px;font:700 14px var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chkb[aria-pressed="true"]{background:#f2b705;border-color:#f2b705;color:#1a1f2b}
+.meta{align-items:center}
+.cpanel h3{margin:0;font-size:16px}.cpanel .row{margin-top:10px}
+.cpanel .lab{font:600 13px var(--sans);color:var(--muted)}`;document.head.append(st);
+  // 땡시 화면 체크 버튼
+  const b=document.createElement('button');b.type='button';b.className='chkb';b.id='chkBtn';
+  const meta=document.querySelector('#exam .meta');const clock=$('clock');meta.insertBefore(b,clock);
+  const cur=()=>{try{return run[idx]}catch(e){return null}};
+  function sync(){const it=cur();if(!it)return;const on=!!get()[key(it)];b.setAttribute('aria-pressed',on);b.textContent=on?'★ 체크됨':'☆ 체크'}
+  b.onclick=e=>{e.stopPropagation();const it=cur();if(!it)return;const c=get(),k=key(it);if(c[k])delete c[k];else c[k]=Date.now();put(c);sync()};
+  new MutationObserver(sync).observe($('qno'),{childList:true,characterData:true,subtree:true});
+  // 시작 화면 패널
+  const p=document.createElement('div');p.className='panel cpanel';
+  const main=document.querySelector('#start .panel');main.after(p);
+  let armed=false;
+  function checked(){const c=get();return ITEMS.filter(it=>c[key(it)])}
+  function draw(){const L=checked(),n=L.length;
+    p.innerHTML=`<h3>다시 볼 문제 <span class="lab">${n}문항</span></h3>
+      <div class="hint" style="margin-top:4px">땡시 중 ☆ 체크를 누른 문제가 여기 계속 모여요.</div>
+      <div class="row"><button type="button" class="btn" id="cGo" ${n?'':'disabled'}>체크한 문제 땡시 · ${n}문항</button>
+      <button type="button" class="btn ghost" id="cClr" ${n?'':'disabled'}>체크 모두 해제</button></div>`;
+    $('cGo').onclick=()=>{const L2=checked();if(L2.length)begin(L2)};
+    $('cClr').onclick=()=>{if(!armed){armed=true;$('cClr').textContent='한 번 더 누르면 모두 해제';setTimeout(()=>{armed=false;draw()},2500);return}armed=false;put({});draw()};
+  }
+  const ob=buildStart;buildStart=function(){ob.apply(this,arguments);draw()};
+  draw();
+})();
+</script>
 <script id="back-js">
 // 폰 뒤로가기·끝까지 풀기: 홈이 아니라 시험 범위·유형 고르는 화면으로
 (function(){
