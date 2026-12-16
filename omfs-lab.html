@@ -649,7 +649,7 @@ document.addEventListener('keydown',e=>{
 .chkrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-6px}
 .chkb{display:flex;align-items:center;justify-content:center;gap:6px;border:2px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:3px 12px;min-height:44px;font:700 14px var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .chkb img{width:34px;height:34px;filter:grayscale(1);opacity:.4;transition:opacity .15s,filter .15s}
-.chkb[aria-pressed="true"]{border-color:#d01010;color:#d01010}
+
 .chkb[aria-pressed="true"] img{filter:none;opacity:1}
 .cpanel h3{margin:0;font-size:16px}.cpanel .row{margin-top:10px}
 .cpanel h3 img{width:20px;height:20px;vertical-align:-3px;margin-right:4px}
@@ -660,7 +660,7 @@ document.addEventListener('keydown',e=>{
   const qr=document.querySelector('#exam .quitrow');const row=document.createElement('div');row.className='chkrow';row.append(document.createElement('div'),b);
   if(qr)qr.after(row);else document.getElementById('exam').append(row);
   const cur=()=>{try{return run[idx]}catch(e){return null}};
-  function sync(){const it=cur();if(!it)return;const on=!!get()[key(it)];b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'다시 볼 문제':'';b.setAttribute('aria-label',on?'다시 볼 문제에서 빼기':'다시 볼 문제에 넣기')}
+  function sync(){const it=cur();if(!it)return;const on=!!get()[key(it)];b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'다시 볼 문제에서 빼기':'다시 볼 문제에 넣기')}
   b.onclick=e=>{e.stopPropagation();const it=cur();if(!it)return;const c=get(),k=key(it);if(c[k])delete c[k];else c[k]=Date.now();put(c);sync()};
   new MutationObserver(sync).observe($('qno'),{childList:true,characterData:true,subtree:true});
   // 시작 화면 패널
